@@ -1,0 +1,185 @@
+---
+id: ts-tp3
+module: ts
+num: 3
+titre: Transformée de Fourier discrète
+sous_titre: Normalisation, composante continue, retard, fuite spectrale et ajout de zéros
+resume: Calcul de spectres par fft et fftshift, lecture des amplitudes et des fréquences, effet de la durée d'observation (fuite spectrale) et de l'ajout de zéros.
+scripts: traitement-signal/TP3/TP3_TFD.m
+notions: TFD, FFT, fftshift, Composante continue, Retard, Fuite spectrale, Résolution, Zero-padding
+---
+[[part objectifs "Objectifs et rappel théorique"]]
+<p>Étudier l'influence de la fréquence d'échantillonnage et de la durée d'observation d'un signal sur ses caractéristiques temporelles et fréquentielles.</p>
+<p>Pour $N$ échantillons, la transformée de Fourier discrète (TFD) est</p>
+$$X[k] = \sum_{n=0}^{N-1} x[n]\, e^{-j2\pi kn/N}, \qquad f_k = k\,\frac{F_e}{N}.$$
+<p>La résolution fréquentielle vaut $\Delta f = F_e/N = 1/t_{max}$. Avec $F_e = 1000$ Hz, on prend $N = t_{max}F_e$ échantillons, d'indices $n = 0$ à $N-1$. La fonction suivante calcule la TFD par <code>fft</code> et la centre sur $f = 0$ avec <code>fftshift</code> ; deux fonctions d'affichage complètent le script.</p>
+[[code traitement-signal/TP3/TP3_TFD.m "fn:spectre"]]
+[[code traitement-signal/TP3/TP3_TFD.m "fn:tracer_re_im"]]
+[[code traitement-signal/TP3/TP3_TFD.m "fn:afficher_raies"]]
+
+[[part p22 "Transformée de Fourier discrète et visualisation spectrale"]]
+
+[[q q1 "1" "Génération de $x_1[n]$"]]
+[[enonce]]<p>Le signal $x(t) = 3\cos(2\pi 100 t)$ est échantillonné à $F_e = 1000$ Hz pour donner $x_1[n]$. Générer le signal $x_1[n]$ sur une durée (temps d'acquisition) $t_{max} = 0{,}1$ s.</p>[[/enonce]]
+<p>$x_1[n] = 3\cos(2\pi\,100\,nT_e)$ avec $t_{max} = 0{,}1$ s, soit $N = {{ts.tp3.N}}$ échantillons.</p>
+[[code traitement-signal/TP3/TP3_TFD.m "Q1"]]
+[[fig ts/tp3/fig01.svg "Signal $x_1[n]$ sur 0,1 s"]]
+[[interp]]
+<p>On observe 10 échantillons par période ($F_e/f_0 = 10$) et exactement 10 périodes : la fenêtre d'observation contient un nombre entier de périodes. Cette condition, choisie ici volontairement, rendra le spectre parfaitement propre ; les questions 9 et 10 montreront ce qui se passe quand elle n'est plus vérifiée.</p>
+[[/interp]]
+[[/q]]
+
+[[q q2 "2" "Parties réelle et imaginaire de $X_1(f)$"]]
+[[enonce]]<p>Tracer sur la même figure, subdivisée en deux lignes, la partie réelle et la partie imaginaire de $X_1(f)$, avec <code>fft</code>, <code>fftshift</code> pour un spectre symétrique par rapport à $f = 0$, et <code>stem</code> pour tracer le spectre sous forme discrète.</p>[[/enonce]]
+[[code traitement-signal/TP3/TP3_TFD.m "Q2"]]
+[[fig ts/tp3/fig02.svg "Parties réelle et imaginaire de $X_1(f)$"]]
+[[interp]]
+<p>La partie réelle contient deux raies égales à {{ts.tp3.X1_raies_brutes.0.re|.0f}} en ±100 Hz. La partie imaginaire est nulle aux arrondis près (au plus {{ts.tp3.X1_im_max|.1e}}) car le cosinus est un signal réel et pair : sa transformée est réelle et paire. <code>fftshift</code> place la fréquence nulle au centre ; sans elle, les fréquences négatives apparaîtraient à droite, entre $F_e/2$ et $F_e$.</p>
+[[/interp]]
+[[/q]]
+
+[[q q3 "3" "Spectre d'amplitude"]]
+[[enonce]]<p>Tracer le spectre d'amplitude sur une nouvelle fenêtre.</p>[[/enonce]]
+[[code traitement-signal/TP3/TP3_TFD.m "Q3"]]
+[[fig ts/tp3/fig03.svg "Spectre d'amplitude $|X_1(f)|$"]]
+[[interp]]
+<p>Le module présente deux raies seulement, en $\pm 100$ Hz, et des zéros partout ailleurs : toute l'énergie du signal est concentrée sur la fréquence du cosinus. L'axe est gradué en hertz grâce à $f_k = kF_e/N$ ; en revanche, la hauteur des raies (150) ne correspond pas à l'amplitude du signal (3), ce que traite la question suivante.</p>
+[[/interp]]
+[[/q]]
+
+[[q q4 "4" "Amplitudes et fréquences correctes"]]
+[[enonce]]<p>Que constatez-vous concernant l'amplitude des raies ? Que faut-il faire pour trouver les bonnes amplitudes et les bonnes fréquences ?</p>[[/enonce]]
+<p>Les raies valent <strong>150</strong> au lieu de l'amplitude attendue. La TFD est une somme sur $N$ termes, non normalisée. En écrivant $3\cos\theta = \frac{3}{2}\left(e^{j\theta} + e^{-j\theta}\right)$, avec un nombre entier de périodes, on obtient</p>
+$$X_1[\pm 10] = \frac{3N}{2} = 150 .$$
+<p>Il faut donc <strong>diviser par $N$</strong> : chaque raie vaut alors $A/2 = 1{,}5$ (spectre bilatéral ; en spectre unilatéral, $2|X|/N = 3$). Pour les fréquences, il faut graduer l'axe en hertz avec $f_k = kF_e/N$ et centrer le spectre avec <code>fftshift</code>.</p>
+[[code traitement-signal/TP3/TP3_TFD.m "Q4"]]
+[[fig ts/tp3/fig04.svg "Spectre normalisé $|X_1(f)|/N$"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>f (Hz)</th><th>Partie réelle</th><th>Partie imaginaire</th><th>Module</th></tr>
+<tr><td>{{ts.tp3.X1_raies.0.f|.0f}}</td><td>{{ts.tp3.X1_raies.0.re|.3f}}</td><td>{{ts.tp3.X1_raies.0.im|.3f}}</td><td>{{ts.tp3.X1_raies.0.mod|.3f}}</td></tr>
+<tr><td>{{ts.tp3.X1_raies.1.f|.0f}}</td><td>{{ts.tp3.X1_raies.1.re|.3f}}</td><td>{{ts.tp3.X1_raies.1.im|.3f}}</td><td>{{ts.tp3.X1_raies.1.mod|.3f}}</td></tr>
+</table></div>
+[[interp]]
+<p>Le facteur $N$ vient de la définition de la TFD : chaque échantillon contribue avec un poids 1, donc une exponentielle d'amplitude $a$ synchrone avec la grille donne $aN$. La normalisation $1/N$ donne l'amplitude de chaque exponentielle complexe ; l'énergie d'un cosinus se partage entre $+f_0$ et $-f_0$, d'où $A/2$ par raie. Le résultat ne dépend pas de $N$ tant que la fenêtre contient un nombre entier de périodes : c'est ce qui rend la lecture directe possible.</p>
+[[/interp]]
+[[/q]]
+
+[[q q5 "5" "Signal $x_2[n] = 5 + x_1[n]$"]]
+[[enonce]]<p>Soit le signal discret $x_2[n] = 5 + x_1[n]$. Refaire les questions 1, 2, 3 et 4 pour le signal $x_2[n]$.</p>[[/enonce]]
+[[code traitement-signal/TP3/TP3_TFD.m "Q5"]]
+[[fig ts/tp3/fig05.svg "Signal $x_2[n]$"]]
+[[fig ts/tp3/fig06.svg "Parties réelle et imaginaire de $X_2(f)$"]]
+[[fig ts/tp3/fig07.svg "Spectre d'amplitude de $x_2[n]$, brut puis normalisé"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>f (Hz)</th><th>Partie réelle</th><th>Partie imaginaire</th><th>Module</th></tr>
+<tr><td>{{ts.tp3.X2_raies.0.f|.0f}}</td><td>{{ts.tp3.X2_raies.0.re|.3f}}</td><td>{{ts.tp3.X2_raies.0.im|.3f}}</td><td>{{ts.tp3.X2_raies.0.mod|.3f}}</td></tr>
+<tr><td>{{ts.tp3.X2_raies.1.f|.0f}}</td><td>{{ts.tp3.X2_raies.1.re|.3f}}</td><td>{{ts.tp3.X2_raies.1.im|.3f}}</td><td>{{ts.tp3.X2_raies.1.mod|.3f}}</td></tr>
+<tr><td>{{ts.tp3.X2_raies.2.f|.0f}}</td><td>{{ts.tp3.X2_raies.2.re|.3f}}</td><td>{{ts.tp3.X2_raies.2.im|.3f}}</td><td>{{ts.tp3.X2_raies.2.mod|.3f}}</td></tr>
+</table></div>
+<p>Avant normalisation, les raies valent {{ts.tp3.X2_dc_brut|.0f}} en $f = 0$ et 150 en ±100 Hz.</p>
+[[interp]]
+<p>Le signal est décalé de 5 vers le haut et oscille entre 2 et 8 ; son spectre est celui de $x_1$ augmenté d'une raie en $f = 0$. La TFD est linéaire : $X_2 = \mathrm{TFD}\{5\} + X_1$, et la TFD d'une constante est une raie unique de hauteur $5N = 500$. Après division par $N$, les trois raies se lisent directement : 5 pour la composante continue, 1,5 pour chaque moitié du cosinus.</p>
+[[/interp]]
+[[/q]]
+
+[[q q6 "6" "Effet de la composante continue"]]
+[[enonce]]<p>Quel est l'effet de la composante continue de $x_2[n]$ ?</p>[[/enonce]]
+<p>La composante continue ajoute <strong>une raie en $f = 0$</strong>. Après division par $N$, elle vaut 5, c'est-à-dire la valeur moyenne du signal. Les raies à ±100 Hz sont inchangées.</p>
+[[interp]]
+<p>Contrairement au cosinus, la composante continue n'est pas partagée entre deux fréquences opposées : elle est sa propre image en $f = 0$, d'où une raie de hauteur 5 et non 2,5. En spectre unilatéral, on retiendra donc la règle : raie en 0 lue telle quelle, autres raies multipliées par 2. Une forte composante continue peut masquer des raies faibles voisines lorsque la fenêtre provoque des fuites (question 12).</p>
+[[/interp]]
+[[/q]]
+
+[[q q7 "7" "Signal retardé $x_3[n]$"]]
+[[enonce]]<p>Soit $x_3[n] = 5 + \cos(2\pi\,100\,nT_e - \pi/3)$. Tracer les parties réelle et imaginaire de $X_3(f)$ ainsi que le spectre d'amplitude.</p>[[/enonce]]
+<p>On respecte l'énoncé : l'amplitude du cosinus vaut ici 1 (et non 3).</p>
+[[code traitement-signal/TP3/TP3_TFD.m "Q7"]]
+[[fig ts/tp3/fig08.svg "Parties réelle et imaginaire de $X_3(f)/N$"]]
+[[fig ts/tp3/fig09.svg "Spectre d'amplitude de $x_3[n]$"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>f (Hz)</th><th>Partie réelle</th><th>Partie imaginaire</th><th>Module</th></tr>
+<tr><td>{{ts.tp3.X3_raies.0.f|.0f}}</td><td>{{ts.tp3.X3_raies.0.re|.3f}}</td><td>{{ts.tp3.X3_raies.0.im|.3f}}</td><td>{{ts.tp3.X3_raies.0.mod|.3f}}</td></tr>
+<tr><td>{{ts.tp3.X3_raies.1.f|.0f}}</td><td>{{ts.tp3.X3_raies.1.re|.3f}}</td><td>{{ts.tp3.X3_raies.1.im|.3f}}</td><td>{{ts.tp3.X3_raies.1.mod|.3f}}</td></tr>
+<tr><td>{{ts.tp3.X3_raies.2.f|.0f}}</td><td>{{ts.tp3.X3_raies.2.re|.3f}}</td><td>{{ts.tp3.X3_raies.2.im|.3f}}</td><td>{{ts.tp3.X3_raies.2.mod|.3f}}</td></tr>
+</table></div>
+<p><strong>Vérification analytique.</strong> À +100 Hz, $\frac{X_3}{N} = \frac{1}{2}e^{-j\pi/3} = 0{,}25 - j\,0{,}433$ ; à −100 Hz, on obtient le conjugué.</p>
+[[interp]]
+<p>Le déphasage de $-\pi/3$ fait tourner la raie positive dans le plan complexe : son module reste 0,5 mais elle se répartit entre partie réelle ($\frac{1}{2}\cos\frac{\pi}{3}$) et partie imaginaire ($-\frac{1}{2}\sin\frac{\pi}{3}$). La symétrie hermitienne $X(-f) = X^*(f)$ du spectre d'un signal réel se vérifie sur le tableau : parties réelles égales, parties imaginaires opposées.</p>
+[[/interp]]
+[[/q]]
+
+[[q q8 "8" "Effet du retard"]]
+[[enonce]]<p>Quel est l'effet du retard sur les parties réelle et imaginaire du spectre (comparées à $X_2(f)$) ainsi que sur le spectre d'amplitude ?</p>[[/enonce]]
+<p>Le script calcule aussi le spectre du même signal sans retard (fin de la section Q7), pour séparer l'effet du retard de celui de l'amplitude.</p>
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>Raie à +100 Hz (divisée par $N$)</th><th>Partie réelle</th><th>Partie imaginaire</th><th>Module</th></tr>
+<tr><td>$x_2$ (amplitude 3, sans retard)</td><td>{{ts.tp3.X2_raies.2.re|.3f}}</td><td>{{ts.tp3.X2_raies.2.im|.3f}}</td><td>{{ts.tp3.X2_raies.2.mod|.3f}}</td></tr>
+<tr><td>5 + cos (amplitude 1, sans retard)</td><td>{{ts.tp3.Xr_raies.2.re|.3f}}</td><td>{{ts.tp3.Xr_raies.2.im|.3f}}</td><td>{{ts.tp3.Xr_raies.2.mod|.3f}}</td></tr>
+<tr><td>$x_3$ (amplitude 1, retardé)</td><td>{{ts.tp3.X3_raies.2.re|.3f}}</td><td>{{ts.tp3.X3_raies.2.im|.3f}}</td><td>{{ts.tp3.X3_raies.2.mod|.3f}}</td></tr>
+</table></div>
+<p>Le retard de phase $\pi/3$ correspond à un retard $\tau = \frac{\pi/3}{2\pi\cdot 100} = \frac{1}{600}$ s, soit environ {{ts.tp3.tau_retard_ms|.2f}} ms. D'après la propriété $x(t-\tau) \leftrightarrow X(f)\,e^{-j2\pi f\tau}$ :</p>
+<ul>
+<li>la partie réelle est multipliée par $\cos(\pi/3) = 0{,}5$ ;</li>
+<li>une partie imaginaire apparaît, impaire en fréquence ($\mp 0{,}433$ en ±100 Hz) ;</li>
+<li>le <strong>spectre d'amplitude n'est pas modifié par le retard</strong> ; l'écart avec $X_2$ (1,5 contre 0,5) vient seulement de l'amplitude du cosinus ;</li>
+<li>la composante continue n'est pas affectée.</li>
+</ul>
+[[interp]]
+<p>Un retard multiplie le spectre par $e^{-j2\pi f\tau}$, de module 1 : il ne change que la phase, proportionnellement à la fréquence (phase linéaire). C'est pourquoi la raie en $f = 0$ est intacte ($e^{0} = 1$) et que le spectre d'amplitude seul ne permet pas de détecter un retard. La comparaison à amplitude égale (lignes 2 et 3 du tableau) isole proprement cet effet ; l'énoncé, qui compare à $X_2$ d'amplitude 3, mélange deux modifications.</p>
+[[/interp]]
+[[/q]]
+
+[[q q9 "9" "Signal à 105 Hz : fuite spectrale"]]
+[[enonce]]<p>Tracer le spectre du signal $x_4[n] = 5 + \cos(2\pi\,105\,nT_e)$. Que constatez-vous ?</p>[[/enonce]]
+[[code traitement-signal/TP3/TP3_TFD.m "Q9"]]
+[[fig ts/tp3/fig10.svg "Spectre d'amplitude de $x_4[n]$, $t_{max}$ = 0,1 s"]]
+[[interp]]
+<p>Il n'y a plus une raie unique : l'énergie est étalée sur de nombreuses raies ({{ts.tp3.X4.n_raies_sup_001}} raies positives dépassent 0,01), avec deux maxima à 100 Hz ({{ts.tp3.X4.A100|.3f}}) et 110 Hz ({{ts.tp3.X4.A110|.3f}}) au lieu de 0,5 à 105 Hz. La résolution est de 10 Hz et 105 Hz n'est pas un multiple de ce pas : la fenêtre contient 10,5 périodes, et le signal périodisé implicitement par la TFD présente une discontinuité. C'est la <strong>fuite spectrale</strong>. La composante continue, elle, reste une raie propre en 0, car une constante contient toujours un nombre entier de « périodes ».</p>
+[[/interp]]
+[[/q]]
+
+[[q q10 "10" "Influence du temps d'acquisition"]]
+[[enonce]]<p>Refaire la question 9 pour des temps d'acquisition $t_{max} = 0{,}05$ s et $t_{max} = 0{,}2$ s. Que constatez-vous ? Pourquoi ?</p>[[/enonce]]
+[[code traitement-signal/TP3/TP3_TFD.m "Q10"]]
+[[fig ts/tp3/fig11.svg "Spectre de $x_4$ pour trois durées d'acquisition"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>$t_{max}$</th><th>$N$</th><th>$\Delta f$</th><th>Périodes observées</th><th class="l">Spectre près de 105 Hz</th></tr>
+<tr><td>0,05 s</td><td>{{ts.tp3.durees.0.N}}</td><td>{{ts.tp3.durees.0.df|.0f}} Hz</td><td>{{ts.tp3.durees.0.periodes|.2f}}</td><td class="l">étalé, maximum {{ts.tp3.durees.0.Amax|.3f}} à {{ts.tp3.durees.0.fmax|.0f}} Hz</td></tr>
+<tr><td>0,1 s</td><td>{{ts.tp3.durees.1.N}}</td><td>{{ts.tp3.durees.1.df|.0f}} Hz</td><td>{{ts.tp3.durees.1.periodes|.1f}}</td><td class="l">étalé, {{ts.tp3.X4.A100|.3f}} à 100 Hz et {{ts.tp3.X4.A110|.3f}} à 110 Hz</td></tr>
+<tr><td>0,2 s</td><td>{{ts.tp3.durees.2.N}}</td><td>{{ts.tp3.durees.2.df|.0f}} Hz</td><td>{{ts.tp3.durees.2.periodes|.0f}}</td><td class="l">une raie exacte de {{ts.tp3.durees.2.Amax|.3f}} à {{ts.tp3.durees.2.fmax|.0f}} Hz</td></tr>
+</table></div>
+[[interp]]
+<p>Observer le signal pendant $t_{max}$ revient à le multiplier par une fenêtre rectangulaire : chaque raie est remplacée par un sinus cardinal de largeur $2/t_{max}$, que la TFD échantillonne tous les $\Delta f = 1/t_{max}$. Si la fenêtre contient un nombre entier de périodes (0,2 s, soit 21 périodes), les points tombent sur le sommet et sur les zéros du sinus cardinal : on voit une raie unique, exacte. Sinon, on voit les lobes secondaires et un sommet abaissé (0,457 au lieu de 0,5 à 0,05 s, car 105 Hz n'est qu'à 0,25 pas de la raie de 100 Hz).</p>
+<p>Augmenter $t_{max}$ améliore à la fois la résolution ($\Delta f$ passe de 20 à 5 Hz) et la probabilité de tomber sur un nombre entier de périodes. Pour un signal de fréquence inconnue, on réduit la fuite par une fenêtre de pondération (Hann, Hamming) plutôt qu'en ajustant $t_{max}$.</p>
+[[/interp]]
+[[/q]]
+
+[[q q11 "11" "Indice p tel que $2^p$ dépasse N"]]
+[[enonce]]<p>On se fixe $t_{max} = 0{,}05$ s ; programmer une fonction qui détermine l'indice $p$ tel que $2^p$ est la première valeur qui dépasse le nombre d'échantillons $N$.</p>[[/enonce]]
+[[code traitement-signal/TP3/TP3_TFD.m "fn:indice_p"]]
+[[code traitement-signal/TP3/TP3_TFD.m "Q11"]]
+<p><strong>Résultat.</strong> Pour $t_{max} = 0{,}05$ s, $N = {{ts.tp3.p.N}}$, donc $p = {{ts.tp3.p.p}}$ et $2^p = {{ts.tp3.p.2p}}$.</p>
+[[interp]]
+<p>La comparaison est stricte, comme le demande « dépasse » : pour $N = 64$, la fonction donne $p = {{ts.tp3.p.p_N64}}$, alors que <code>nextpow2(64)</code> donnerait 6 (première puissance de 2 supérieure ou égale). La boucle <code>while</code> fait au plus $\log_2 N + 1$ itérations. La longueur $2^p$ est celle qu'attendent les algorithmes de FFT radix 2, qui divisent récursivement la TFD en deux moitiés.</p>
+[[/interp]]
+[[/q]]
+
+[[q q12 "12" "Ajout de zéros"]]
+[[enonce]]<p>On considère $x_5[n] = x_4[n]$ si $n \le N$ et $x_5[n] = 0$ si $N \le n \le 2^p$. Tracer le spectre d'amplitude de $x_5[n]$. Que constatez-vous ? Quelle est l'utilité de l'ajout des zéros ?</p>[[/enonce]]
+[[note "Remarque sur l'énoncé"]]
+<p>Les deux intervalles se recouvrent en $n = N$ et le second compterait $2^p - N + 1$ points. On retient la lecture habituelle : les $N = 50$ échantillons de $x_4$ ($n = 0$ à $N-1$), suivis de zéros jusqu'à une longueur totale de $2^p = 64$. On divise toujours par le nombre d'échantillons utiles $N$.</p>
+[[/note]]
+[[code traitement-signal/TP3/TP3_TFD.m "Q12"]]
+[[fig ts/tp3/fig12.svg "Effet de l'ajout de zéros sur le spectre de $x_4[n]$"]]
+<p>Le pas de l'axe fréquentiel passe de 20 Hz à {{ts.tp3.zp.df64|.3f}} Hz et le maximum voisin de 105 Hz se situe à {{ts.tp3.zp.f_max|.3f}} Hz, avec une amplitude de {{ts.tp3.zp.A_max|.3f}}. Pour mieux voir l'effet des zéros, on supprime la composante continue.</p>
+[[code traitement-signal/TP3/TP3_TFD.m "Complement"]]
+[[fig ts/tp3/fig13.svg "Cosinus à 105 Hz seul, avec et sans ajout de zéros"]]
+<p>Avec 4096 points, le maximum est trouvé à {{ts.tp3.zp.sans_dc_f|.2f}} Hz avec une amplitude de {{ts.tp3.zp.sans_dc_A|.3f}}, proches des valeurs réelles (105 Hz et 0,5).</p>
+[[interp]]
+<p>L'ajout de zéros ne crée aucune information : il <strong>interpole</strong> le spectre, en calculant plus de points de la même courbe continue (la TFD à temps discret de la suite de 50 points). La courbe à 4096 points montre cette forme, dont la grille à 64 points n'est qu'un échantillonnage. Avec 64 points, la composante continue n'est plus échantillonnée sur ses zéros : ses lobes secondaires deviennent visibles et s'ajoutent à la raie du cosinus, d'où 0,748 au lieu de 0,5. Sans composante continue, l'interpolation fine retrouve la fréquence (104,98 Hz) et l'amplitude (0,510, le léger excès venant du lobe de l'image à −105 Hz).</p>
+<p>L'ajout de zéros sert donc à lire plus précisément la position et l'amplitude d'un pic, et à obtenir une longueur égale à une puissance de 2 pour la FFT. Il <strong>n'améliore pas la résolution</strong> : la largeur du lobe principal ($2/t_{max} = 40$ Hz) ne dépend que de la durée d'observation. Deux raies distantes de moins de 20 Hz resteraient inséparables quel que soit le nombre de zéros.</p>
+[[/interp]]
+[[/q]]
+
+[[part conclusion "Conclusion générale"]]
+<p>La TFD doit être divisée par $N$ et graduée en hertz pour lire les bonnes amplitudes et fréquences. Une composante continue produit une raie en $f = 0$ égale à la valeur moyenne ; un retard modifie la phase mais pas le module. La fréquence est mesurée exactement si la durée d'observation contient un nombre entier de périodes ; sinon, il y a fuite spectrale. La résolution dépend de $t_{max}$ seulement, tandis que l'ajout de zéros ne fait qu'affiner la grille de fréquences et préparer une FFT de longueur $2^p$.</p>

@@ -1,0 +1,29 @@
+{
+  "identite": {
+    "noms": "……………………………………",
+    "groupe": "…………",
+    "enseignant": "……………………",
+    "date": "…… / …… / ………"
+  },
+  "notions_filtres": [
+    "Échantillonnage",
+    "Shannon",
+    "Repliement",
+    "Quantification",
+    "Convolution",
+    "FFT",
+    "Fuite spectrale",
+    "Transformée en Z",
+    "Pôles et zéros",
+    "Stabilité",
+    "BOZ",
+    "c2d",
+    "Jury",
+    "Lieu des racines",
+    "Erreur statique",
+    "PID",
+    "MCC",
+    "Simulink"
+  ],
+  "depot": "https://github.com/mednourbenali5-max/tp-signal-automatique"
+}

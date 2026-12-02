@@ -1,0 +1,224 @@
+---
+id: ts-tp2
+module: ts
+num: 2
+titre: Convolution des signaux numériques
+sous_titre: Convolution linéaire et circulaire, méthode directe et méthode FFT
+resume: Programmation de la convolution linéaire et circulaire par retournement et décalage, puis par FFT ; longueur des résultats et vérification analytique.
+scripts: traitement-signal/TP2/TP2_convolution.m
+notions: Convolution, fliplr, Convolution circulaire, FFT, Repliement temporel, Zero-padding
+---
+[[part objectifs "Objectifs et démarche"]]
+<p>Programmer la convolution linéaire et la convolution circulaire de signaux numériques, par la méthode directe (retournement, décalage, produit, somme) puis par la FFT, vérifier la longueur des résultats et les comparer au calcul analytique.</p>
+<p>Les quatre routines (<code>conv_lin</code>, <code>conv_lin_fft</code>, <code>conv_circ</code>, <code>conv_circ_fft</code>) sont des fonctions locales placées à la fin du script <code>TP2_convolution.m</code> (MATLAB R2016b ou plus récent). Elles sont comparées à la fonction <code>conv</code> de MATLAB.</p>
+
+[[part pa "A. Produit de convolution linéaire"]]
+<p>Pour $x(n)$ de longueur $N$ et $g(n)$ de longueur $M$, tous deux nuls ailleurs :</p>
+$$y(n) = x(n) * g(n) = \sum_{m=-\infty}^{+\infty} x(m)\,g(n-m)$$
+
+[[q qa1 "1" "Routine de convolution discrète"]]
+[[enonce]]<p>Proposer une routine MATLAB qui met en œuvre la convolution discrète. Pour faire le retournement temporel, utiliser la commande <code>fliplr</code>.</p>[[/enonce]]
+<p>La routine suit les quatre étapes de la définition : retournement de $g$ avec <code>fliplr</code>, décalage de $n$ échantillons, multiplication terme à terme avec $x$, puis somme. Les zéros ajoutés de part et d'autre de $x$ donnent aux deux vecteurs la même taille, ce qui évite tout test de bord.</p>
+[[code traitement-signal/TP2/TP2_convolution.m "fn:conv_lin"]]
+[[interp]]
+<p>Le vecteur <code>h</code> construit à l'itération $n$ contient $g(n-m)$ aligné sur l'axe des $m$ de <code>x1</code> : <code>sum(x1.*h)</code> réalise exactement la somme de la définition, réduite aux termes non nuls. La routine effectue $L = N+M-1$ produits scalaires de longueur $N+2M-2$ : son coût croît comme $N \times M$, ce qui reste négligeable ici mais motivera la méthode par FFT pour de longues séquences.</p>
+[[/interp]]
+[[/q]]
+
+[[q qa2 "2" "Application à x(n) et g(n), N = 10 et M = 2N"]]
+[[enonce]]<p>Utiliser cette routine pour le calcul du produit de convolution de $x(n) = 1$ pour $0 \le n \le N-1$ ($N = 10$) et de $g(n) = 0{,}7^n$ pour $0 \le n \le M-1$ ($M = 2N$).</p>[[/enonce]]
+[[code traitement-signal/TP2/TP2_convolution.m "A - Q2"]]
+[[fig ts/tp2/fig01.svg "Signaux $x(n)$, $g(n)$ et leur convolution $y(n)$"]]
+[[fig ts/tp2/fig02.svg "Retournement et décalage de $g$ : position de $g(n-m)$ sous $x(m)$ pour n = 0, 5, 14 et 24"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>n</th><th>y(n)</th><th>n</th><th>y(n)</th><th>n</th><th>y(n)</th></tr>
+<tr><td>0</td><td>{{ts.tp2.A.y.0|.4f}}</td><td>10</td><td>{{ts.tp2.A.y.10|.4f}}</td><td>20</td><td>{{ts.tp2.A.y.20|.4f}}</td></tr>
+<tr><td>1</td><td>{{ts.tp2.A.y.1|.4f}}</td><td>11</td><td>{{ts.tp2.A.y.11|.4f}}</td><td>21</td><td>{{ts.tp2.A.y.21|.4f}}</td></tr>
+<tr><td>2</td><td>{{ts.tp2.A.y.2|.4f}}</td><td>12</td><td>{{ts.tp2.A.y.12|.4f}}</td><td>22</td><td>{{ts.tp2.A.y.22|.4f}}</td></tr>
+<tr><td>3</td><td>{{ts.tp2.A.y.3|.4f}}</td><td>13</td><td>{{ts.tp2.A.y.13|.4f}}</td><td>23</td><td>{{ts.tp2.A.y.23|.4f}}</td></tr>
+<tr><td>4</td><td>{{ts.tp2.A.y.4|.4f}}</td><td>14</td><td>{{ts.tp2.A.y.14|.4f}}</td><td>24</td><td>{{ts.tp2.A.y.24|.4f}}</td></tr>
+<tr><td>5</td><td>{{ts.tp2.A.y.5|.4f}}</td><td>15</td><td>{{ts.tp2.A.y.15|.4f}}</td><td>25</td><td>{{ts.tp2.A.y.25|.4f}}</td></tr>
+<tr><td>6</td><td>{{ts.tp2.A.y.6|.4f}}</td><td>16</td><td>{{ts.tp2.A.y.16|.4f}}</td><td>26</td><td>{{ts.tp2.A.y.26|.4f}}</td></tr>
+<tr><td>7</td><td>{{ts.tp2.A.y.7|.4f}}</td><td>17</td><td>{{ts.tp2.A.y.17|.4f}}</td><td>27</td><td>{{ts.tp2.A.y.27|.4f}}</td></tr>
+<tr><td>8</td><td>{{ts.tp2.A.y.8|.4f}}</td><td>18</td><td>{{ts.tp2.A.y.18|.4f}}</td><td>28</td><td>{{ts.tp2.A.y.28|.4f}}</td></tr>
+<tr><td>9</td><td>{{ts.tp2.A.y.9|.4f}}</td><td>19</td><td>{{ts.tp2.A.y.19|.4f}}</td><td></td><td></td></tr>
+</table></div>
+<p><strong>Vérification analytique.</strong> En posant $k = n-m$, la somme porte sur les puissances $0{,}7^k$ dont l'indice reste dans le recouvrement des deux supports :</p>
+$$y(n) = \begin{cases} \dfrac{1-0{,}7^{\,n+1}}{0{,}3} & 0 \le n \le 9 \\[2mm] 0{,}7^{\,n-9}\,\dfrac{1-0{,}7^{10}}{0{,}3} & 10 \le n \le 19 \\[2mm] \dfrac{0{,}7^{\,n-9}-0{,}7^{20}}{0{,}3} & 20 \le n \le 28 \end{cases}$$
+<p>Par exemple $y(0) = 1$, $y(9) \approx 3{,}2392$ et $y(28) = 0{,}7^{19} \approx 0{,}0011$, comme dans le tableau. L'écart maximal entre la routine et la fonction <code>conv</code> de MATLAB vaut {{ts.tp2.A.ecart_conv|.1e}}, et l'écart avec la formule analytique {{ts.tp2.A.ecart_analytique|.1e}}.</p>
+[[interp]]
+<p>$y(n)$ croît tant que le recouvrement entre $x(m)$ et $g(n-m)$ s'élargit, atteint son maximum {{ts.tp2.A.ymax|.4f}} en $n = {{ts.tp2.A.nmax}}$, quand les dix échantillons de $x$ voient les dix plus grandes valeurs de $g$, puis décroît géométriquement (facteur 0,7 par pas) lorsque la fenêtre de $x$ ne couvre plus que la queue de $g$. La figure de retournement rend cette lecture visible : à $n = 0$ seul $g(0)$ chevauche $x$, à $n = 24$ seule la queue de $g$ intervient.</p>
+<p>Physiquement, $x$ est une impulsion rectangulaire et $g$ la réponse impulsionnelle d'un filtre passe-bas du premier ordre : $y$ est la charge puis la décharge du filtre, avec une valeur maximale proche du gain statique $1/(1-0{,}7) = 3{,}33$, non atteint car l'impulsion ne dure que dix pas.</p>
+[[/interp]]
+[[/q]]
+
+[[q qa3 "3" "Longueur du résultat"]]
+[[enonce]]<p>Vérifier que la longueur du signal $y(n) = x(n)*g(n)$ est de « M+N−1 ».</p>[[/enonce]]
+[[code traitement-signal/TP2/TP2_convolution.m "A - Q3"]]
+<p>La routine donne <strong>{{ts.tp2.A.L}} échantillons</strong>, soit $M+N-1 = 20+10-1$.</p>
+<p><strong>Démonstration.</strong> Un terme $x(m)\,g(n-m)$ est non nul seulement si $0 \le m \le N-1$ et $0 \le n-m \le M-1$. En additionnant les deux encadrements, $0 \le n \le N+M-2$, ce qui fait $N+M-1$ valeurs.</p>
+[[interp]]
+<p>La longueur $N+M-1$ est la durée pendant laquelle les deux supports se recouvrent au moins partiellement : le signal de sortie « déborde » de la durée de l'entrée de $M-1$ échantillons, ce qui correspond au temps de réponse du filtre $g$. Cette longueur fixe la taille minimale de la FFT à utiliser à la question suivante.</p>
+[[/interp]]
+[[/q]]
+
+[[q qa4 "4" "Convolution linéaire par FFT"]]
+[[enonce]]<p>Proposer une routine MATLAB pour le calcul de la convolution linéaire en utilisant la <code>fft</code>.</p>[[/enonce]]
+<p>Le produit de deux TFD correspond à une convolution <em>circulaire</em>. Pour obtenir la convolution linéaire, on complète d'abord $x$ et $g$ par des zéros jusqu'à la longueur $L = N+M-1$, puis $y = \mathrm{IFFT}\{\mathrm{FFT}(x_1)\cdot\mathrm{FFT}(g_1)\}$.</p>
+[[code traitement-signal/TP2/TP2_convolution.m "fn:conv_lin_fft"]]
+[[code traitement-signal/TP2/TP2_convolution.m "A - Q4"]]
+[[fig ts/tp2/fig03.svg "Convolution linéaire : méthode directe et méthode FFT"]]
+[[interp]]
+<p>Les deux méthodes donnent le même résultat, avec un écart de {{ts.tp2.A.ecart_fft|.1e}} dû aux arrondis ; <code>real</code> supprime la partie imaginaire résiduelle de même ordre. Le remplissage par des zéros est indispensable : avec seulement $\max(N, M)$ points, la partie de $y$ qui dépasse se replierait sur le début (voir la partie B). Pour de longues séquences, le calcul par FFT coûte de l'ordre de $L\log_2 L$ opérations au lieu de $N\times M$ : c'est la base du filtrage rapide (méthodes overlap-add et overlap-save).</p>
+[[/interp]]
+[[/q]]
+
+[[q qa5 "5" "Calcul analytique de f(n) * h(n)"]]
+[[enonce]]<p>Calculer analytiquement la convolution discrète de $f(n) = e^{0{,}1n}$ et de $h(n) = e^{-0{,}1n}$, avec $N = 3$ et $M = 2N$.</p>[[/enonce]]
+[[note "Remarque sur l'énoncé"]]
+<p>L'énoncé écrit le support de $f(n)$ sous la forme $0 \le n \le M-1$ tout en indiquant $N = 3$ en regard. Par analogie avec la question 2 ($x$ de longueur $N$, $g$ de longueur $M$), on prend $f$ de longueur $N = 3$ et $h$ de longueur $M = 6$.</p>
+[[/note]]
+<p>Avec $f(n) = e^{0{,}1n}$ pour $0 \le n \le 2$ et $h(n) = e^{-0{,}1n}$ pour $0 \le n \le 5$ :</p>
+$$y(n) = \sum_m e^{0{,}1m}\,e^{-0{,}1(n-m)} = e^{-0{,}1n} \sum_{m=\max(0,\,n-5)}^{\min(2,\,n)} e^{0{,}2m}$$
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>n</th><th class="l">Expression analytique</th><th>Valeur</th></tr>
+<tr><td>0</td><td class="l">$1$</td><td>{{ts.tp2.A_fh.ya.0|.4f}}</td></tr>
+<tr><td>1</td><td class="l">$e^{-0{,}1}\,(1 + e^{0{,}2})$</td><td>{{ts.tp2.A_fh.ya.1|.4f}}</td></tr>
+<tr><td>2</td><td class="l">$e^{-0{,}2}\,(1 + e^{0{,}2} + e^{0{,}4})$</td><td>{{ts.tp2.A_fh.ya.2|.4f}}</td></tr>
+<tr><td>3</td><td class="l">$e^{-0{,}3}\,(1 + e^{0{,}2} + e^{0{,}4})$</td><td>{{ts.tp2.A_fh.ya.3|.4f}}</td></tr>
+<tr><td>4</td><td class="l">$e^{-0{,}4}\,(1 + e^{0{,}2} + e^{0{,}4})$</td><td>{{ts.tp2.A_fh.ya.4|.4f}}</td></tr>
+<tr><td>5</td><td class="l">$e^{-0{,}5}\,(1 + e^{0{,}2} + e^{0{,}4})$</td><td>{{ts.tp2.A_fh.ya.5|.4f}}</td></tr>
+<tr><td>6</td><td class="l">$e^{-0{,}6}\,(e^{0{,}2} + e^{0{,}4})$</td><td>{{ts.tp2.A_fh.ya.6|.4f}}</td></tr>
+<tr><td>7</td><td class="l">$e^{-0{,}3}$</td><td>{{ts.tp2.A_fh.ya.7|.4f}}</td></tr>
+</table></div>
+[[code traitement-signal/TP2/TP2_convolution.m "A - Q5"]]
+[[interp]]
+<p>Le résultat a bien $M+N-1 = 8$ échantillons. La structure en trois régimes de la question 2 se retrouve : montée pour $n \le 2$ (recouvrement croissant), plateau décroissant pour $2 \le n \le 5$ où la somme intérieure est constante ($1 + e^{0{,}2} + e^{0{,}4} = 3{,}7132$) et seul le facteur $e^{-0{,}1n}$ décroît, puis descente finale quand $f$ sort du support de $h$. Le maximum, {{ts.tp2.A_fh.ya.2|.4f}}, est atteint en $n = 2$, au premier recouvrement complet.</p>
+[[/interp]]
+[[/q]]
+
+[[q qa6 "6" "Partie A appliquée à f(n) et h(n)"]]
+[[enonce]]<p>Répéter la partie A pour les deux séquences $f(n)$ et $h(n)$.</p>[[/enonce]]
+[[code traitement-signal/TP2/TP2_convolution.m "A - Q6"]]
+[[fig ts/tp2/fig04.svg "Séquences $f(n)$, $h(n)$ et convolution linéaire par les deux méthodes"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>n</th><th>Analytique</th><th>Directe</th><th>FFT</th></tr>
+<tr><td>0</td><td>{{ts.tp2.A_fh.ya.0|.4f}}</td><td>{{ts.tp2.A_fh.y.0|.4f}}</td><td>{{ts.tp2.A_fh.yfft.0|.4f}}</td></tr>
+<tr><td>1</td><td>{{ts.tp2.A_fh.ya.1|.4f}}</td><td>{{ts.tp2.A_fh.y.1|.4f}}</td><td>{{ts.tp2.A_fh.yfft.1|.4f}}</td></tr>
+<tr><td>2</td><td>{{ts.tp2.A_fh.ya.2|.4f}}</td><td>{{ts.tp2.A_fh.y.2|.4f}}</td><td>{{ts.tp2.A_fh.yfft.2|.4f}}</td></tr>
+<tr><td>3</td><td>{{ts.tp2.A_fh.ya.3|.4f}}</td><td>{{ts.tp2.A_fh.y.3|.4f}}</td><td>{{ts.tp2.A_fh.yfft.3|.4f}}</td></tr>
+<tr><td>4</td><td>{{ts.tp2.A_fh.ya.4|.4f}}</td><td>{{ts.tp2.A_fh.y.4|.4f}}</td><td>{{ts.tp2.A_fh.yfft.4|.4f}}</td></tr>
+<tr><td>5</td><td>{{ts.tp2.A_fh.ya.5|.4f}}</td><td>{{ts.tp2.A_fh.y.5|.4f}}</td><td>{{ts.tp2.A_fh.yfft.5|.4f}}</td></tr>
+<tr><td>6</td><td>{{ts.tp2.A_fh.ya.6|.4f}}</td><td>{{ts.tp2.A_fh.y.6|.4f}}</td><td>{{ts.tp2.A_fh.yfft.6|.4f}}</td></tr>
+<tr><td>7</td><td>{{ts.tp2.A_fh.ya.7|.4f}}</td><td>{{ts.tp2.A_fh.y.7|.4f}}</td><td>{{ts.tp2.A_fh.yfft.7|.4f}}</td></tr>
+</table></div>
+[[interp]]
+<p>La méthode directe, la FFT et le calcul analytique concordent à {{ts.tp2.A_fh.ecart|.1e}} près, et la longueur vaut bien 8. Les routines, écrites pour des longueurs quelconques, n'ont demandé aucune modification : seule la donnée change. La concordance avec la formule fermée valide à la fois le calcul à la main et le programme.</p>
+[[/interp]]
+[[/q]]
+
+[[part pb "B. Produit de convolution circulaire"]]
+<p>Pour deux suites de longueur $N$ :</p>
+$$y(m) = x(n) \circledast g(n) = \sum_{n=0}^{N-1} x(n)\,g\big(\langle m-n\rangle_N\big), \qquad 0 \le m \le N-1$$
+<p>où $\langle k\rangle_N$ désigne le reste de la division de $k$ par $N$ (indice modulo $N$).</p>
+
+[[q qb1 "1" "Routine de convolution circulaire, M = N = 10"]]
+[[enonce]]<p>Proposer une routine MATLAB pour calculer la convolution circulaire $y(n)$ des deux suites $x(n) = 1$ et $g(n) = 0{,}7^n$ pour $0 \le n \le M-1$, avec $M = N = 10$.</p>[[/enonce]]
+<p>On construit d'abord $g(\langle -n\rangle_N) = [g(0), g(N-1), \dots, g(1)]$, retournement circulaire qui laisse $g(0)$ en tête, puis on lui applique un décalage circulaire de $m$ positions avec <code>circshift</code>.</p>
+[[code traitement-signal/TP2/TP2_convolution.m "fn:conv_circ"]]
+[[code traitement-signal/TP2/TP2_convolution.m "B - Q1"]]
+<p><strong>Résultat.</strong> Les dix valeurs sont égales. Comme $x(n) = 1$ sur toute la période, chaque $y(m)$ est la somme de tous les échantillons de $g$ :</p>
+$$y(m) = \sum_{k=0}^{9} 0{,}7^k = \frac{1-0{,}7^{10}}{0{,}3} \approx {{ts.tp2.B.somme_g|.4f}}$$
+[[interp]]
+<p>Le retournement circulaire diffère du retournement linéaire de <code>fliplr</code> : il garde $g(0)$ à l'indice 0 et renverse le reste. Le résultat constant n'est pas un hasard : une suite constante est invariante par décalage circulaire, donc tous les produits scalaires sont identiques. C'est aussi la lecture fréquentielle : la TFD de $x$ ne contient que la raie $k = 0$, et le produit des TFD ne garde que la composante continue de $g$.</p>
+[[/interp]]
+[[/q]]
+
+[[q qb2 "2" "Convolution circulaire par FFT"]]
+[[enonce]]<p>Proposer une routine MATLAB pour le calcul de la convolution circulaire des suites précédentes en utilisant la <code>fft</code>.</p>[[/enonce]]
+<p>Aucun zéro n'est ajouté : la TFD sur $N$ points réalise directement la convolution circulaire.</p>
+[[code traitement-signal/TP2/TP2_convolution.m "fn:conv_circ_fft"]]
+[[code traitement-signal/TP2/TP2_convolution.m "B - Q2"]]
+[[fig ts/tp2/fig05.svg "Convolution linéaire (19 points) et convolution circulaire (10 points) de $x(n)$ et $g(n)$"]]
+[[interp]]
+<p>Les méthodes directe et FFT concordent (écart de {{ts.tp2.B.ecart_fft|.1e}}) : c'est la propriété $\mathrm{TFD}\{x \circledast g\} = X[k]\,G[k]$, qui n'est valable que pour la convolution circulaire. La comparaison avec la convolution linéaire de la figure montre l'effet du modulo : les 9 échantillons qui dépassent la période se replient sur le début, ce qui transforme la courbe en cloche en une suite constante.</p>
+[[/interp]]
+[[/q]]
+
+[[q qb3 "3" "Longueur du résultat"]]
+[[enonce]]<p>Vérifier que la longueur du signal résultant $y(n)$ est $N$.</p>[[/enonce]]
+[[code traitement-signal/TP2/TP2_convolution.m "B - Q3"]]
+<p>Le signal obtenu contient <strong>N = {{ts.tp2.B.L}} échantillons</strong>. En effet, l'indice $\langle m-n\rangle_N$ est périodique de période $N$, donc $y(m+N) = y(m)$ : il suffit de calculer une période.</p>
+<p><strong>Lien avec la convolution linéaire</strong> (ici de longueur $2N-1 = 19$) : la partie qui dépasse $N$ se replie sur le début, $y_c(m) = y_l(m) + y_l(m+N)$.</p>
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>m</th><th>$y_l(m)$</th><th>$y_l(m+N)$</th><th>$y_c(m)$</th></tr>
+<tr><td>0</td><td>{{ts.tp2.B.yl.0|.4f}}</td><td>{{ts.tp2.B.yl.10|.4f}}</td><td>{{ts.tp2.B.yc.0|.4f}}</td></tr>
+<tr><td>1</td><td>{{ts.tp2.B.yl.1|.4f}}</td><td>{{ts.tp2.B.yl.11|.4f}}</td><td>{{ts.tp2.B.yc.1|.4f}}</td></tr>
+<tr><td>2</td><td>{{ts.tp2.B.yl.2|.4f}}</td><td>{{ts.tp2.B.yl.12|.4f}}</td><td>{{ts.tp2.B.yc.2|.4f}}</td></tr>
+<tr><td>3</td><td>{{ts.tp2.B.yl.3|.4f}}</td><td>{{ts.tp2.B.yl.13|.4f}}</td><td>{{ts.tp2.B.yc.3|.4f}}</td></tr>
+<tr><td>4</td><td>{{ts.tp2.B.yl.4|.4f}}</td><td>{{ts.tp2.B.yl.14|.4f}}</td><td>{{ts.tp2.B.yc.4|.4f}}</td></tr>
+<tr><td>5</td><td>{{ts.tp2.B.yl.5|.4f}}</td><td>{{ts.tp2.B.yl.15|.4f}}</td><td>{{ts.tp2.B.yc.5|.4f}}</td></tr>
+<tr><td>6</td><td>{{ts.tp2.B.yl.6|.4f}}</td><td>{{ts.tp2.B.yl.16|.4f}}</td><td>{{ts.tp2.B.yc.6|.4f}}</td></tr>
+<tr><td>7</td><td>{{ts.tp2.B.yl.7|.4f}}</td><td>{{ts.tp2.B.yl.17|.4f}}</td><td>{{ts.tp2.B.yc.7|.4f}}</td></tr>
+<tr><td>8</td><td>{{ts.tp2.B.yl.8|.4f}}</td><td>{{ts.tp2.B.yl.18|.4f}}</td><td>{{ts.tp2.B.yc.8|.4f}}</td></tr>
+<tr><td>9</td><td>{{ts.tp2.B.yl.9|.4f}}</td><td>0,0000</td><td>{{ts.tp2.B.yc.9|.4f}}</td></tr>
+</table></div>
+[[interp]]
+<p>La convolution circulaire n'a que $N$ échantillons, alors que la convolution linéaire en a $2N-1$ : l'information excédentaire n'est pas perdue mais additionnée au début de la période. Le tableau vérifie la relation de repliement à {{ts.tp2.B.ecart_rep|.1e}} près. C'est l'équivalent temporel du repliement spectral du TP1 : échantillonner le spectre (TFD sur $N$ points) périodise le signal en temps. Pour que la convolution circulaire coïncide avec la linéaire, il faut $N \ge N_x + N_g - 1$.</p>
+[[/interp]]
+[[/q]]
+
+[[q qb4 "4" "Calcul analytique de la convolution circulaire de f et h, N = 3"]]
+[[enonce]]<p>Calculer analytiquement la convolution circulaire de $f(n) = e^{0{,}1n}$ et $h(n) = e^{-0{,}1n}$, avec $N = 3$ et $M = N$.</p>[[/enonce]]
+<p>$f = [1,\ e^{0{,}1},\ e^{0{,}2}]$ et $h = [1,\ e^{-0{,}1},\ e^{-0{,}2}]$. Avec les indices pris modulo 3 :</p>
+<ul>
+<li>$y(0) = f(0)h(0) + f(1)h(2) + f(2)h(1) = 1 + e^{-0{,}1} + e^{0{,}1}$</li>
+<li>$y(1) = f(0)h(1) + f(1)h(0) + f(2)h(2) = e^{-0{,}1} + e^{0{,}1} + 1$</li>
+<li>$y(2) = f(0)h(2) + f(1)h(1) + f(2)h(0) = e^{-0{,}2} + 1 + e^{0{,}2}$</li>
+</ul>
+<p>Soit $y = [{{ts.tp2.B_fh.ya.0|.4f}} ;\ {{ts.tp2.B_fh.ya.1|.4f}} ;\ {{ts.tp2.B_fh.ya.2|.4f}}]$.</p>
+<p><strong>Vérification par repliement.</strong> La convolution linéaire de ces deux suites vaut $[{{ts.tp2.B_fh.yl.0|.4f}} ;\ {{ts.tp2.B_fh.yl.1|.4f}} ;\ {{ts.tp2.B_fh.yl.2|.4f}} ;\ {{ts.tp2.B_fh.yl.3|.4f}} ;\ {{ts.tp2.B_fh.yl.4|.4f}}]$. On retrouve $y(0) = 1{,}0000 + 2{,}0100$, $y(1) = 2{,}0100 + 1{,}0000$ et $y(2) = 3{,}0401$.</p>
+[[code traitement-signal/TP2/TP2_convolution.m "B - Q4"]]
+[[note "Remarque sur l'énoncé"]]
+<p>La numérotation de la partie B passe de la question 4 à la question 6 : il n'y a pas de question 5. La numérotation du fascicule est conservée ici.</p>
+[[/note]]
+[[interp]]
+<p>Le résultat présente une symétrie remarquable : $y(0) = y(1) = 1 + 2\cosh(0{,}1)$ et $y(2) = 1 + 2\cosh(0{,}2)$. Elle vient de $h(n) = 1/f(n)$ : les produits valent $f(n)\,h(k) = e^{0{,}1(n-k)}$ avec $k = \langle m-n\rangle_3$, et pour chaque $m$ les écarts $n-k$ prennent les valeurs $\{0, \pm 1\}$ ($m = 0$ et $m = 1$) ou $\{0, \pm 2\}$ ($m = 2$), d'où des paires $e^{\pm a}$. Le repliement $y_c(m) = y_l(m) + y_l(m+3)$ donne la même chose que la somme modulo 3 : les deux calculs se contrôlent mutuellement.</p>
+[[/interp]]
+[[/q]]
+
+[[q qb6 "6" "Partie B appliquée à f(n) et h(n)"]]
+[[enonce]]<p>Répéter la partie B pour les deux séquences $f(n)$ et $h(n)$.</p>[[/enonce]]
+[[code traitement-signal/TP2/TP2_convolution.m "B - Q6"]]
+[[fig ts/tp2/fig06.svg "Séquences $f(n)$, $h(n)$ et leur convolution circulaire sur 3 points"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>m</th><th>Analytique</th><th>Directe</th><th>FFT</th></tr>
+<tr><td>0</td><td>{{ts.tp2.B_fh.ya.0|.4f}}</td><td>{{ts.tp2.B_fh.yc.0|.4f}}</td><td>{{ts.tp2.B_fh.ycfft.0|.4f}}</td></tr>
+<tr><td>1</td><td>{{ts.tp2.B_fh.ya.1|.4f}}</td><td>{{ts.tp2.B_fh.yc.1|.4f}}</td><td>{{ts.tp2.B_fh.ycfft.1|.4f}}</td></tr>
+<tr><td>2</td><td>{{ts.tp2.B_fh.ya.2|.4f}}</td><td>{{ts.tp2.B_fh.yc.2|.4f}}</td><td>{{ts.tp2.B_fh.ycfft.2|.4f}}</td></tr>
+</table></div>
+[[interp]]
+<p>Les trois méthodes concordent ({{ts.tp2.B_fh.ecart|.1e}}) et la longueur est bien $N = 3$. Comparée à la convolution linéaire de longueur 5, la convolution circulaire « écrase » les deux derniers échantillons sur les deux premiers : c'est pourquoi ses valeurs (environ 3) dépassent celles de la convolution linéaire en début de période.</p>
+[[/interp]]
+[[/q]]
+
+[[part annexe "Annexe : programmes 01 et 02 du fascicule"]]
+<p>Les deux programmes fournis avec le fascicule ont été exécutés tels quels (sans les <code>pause</code>) pour vérifier leurs résultats.</p>
+[[code traitement-signal/TP2/TP2_convolution.m "Annexe"]]
+[[note "Constats sur les programmes du fascicule"]]
+<ul>
+<li><strong>Programme 01.</strong> <code>n = 0:20</code> donne {{ts.tp2.fascicule.p01_M}} échantillons de $g$ au lieu de $M = 2N = 20$. La boucle <code>k = 0:rg+rx-1</code> calcule {{ts.tp2.fascicule.p01_len}} valeurs, dont une dernière nulle : le vecteur obtenu a la longueur $M+N$ et non $M+N-1$. Les 30 premières valeurs sont justes (écart {{ts.tp2.fascicule.p01_ecart|.1e}} avec <code>conv</code>).</li>
+<li><strong>Programme 02.</strong> L'itération <code>k = 0</code> calcule <code>y(1)</code> avec le retournement linéaire, puis l'itération <code>k = 1</code> l'écrase avec la bonne valeur. Le résultat final est donc exact (écart {{ts.tp2.fascicule.p02_ecart|.1e}}), mais la première itération est inutile.</li>
+</ul>
+<p>Les routines de ce compte rendu évitent ces deux écueils : longueur $M+N-1$ exacte et retournement circulaire explicite.</p>
+[[/note]]
+
+[[part conclusion "Conclusion générale"]]
+<div class="tbl-wrap"><table class="tbl">
+<tr><th></th><th>Convolution linéaire</th><th>Convolution circulaire</th></tr>
+<tr><td>Longueurs des entrées</td><td>$N$ et $M$ quelconques</td><td>même longueur $N$</td></tr>
+<tr><td>Longueur du résultat</td><td>$N+M-1$</td><td>$N$</td></tr>
+<tr><td>Décalage</td><td>simple</td><td>modulo $N$</td></tr>
+<tr><td>Calcul par FFT</td><td>avec ajout de zéros jusqu'à $N+M-1$</td><td>sans ajout de zéros</td></tr>
+</table></div>
+<p>La méthode directe et la méthode FFT donnent les mêmes résultats. Sans zéros ajoutés, la FFT calcule une convolution circulaire, c'est-à-dire la convolution linéaire repliée sur $N$ points ; avec un remplissage jusqu'à au moins $N+M-1$ points, elle donne la convolution linéaire. Pour de longues séquences, la FFT demande beaucoup moins d'opérations (de l'ordre de $L\log L$) que le calcul direct (de l'ordre de $N\times M$), ce qui en fait l'outil de base du filtrage numérique rapide.</p>

@@ -1,0 +1,185 @@
+---
+id: ae-tp3
+module: ae
+num: 3
+titre: Stabilité et précision d'un système échantillonné asservi
+sous_titre: Correcteur proportionnel numérique, critère de Jury, lieu des racines et erreur statique
+resume: Boucle échantillonnée avec bloqueur d'ordre zéro et correcteur C = K, pour 1/(s+1) puis pour un réservoir d'eau : fonction de transfert en z, stabilité en fonction de K et de T, précision.
+scripts: automatique-echantillonnee/TP3/TP3_stabilite_precision.m
+generateur: automatique-echantillonnee/TP3/generate_slx_TP3.m
+slx: TP3_II_boucle_echantillonnee.slx, TP3_III_reservoir.slx
+notions: Stabilité, Jury, Lieu des racines, Erreur statique, BOZ, Transformée en Z, Correcteur proportionnel, Réservoir, Simulink
+---
+[[part but "I. But"]]
+<p>Étudier la stabilité d'un système échantillonné en tenant compte de l'effet de la période d'échantillonnage $T$ et du correcteur numérique proportionnel $C = K$, puis sa précision en régime permanent.</p>
+<p><strong>Rappel : stabilité en temps discret.</strong> Un système échantillonné est stable si et seulement si tous les pôles de sa fonction de transfert en $z$ sont strictement à l'intérieur du cercle unité. Pour un polynôme caractéristique du premier ordre $P(z) = z + p_0$, le critère de Jury se réduit à $P(1) > 0$ et $(-1)^1 P(-1) > 0$, c'est-à-dire $|p_0| < 1$.</p>
+
+[[part p2 "II. Stabilité d'un système échantillonné à correcteur numérique"]]
+<p>Le système $G_1(s) = \dfrac{1}{s+1}$ est commandé par $C = K$ à travers un échantillonneur et un bloqueur $B_0(s) = \dfrac{1-e^{-sT}}{s}$, en retour unitaire (figure 3.1). Les valeurs numériques sont données pour $T = 0{,}5$ s ; l'effet de $T$ est étudié à la question 7.</p>
+[[note "Remarque sur l'énoncé"]]
+<p>La numérotation de cette partie commence à la question 3 (il n'y a pas de questions 1 et 2). La numérotation du fascicule est conservée.</p>
+[[/note]]
+
+[[q q23 "3" "Fonction de transfert en z en boucle fermée"]]
+[[enonce]]<p>Calculer la transformation en z $G(z)$ en boucle fermée de ce système.</p>[[/enonce]]
+<p>La chaîne directe, vue des échantillons, est $K\,G(z)$ avec</p>
+$$G(z) = (1-z^{-1})\,\mathcal{Z}\!\left\{\frac{1}{s(s+1)}\right\} = \frac{z-1}{z}\left(\frac{z}{z-1}-\frac{z}{z-a}\right) = \frac{1-a}{z-a}, \qquad a = e^{-T}.$$
+<p>La boucle fermée à retour unitaire s'écrit</p>
+$$F(z) = \frac{K\,G(z)}{1+K\,G(z)} = \frac{K(1-a)}{z - a + K(1-a)} .$$
+<p>Pour $T = 0{,}5$ s : $a = e^{-0{,}5} = {{ae.tp3.II.a|.4f}}$, $G(z) = \dfrac{ {{ae.tp3.II.b|.4f}} }{z - {{ae.tp3.II.a|.4f}} }$ et, pour $K = 1$, $F(z) = \dfrac{ {{ae.tp3.II.cas.0.Fz.num.0|.4f}} }{z - {{ae.tp3.II.cas.0.pole|.4f}} }$.</p>
+[[code automatique-echantillonnee/TP3/TP3_stabilite_precision.m "II-3"]]
+[[interp]]
+<p>Le bloqueur et l'échantillonneur rendent la chaîne directe calculable en $z$ : le pôle continu $-1$ devient $z = e^{-T}$, et la boucle fermée reste du premier ordre. Son unique pôle, $z_p = a - K(1-a)$, se déplace vers la gauche quand $K$ augmente : c'est lui qui va porter toute la discussion de stabilité.</p>
+[[/interp]]
+[[/q]]
+
+[[q q24 "4" "Vérification par tf, c2d et feedback"]]
+[[enonce]]<p>Vérifier par MATLAB votre calcul par les commandes <code>tf</code>, <code>c2d</code> et <code>feedback</code>.</p>[[/enonce]]
+[[code automatique-echantillonnee/TP3/TP3_stabilite_precision.m "II-4"]]
+<p>MATLAB donne $G(z) = \dfrac{ {{ae.tp3.II.Gz.num.0|.4f}} }{z {{ae.tp3.II.Gz.den.1|.4f}} }$ et, pour $K = 1$, $F(z) = \dfrac{ {{ae.tp3.II.cas.0.Fz.num.0|.4f}} }{z {{ae.tp3.II.cas.0.Fz.den.1|.4f}} }$ : les coefficients coïncident avec le calcul analytique.</p>
+[[interp]]
+<p><code>c2d(..., 'zoh')</code> applique exactement la formule $(1-z^{-1})\mathcal{Z}\{G_1(s)/s\}$ et <code>feedback</code> la relation $F = KG/(1+KG)$ : l'accord valide à la fois le calcul à la main et la modélisation du bloqueur. Le même code permet ensuite de balayer $K$ et $T$ sans refaire le calcul.</p>
+[[/interp]]
+[[/q]]
+
+[[q q25 "5" "Ordre, pôles, zéros et stabilité (rlocus)"]]
+[[enonce]]<p>Déterminer l'ordre de ce système ainsi que les pôles et les zéros, et vérifier la stabilité en utilisant la commande <code>rlocus</code>.</p>[[/enonce]]
+<p>Le système en boucle fermée est d'<strong>ordre 1</strong>, avec un pôle $z_p = a - K(1-a)$ et <strong>aucun zéro fini</strong> (degré relatif 1 : un échantillon de retard). Le critère de Jury appliqué à $P(z) = z - a + K(1-a)$ donne</p>
+$$P(1) = (1-a)(1+K) > 0 \iff K > -1, \qquad -P(-1) = 1 + a - K(1-a) > 0 \iff K < K_{lim} = \frac{1+a}{1-a} = \coth\frac{T}{2}.$$
+<p>Pour $T = 0{,}5$ s : $K_{lim} = {{ae.tp3.II.Klim|.3f}}$. Le gain $K = a/(1-a) = {{ae.tp3.II.Kdb|.3f}}$ place le pôle en $z = 0$ (réponse pile, établie en un échantillon).</p>
+[[code automatique-echantillonnee/TP3/TP3_stabilite_precision.m "II-5"]]
+[[fig ae/tp3/fig02.svg "Lieu des racines de $1 + K\,G(z) = 0$ pour T = 0,5 s, et gain limite en fonction de la période"]]
+[[interp]]
+<p>Le lieu des racines part du pôle de la boucle ouverte $z = a = 0{,}607$ et parcourt l'axe réel vers la gauche ; il sort du cercle unité en $z = -1$ pour $K = {{ae.tp3.II.Klim|.3f}}$. Entre $K = 1{,}54$ et $K_{lim}$, le pôle est négatif : la réponse oscille d'un échantillon à l'autre (oscillation à la pulsation $\pi/T$), avant de devenir instable.</p>
+<p>Ce résultat contraste avec le cas continu, où la boucle $K/(s+1)$ est stable pour tout $K > 0$ (pôle $-1-K$) : <strong>l'échantillonnage et le bloqueur introduisent un retard qui limite le gain</strong>. La courbe de droite montre que $K_{lim} = \coth(T/2)$ décroît quand $T$ augmente et tend vers l'infini quand $T \to 0$, ce qui redonne le comportement continu.</p>
+[[/interp]]
+[[/q]]
+
+[[q q26 "6" "Réponse du système dans Simulink"]]
+[[enonce]]<p>Utiliser l'interface Simulink pour voir la réponse de ce système.</p>[[/enonce]]
+[[schema ae/tp3/schema01.svg "Modèle TP3_II_boucle_echantillonnee.slx : le Zero-Order Hold après le comparateur réalise l'échantillonneur et le bloqueur"]]
+[[code automatique-echantillonnee/TP3/generate_slx_TP3.m "fn:boucle"]]
+[[code automatique-echantillonnee/TP3/TP3_stabilite_precision.m "II-6"]]
+[[fig ae/tp3/fig06.svg "Réponse à un échelon unité pour K = 1 et T = 0,5 s : sortie continue, échantillons et commande bloquée"]]
+[[interp]]
+<p>Pour $K = 1$, le pôle $z = {{ae.tp3.II.cas.0.pole|.3f}}$ est réel, positif et proche de 0 : la réponse est rapide et sans oscillation, et s'établit à 2 % en {{ae.tp3.II.cas.0.ts2|.2f}} s. La commande (en tirets) est constante sur chaque période : le processus continu évolue en exponentielle entre deux instants d'échantillonnage, ce que l'on voit sur la sortie continue. La sortie se stabilise à $K/(1+K) = 0{,}5$ et non à 1 : l'erreur statique vaut 50 %, comme au TP1, car le correcteur proportionnel ne contient pas d'intégration.</p>
+[[/interp]]
+[[/q]]
+
+[[q q27 "7" "Stabilité en fonction de K et valeur limite"]]
+[[enonce]]<p>Vérifier la stabilité du système pour différentes valeurs de K et indiquer la valeur limite de K.</p>[[/enonce]]
+[[code automatique-echantillonnee/TP3/TP3_stabilite_precision.m "II-7"]]
+[[fig ae/tp3/fig01.svg "Réponses pour K = 1 ; 3 ; $K_{lim}$ et 4,5 (T = 0,5 s)"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>K</th><th>Pôle $z_p$</th><th class="l">Comportement</th><th>Valeur finale $K/(1+K)$</th><th>Erreur statique</th><th>Dépassement</th><th>Établissement 2 %</th></tr>
+<tr><td>1</td><td>{{ae.tp3.II.cas.0.pole|.3f}}</td><td class="l">stable, apériodique</td><td>{{ae.tp3.II.cas.0.yfinal|.3f}}</td><td>{{ae.tp3.II.cas.0.erreur|.3f}}</td><td>{{ae.tp3.II.cas.0.Overshoot|.0f}} %</td><td>{{ae.tp3.II.cas.0.ts2|.2f}} s</td></tr>
+<tr><td>3</td><td>{{ae.tp3.II.cas.1.pole|.3f}}</td><td class="l">stable, oscillant</td><td>{{ae.tp3.II.cas.1.yfinal|.3f}}</td><td>{{ae.tp3.II.cas.1.erreur|.3f}}</td><td>{{ae.tp3.II.cas.1.Overshoot|.0f}} %</td><td>{{ae.tp3.II.cas.1.ts2|.2f}} s</td></tr>
+<tr><td>{{ae.tp3.II.cas.2.K|.3f}}</td><td>{{ae.tp3.II.cas.2.pole|.3f}}</td><td class="l">limite : oscillation entretenue</td><td>non atteinte</td><td>non définie</td><td>sans objet</td><td>infini</td></tr>
+<tr><td>4,5</td><td>{{ae.tp3.II.cas.3.pole|.3f}}</td><td class="l">instable</td><td>non atteinte</td><td>non définie</td><td>sans objet</td><td>infini</td></tr>
+</table></div>
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>T</th><th>$a = e^{-T}$</th><th>$K_{lim} = \coth(T/2)$</th><th>Erreur minimale $1/(1+K_{lim})$</th></tr>
+<tr><td>0,1 s</td><td>{{ae.tp3.II.Klim_T.0.a|.4f}}</td><td>{{ae.tp3.II.Klim_T.0.Klim|.3f}}</td><td>{{ae.tp3.II.Klim_T.0.emin|.3f}}</td></tr>
+<tr><td>0,2 s</td><td>{{ae.tp3.II.Klim_T.1.a|.4f}}</td><td>{{ae.tp3.II.Klim_T.1.Klim|.3f}}</td><td>{{ae.tp3.II.Klim_T.1.emin|.3f}}</td></tr>
+<tr><td>0,5 s</td><td>{{ae.tp3.II.Klim_T.2.a|.4f}}</td><td>{{ae.tp3.II.Klim_T.2.Klim|.3f}}</td><td>{{ae.tp3.II.Klim_T.2.emin|.3f}}</td></tr>
+<tr><td>1 s</td><td>{{ae.tp3.II.Klim_T.3.a|.4f}}</td><td>{{ae.tp3.II.Klim_T.3.Klim|.3f}}</td><td>{{ae.tp3.II.Klim_T.3.emin|.3f}}</td></tr>
+<tr><td>2 s</td><td>{{ae.tp3.II.Klim_T.4.a|.4f}}</td><td>{{ae.tp3.II.Klim_T.4.Klim|.3f}}</td><td>{{ae.tp3.II.Klim_T.4.emin|.3f}}</td></tr>
+</table></div>
+[[interp]]
+<p>La <strong>valeur limite est $K_{lim} = {{ae.tp3.II.Klim|.3f}}$ pour $T = 0{,}5$ s</strong>. Au-dessous, le système est stable ; à $K_{lim}$, le pôle vaut −1 et la sortie oscille indéfiniment entre deux valeurs (pompage à la demi-fréquence d'échantillonnage) ; au-dessus, l'oscillation diverge. Augmenter $K$ améliore la précision ($1/(1+K)$ diminue) mais dégrade l'amortissement : pour $K = 3$, l'erreur tombe à 25 % au prix d'un dépassement de 57 %.</p>
+<p>Le dilemme stabilité-précision est donc borné par la période : avec un correcteur proportionnel, l'erreur ne peut pas descendre au-dessous de $1/(1+K_{lim})$, soit 20 % pour $T = 0{,}5$ s et 4,8 % pour $T = 0{,}1$ s. Échantillonner plus vite repousse la limite ; supprimer l'erreur exige une action intégrale (TP4).</p>
+[[/interp]]
+[[/q]]
+
+[[part p3 "III. Stabilité d'un système échantillonné : réservoir d'eau"]]
+<p>Le réservoir, de section constante, est alimenté par un débit $Q_e$ ; sa fonction de transfert est $G_1(s) = \dfrac{H(s)}{Q_e(s)} = \dfrac{12{,}5}{50s+1}$ (gain 12,5, constante de temps 50 s), et la hauteur utile est de 20 m. La boucle est celle de la figure 3.2, avec $C = K$, un bloqueur de période $T$ et une consigne de 2 m.</p>
+
+[[q q31 "1" "Fonction de transfert en z en boucle fermée"]]
+[[enonce]]<p>Calculer la transformation en z $G(z)$ en boucle fermée de ce système.</p>[[/enonce]]
+<p>Avec $b = e^{-T/50}$ :</p>
+$$G(z) = (1-z^{-1})\,\mathcal{Z}\!\left\{\frac{12{,}5}{s(50s+1)}\right\} = \frac{12{,}5\,(1-b)}{z-b}, \qquad F(z) = \frac{12{,}5\,K(1-b)}{z - b + 12{,}5\,K(1-b)} .$$
+<p>Le pôle de la boucle fermée vaut $z_p = b - 12{,}5K(1-b)$ et la limite de stabilité (Jury) $K_{lim} = \dfrac{1+b}{12{,}5\,(1-b)}$.</p>
+[[code automatique-echantillonnee/TP3/TP3_stabilite_precision.m "III-1"]]
+[[interp]]
+<p>La structure est identique à celle de la partie II, avec un gain statique 12,5 et une constante de temps 50 fois plus grande. Le gain élevé du réservoir rend la boucle très sensible à $K$ : la limite de stabilité est divisée par 12,5 par rapport au système de la partie II à $T/\tau$ égal.</p>
+[[/interp]]
+[[/q]]
+
+[[q q32 "2" "Vérification par tf, c2d et feedback"]]
+[[enonce]]<p>Vérifier par MATLAB votre calcul par les commandes <code>tf</code>, <code>c2d</code> et <code>feedback</code>.</p>[[/enonce]]
+[[code automatique-echantillonnee/TP3/TP3_stabilite_precision.m "III-2"]]
+<p>Pour $T = 5$ s : $b = {{ae.tp3.III.T_cas.1.b|.4f}}$ et $G(z) = \dfrac{ {{ae.tp3.III.T_cas.1.Gz.num.0|.4f}} }{z {{ae.tp3.III.T_cas.1.Gz.den.1|.4f}} }$ ; avec $K = 0{,}5$, le pôle de $F(z)$ vaut {{ae.tp3.III.T_cas.1.pole|.4f}}, en accord avec $b - 12{,}5K(1-b)$.</p>
+[[interp]]
+<p>MATLAB confirme l'expression analytique. On note que $12{,}5(1-b) \approx 12{,}5\,T/50 = T/4$ pour $T \ll 50$ s : le numérateur de $G(z)$, donc le « gain par période », croît proportionnellement à $T$. C'est l'origine de la sensibilité de la stabilité à la période d'échantillonnage.</p>
+[[/interp]]
+[[/q]]
+
+[[q q33 "3" "Réponse pour différentes périodes d'échantillonnage"]]
+[[enonce]]<p>Utiliser l'interface Simulink pour voir la réponse de ce système pour différentes périodes d'échantillonnage T.</p>[[/enonce]]
+[[schema ae/tp3/schema02.svg "Modèle TP3_III_reservoir.slx (même structure, consigne de 2 m)"]]
+[[code automatique-echantillonnee/TP3/TP3_stabilite_precision.m "III-3"]]
+[[fig ae/tp3/fig03.svg "Hauteur d'eau pour K = 0,5 et T = 1 ; 5 ; 10 et 25 s, comparée à la boucle sans échantillonnage"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>T</th><th>$b = e^{-T/50}$</th><th>Pôle $z_p$ (K = 0,5)</th><th>$K_{lim}$</th><th class="l">Comportement</th><th>Dépassement</th><th>Établissement 2 %</th></tr>
+<tr><td>1 s</td><td>{{ae.tp3.III.T_cas.0.b|.4f}}</td><td>{{ae.tp3.III.T_cas.0.pole|.3f}}</td><td>{{ae.tp3.III.T_cas.0.Klim|.3f}}</td><td class="l">stable, apériodique</td><td>{{ae.tp3.III.T_cas.0.Overshoot|.0f}} %</td><td>{{ae.tp3.III.T_cas.0.ts2|.1f}} s</td></tr>
+<tr><td>5 s</td><td>{{ae.tp3.III.T_cas.1.b|.4f}}</td><td>{{ae.tp3.III.T_cas.1.pole|.3f}}</td><td>{{ae.tp3.III.T_cas.1.Klim|.3f}}</td><td class="l">stable, apériodique</td><td>{{ae.tp3.III.T_cas.1.Overshoot|.0f}} %</td><td>{{ae.tp3.III.T_cas.1.ts2|.1f}} s</td></tr>
+<tr><td>10 s</td><td>{{ae.tp3.III.T_cas.2.b|.4f}}</td><td>{{ae.tp3.III.T_cas.2.pole|.3f}}</td><td>{{ae.tp3.III.T_cas.2.Klim|.3f}}</td><td class="l">stable, oscillant</td><td>{{ae.tp3.III.T_cas.2.Overshoot|.0f}} %</td><td>{{ae.tp3.III.T_cas.2.ts2|.1f}} s</td></tr>
+<tr><td>25 s</td><td>{{ae.tp3.III.T_cas.3.b|.4f}}</td><td>{{ae.tp3.III.T_cas.3.pole|.3f}}</td><td>{{ae.tp3.III.T_cas.3.Klim|.3f}}</td><td class="l">instable</td><td>sans objet</td><td>infini</td></tr>
+</table></div>
+[[interp]]
+<p>À gain fixé, la période décide de la stabilité. Pour $T = 1$ s, la boucle échantillonnée se confond presque avec la boucle continue (constante de temps {{ae.tp3.III.continu.tau|.2f}} s). Pour $T = 5$ s, le pôle se rapproche de 0 : la réponse est plus rapide mais en escalier. Pour $T = 10$ s, le pôle devient négatif et la réponse oscille (dépassement de 31 %). Pour $T = 25$ s, $K = 0{,}5$ dépasse la limite $K_{lim} = 0{,}327$ et le niveau diverge, ce qui, physiquement, viderait puis ferait déborder le réservoir.</p>
+<p>Dans tous les cas stables, la hauteur finale vaut {{ae.tp3.III.continu.yfinal|.3f}} m et non 2 m : la période change la dynamique, jamais le régime permanent, qui ne dépend que de $F(1)$.</p>
+[[/interp]]
+[[/q]]
+
+[[q q34 "4" "Valeur de K pour la consigne de 2 m"]]
+[[enonce]]<p>Quelle est la valeur de K pour remplir 2 m (consigne) de la hauteur du réservoir ?</p>[[/enonce]]
+<p>En régime permanent, $H_\infty = 2\,F(1) = 2\,\dfrac{12{,}5K}{1+12{,}5K}$, toujours strictement inférieure à 2 m : avec un correcteur proportionnel, un système de classe 0 ne peut <strong>pas</strong> atteindre exactement la consigne, quel que soit $K$ fini. On cherche donc le $K$ qui assure une tolérance $\varepsilon$ sur l'erreur, $\dfrac{1}{1+12{,}5K} \le \varepsilon$, soit $K \ge \dfrac{1/\varepsilon - 1}{12{,}5}$, compatible avec la stabilité $K < K_{lim}(T)$.</p>
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>Tolérance sur l'erreur</th><th>K minimal</th><th class="l">Réalisable pour T = 1 s ($K_{lim}$ = 8,00) ?</th><th class="l">pour T = 5 s ($K_{lim}$ = 1,60) ?</th></tr>
+<tr><td>5 % (10 cm)</td><td>{{ae.tp3.III.tolerances.0.Kmin|.2f}}</td><td class="l">oui</td><td class="l">oui (de justesse)</td></tr>
+<tr><td>2 % (4 cm)</td><td>{{ae.tp3.III.tolerances.1.Kmin|.2f}}</td><td class="l">oui</td><td class="l">non</td></tr>
+<tr><td>1 % (2 cm)</td><td>{{ae.tp3.III.tolerances.2.Kmin|.2f}}</td><td class="l">oui, mais très oscillant</td><td class="l">non</td></tr>
+</table></div>
+<p>On retient <strong>T = 1 s et K = 4</strong> : erreur de {{ae.tp3.III.K_cas.1.erreur|.4f}} m ({{ae.tp3.III.K_cas.1.erreur_pct|.2f}} %), pôle en $z = {{ae.tp3.III.K_cas.1.pole|.4f}}$, quasiment à l'origine (réponse pile pour $K = {{ae.tp3.III.Kdb|.3f}}$).</p>
+[[code automatique-echantillonnee/TP3/TP3_stabilite_precision.m "III-4"]]
+[[fig ae/tp3/fig04.svg "T = 1 s : réponses pour K = 1,52 (5 %), 4 (2 %) et 7,92 (1 %)"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>K</th><th>Pôle</th><th>$H_\infty$</th><th>Erreur</th><th>Dépassement</th><th>Établissement 2 %</th><th>Débit initial $K\cdot 2$</th></tr>
+<tr><td>{{ae.tp3.III.K_cas.0.K|g}}</td><td>{{ae.tp3.III.K_cas.0.pole|.3f}}</td><td>{{ae.tp3.III.K_cas.0.yfinal|.3f}} m</td><td>{{ae.tp3.III.K_cas.0.erreur_pct|.1f}} %</td><td>{{ae.tp3.III.K_cas.0.Overshoot|.0f}} %</td><td>{{ae.tp3.III.K_cas.0.ts2|.1f}} s</td><td>{{ae.tp3.III.K_cas.0.u0|.2f}}</td></tr>
+<tr class="sel"><td>{{ae.tp3.III.K_cas.1.K|g}}</td><td>{{ae.tp3.III.K_cas.1.pole|.3f}}</td><td>{{ae.tp3.III.K_cas.1.yfinal|.3f}} m</td><td>{{ae.tp3.III.K_cas.1.erreur_pct|.1f}} %</td><td>{{ae.tp3.III.K_cas.1.Overshoot|.0f}} %</td><td>{{ae.tp3.III.K_cas.1.ts2|.1f}} s</td><td>{{ae.tp3.III.K_cas.1.u0|.2f}}</td></tr>
+<tr><td>{{ae.tp3.III.K_cas.2.K|g}}</td><td>{{ae.tp3.III.K_cas.2.pole|.3f}}</td><td>{{ae.tp3.III.K_cas.2.yfinal|.3f}} m</td><td>{{ae.tp3.III.K_cas.2.erreur_pct|.1f}} %</td><td>{{ae.tp3.III.K_cas.2.Overshoot|.0f}} %</td><td>{{ae.tp3.III.K_cas.2.ts2|.0f}} s</td><td>{{ae.tp3.III.K_cas.2.u0|.2f}}</td></tr>
+</table></div>
+[[interp]]
+<p>La question n'a pas de réponse exacte avec un correcteur proportionnel : l'erreur statique $2/(1+12{,}5K)$ ne s'annule que pour $K \to \infty$, ce que la stabilité interdit. La réponse rigoureuse est un compromis : $K = 4$ à $T = 1$ s remplit le réservoir à 1,961 m en environ une seconde, sans oscillation, parce que le pôle est presque à l'origine. Viser 1 % ($K = 7{,}92$) reste stable mais donne un pôle à −0,98, donc une oscillation à peine amortie (98 % de dépassement) : inacceptable.</p>
+<p>Deux remèdes permettent d'atteindre exactement 2 m : un gain de précompensation de la consigne, $(1+12{,}5K)/(12{,}5K)$, sensible aux erreurs de modèle, ou une action intégrale, qui rend l'erreur statique nulle quel que soit le gain (TP4). Enfin, le débit demandé à l'instant initial ($K \times 2 = 8$) suppose un actionneur capable de le fournir ; une saturation réelle ralentirait le remplissage.</p>
+[[/interp]]
+[[/q]]
+
+[[q q35 "5" "Pôles, zéros et stabilité (rlocus)"]]
+[[enonce]]<p>Déterminer les pôles et les zéros et vérifier la stabilité de ce système en utilisant la commande <code>rlocus</code>.</p>[[/enonce]]
+[[code automatique-echantillonnee/TP3/TP3_stabilite_precision.m "III-5"]]
+[[fig ae/tp3/fig05.svg "Lieu des racines du réservoir pour T = 1 s, et erreur statique en fonction de K avec les gains limites"]]
+<p>Pour $T = 1$ s : pôle de la boucle ouverte $z = {{ae.tp3.III.T_cas.0.b|.4f}}$, aucun zéro fini ; pour $K = 4$, pôle de la boucle fermée $z = {{ae.tp3.III.K_cas.1.pole|.4f}}$, à l'intérieur du cercle unité : le système est stable.</p>
+[[interp]]
+<p>Le lieu a la même forme qu'en partie II : une demi-droite partant de $b$, très proche de 1 car $T \ll 50$ s, qui sort du cercle en $-1$ pour $K_{lim} = {{ae.tp3.III.Klim_T1|.3f}}$. La figure de droite résume le compromis : chaque trait vertical marque la limite de stabilité pour une période ; plus $T$ est grand, plus la limite recule vers la gauche et plus l'erreur minimale atteignable est grande.</p>
+[[/interp]]
+[[/q]]
+
+[[q q36 "6" "Erreur statique"]]
+[[enonce]]<p>Quelle est l'erreur statique de ce système ?</p>[[/enonce]]
+<p>Avec le théorème de la valeur finale en $z$ et une consigne en échelon $R(z) = 2\,\dfrac{z}{z-1}$ :</p>
+$$\varepsilon_\infty = \lim_{z \to 1}(z-1)\,\frac{R(z)}{1+K\,G(z)} = \frac{2}{1+K\,G(1)} = \frac{2}{1+12{,}5K}\ \text{m}, \qquad G(1) = 12{,}5 .$$
+[[code automatique-echantillonnee/TP3/TP3_stabilite_precision.m "III-6"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>K</th><th>0,5</th><th>1,52</th><th>4</th><th>7,92</th></tr>
+<tr><td>Erreur statique (m)</td><td>0,2759</td><td>0,1000</td><td>0,0392</td><td>0,0200</td></tr>
+<tr><td>Erreur relative</td><td>13,8 %</td><td>5,0 %</td><td>2,0 %</td><td>1,0 %</td></tr>
+</table></div>
+[[interp]]
+<p>L'erreur statique ne dépend que de $K$ et du gain statique du réservoir, pas de la période $T$ : $G(1) = 12{,}5$ quel que soit $T$, puisque le bloqueur conserve le gain statique. Elle est finie et non nulle parce que la boucle ne contient aucune intégration (système de classe 0) ; elle diminue en $1/K$ mais la stabilité borne $K$. C'est la limite fondamentale du correcteur proportionnel, que le TP4 lève avec l'action intégrale du PID.</p>
+[[/interp]]
+[[/q]]
+
+[[part conclusion "Conclusion générale"]]
+<p>Bouclé à travers un échantillonneur et un bloqueur, un premier ordre stable pour tout gain en continu devient instable au-delà de $K_{lim} = (1+e^{-T/\tau})/(K_s(1-e^{-T/\tau}))$, limite donnée par le critère de Jury et lue sur le lieu des racines au point $z = -1$. Cette limite décroît quand la période augmente : pour $K = 0{,}5$, le réservoir est stable à $T = 1$ s, oscillant à 10 s et instable à 25 s. La précision suit la règle des systèmes de classe 0 : erreur statique $\varepsilon_\infty = e_0/(1+K\,G(1))$, indépendante de $T$, réduite par $K$ mais jamais annulée. Le choix $T = 1$ s, $K = 4$ donne pour le réservoir une erreur de 2 % avec une réponse quasi pile ; annuler l'erreur exige une action intégrale.</p>

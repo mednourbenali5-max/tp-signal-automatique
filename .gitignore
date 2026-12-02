@@ -1,0 +1,24 @@
+# Environnements et dependances
+.venv/
+tools/node_modules/
+__pycache__/
+*.pyc
+
+# MATLAB / Simulink
+*.asv
+*.autosave
+*.slxc
+*.slx.r20*
+slprj/
+*.mexw64
+*.mexa64
+
+# Systeme et editeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.swp
+
+# Fichiers temporaires de verification
+_preview/

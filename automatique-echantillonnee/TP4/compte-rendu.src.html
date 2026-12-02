@@ -1,0 +1,158 @@
+---
+id: ae-tp4
+module: ae
+num: 4
+titre: Asservissement des systèmes continus par PID
+sous_titre: Réglage de kp, ki et kd pour un réservoir d'eau et pour la vitesse d'un moteur à courant continu
+resume: Régulateur PID dans Simulink pour la hauteur d'un réservoir (consigne 2 m) et la vitesse d'un MCC (consigne 10 rad/s) : effet de chaque action, mesures stepinfo avant et après correction.
+scripts: automatique-echantillonnee/TP4/TP4_PID.m
+generateur: automatique-echantillonnee/TP4/generate_slx_TP4.m
+slx: TP4_III_reservoir_PID.slx, TP4_IV_MCC_PID.slx
+notions: PID, Erreur statique, Temps de réponse, Dépassement, stepinfo, Compensation pôle-zéro, Réservoir, MCC, Perturbation, Simulink
+---
+[[part but "I. But et rappel"]]
+<p>Étudier la régulation de systèmes asservis par un régulateur PID, qui calcule la commande à partir de l'erreur $\varepsilon = $ consigne $-$ mesure :</p>
+$$u(t) = k_p\,\varepsilon(t) + k_i\int_0^t \varepsilon(\theta)\,d\theta + k_d\,\frac{d\varepsilon}{dt}, \qquad C(s) = k_p + \frac{k_i}{s} + k_d\,\frac{N s}{s+N}.$$
+<p>Le bloc <em>PID Controller</em> de Simulink (forme parallèle) filtre la dérivée par un premier ordre de pulsation $N$ (100 rad/s par défaut), indispensable pour que la correction soit réalisable ; les scripts utilisent l'équivalent <code>pid(kp, ki, kd, 1/N)</code>. Les indicateurs sont ceux de <code>stepinfo</code> : temps de montée 10-90 %, temps d'établissement à 2 % (et à 5 %, le « temps de réponse » usuel), dépassement relatif.</p>
+
+[[part p3 "III. Asservissement de la hauteur d'eau d'un réservoir"]]
+<p>Le réservoir $G(s) = \dfrac{12{,}5}{50s+1}$ du TP3 est régulé en continu par un PID, avec une consigne de 2 m (figure 4.2).</p>
+
+[[q q1 "1" "Schéma bloc sans et avec régulateur PID"]]
+[[enonce]]<p>Faire le schéma bloc de ce réservoir dans Simulink sans et avec le régulateur PID.</p>[[/enonce]]
+[[schema ae/tp4/schema01.svg "Modèle TP4_III_reservoir_PID.slx ; la configuration « sans PID » s'obtient avec kp = 1, ki = kd = 0"]]
+[[code automatique-echantillonnee/TP4/generate_slx_TP4.m "fn:modele_reservoir"]]
+[[code automatique-echantillonnee/TP4/TP4_PID.m "III-1"]]
+[[fig ae/tp4/fig01.svg "Hauteur d'eau et débit de commande, sans PID et avec le régulateur retenu"]]
+[[fig ae/tp4/fig05.svg "Sans aucune boucle, un débit constant de 2 conduit à 25 m : le réservoir de 20 m déborde"]]
+[[interp]]
+<p>Sans régulateur, le simple retour unitaire donne $F(s) = \dfrac{12{,}5}{50s+13{,}5}$ : la hauteur se stabilise à {{ae.tp4.III.sans.yfinal|.3f}} m (erreur de {{ae.tp4.III.sans.erreur_pct|.1f}} %) avec une constante de temps de {{ae.tp4.III.sans.tau|.2f}} s. En boucle ouverte, c'est pire : un débit de 2 mène vers $12{,}5 \times 2 = 25$ m, au-delà des 20 m du réservoir, qui déborde à $t = {{ae.tp4.III.bo.t_20m|.0f}}$ s. La boucle de régulation est donc indispensable.</p>
+<p>Avec le régulateur PI retenu (question 2), la hauteur atteint exactement 2 m en 3 s environ, sans dépassement. Le débit de commande part de $k_p \times 2 = 8$ puis décroît vers {{ae.tp4.III.final.uinf|.2f}}, le débit d'équilibre $2/12{,}5$ : l'action intégrale « mémorise » cette valeur, ce qui permet une erreur nulle.</p>
+[[/interp]]
+[[/q]]
+
+[[q q2 "2" "Variation des gains kp, ki et kd"]]
+[[enonce]]<p>Faire varier la valeur des gains $k_p$, $k_i$ et $k_d$ afin d'obtenir une réponse désirée.</p>[[/enonce]]
+<p>On procède méthodiquement : action proportionnelle seule, puis ajout de l'intégrale à $k_p$ fixé, puis ajout de la dérivée. Les tableaux sont produits par le script (<code>stepinfo</code>, consigne 2 m).</p>
+[[code automatique-echantillonnee/TP4/TP4_PID.m "III-2 et III-3"]]
+<h4>Action proportionnelle seule</h4>
+[[fig ae/tp4/fig02.svg "Effet de $k_p$ seul"]]
+[[table ae4_res_P]]
+<h4>Action intégrale, kp = 4</h4>
+[[fig ae/tp4/fig03.svg "Effet de $k_i$ à $k_p = 4$"]]
+[[table ae4_res_PI]]
+<h4>Action dérivée, kp = 4 et ki = 0,08</h4>
+[[fig ae/tp4/fig04.svg "Effet de $k_d$ à $k_p = 4$, $k_i = 0{,}08$"]]
+[[table ae4_res_PID]]
+<p><strong>Réglage retenu : PI avec compensation du pôle.</strong> En choisissant $k_i/k_p = 1/50$, le zéro du PI compense le pôle du réservoir :</p>
+$$C(s)\,G(s) = k_p\,\frac{50s+1}{50s}\cdot\frac{12{,}5}{50s+1} = \frac{0{,}25\,k_p}{s} \quad\Longrightarrow\quad F(s) = \frac{1}{1+\frac{s}{0{,}25\,k_p}} .$$
+<p>La boucle fermée est un premier ordre de gain 1 et de constante de temps $4/k_p$ : $k_p = 4$ et $k_i = 0{,}08$ donnent $\tau = 1$ s, une erreur nulle et aucun dépassement (ligne surlignée).</p>
+[[interp]]
+<p>Le P seul accélère la réponse et réduit l'erreur ($2/(1+12{,}5k_p)$), sans jamais l'annuler ; sur ce premier ordre, il ne crée aucun dépassement. L'intégrale annule l'erreur dans tous les cas, mais la dynamique dépend de son dosage : trop faible ($k_i = 0{,}02$), la hauteur approche 2 m très lentement ; à $k_i = 0{,}08$, la compensation pôle-zéro donne la réponse idéale ; au-delà, le système bouclé devient un second ordre sous-amorti (dépassement de 6,7 % puis 19,5 %).</p>
+<p>La dérivée n'apporte rien ici : avec une consigne en échelon, elle provoque un « coup de dérivée » (débit initial de 208 à 4008 pour $k_d$ = 1 à 20, physiquement irréalisable) et ralentit la suite de la réponse, car elle ajoute $12{,}5\,k_d$ au coefficient de $s^2$ du dénominateur. Pour un processus du premier ordre, un PI suffit.</p>
+[[/interp]]
+[[/q]]
+
+[[q q3 "3" "Effet de chaque gain sur la stabilité, la rapidité et la précision"]]
+[[enonce]]<p>Quel est l'effet de chaque gain sur la stabilité, la rapidité et la précision du système ?</p>[[/enonce]]
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>Augmenter</th><th>Stabilité (amortissement)</th><th>Rapidité</th><th>Précision (erreur statique)</th></tr>
+<tr><td>$k_p$</td><td>diminue en général ; sans effet sur ce premier ordre seul (pôle réel $-(1+12{,}5k_p)/50$)</td><td>augmente (constante de temps $50/(1+12{,}5k_p)$)</td><td>améliorée, erreur $2/(1+12{,}5k_p)$ jamais nulle</td></tr>
+<tr><td>$k_i$</td><td>diminue : dépassement et oscillations quand $k_i$ dépasse $k_p/50$</td><td>meilleure montée, mais établissement plus long si $k_i$ est trop fort ou trop faible</td><td>erreur statique nulle (classe 1)</td></tr>
+<tr><td>$k_d$</td><td>augmente l'amortissement</td><td>ici, ralentit (effet d'inertie) ; sur un second ordre, accélère</td><td>sans effet en régime permanent</td></tr>
+</table></div>
+[[interp]]
+<p>Chaque action agit sur un terme du dénominateur de la boucle fermée, $(50 + 12{,}5k_d)\,s^2 + (1 + 12{,}5k_p)\,s + 12{,}5k_i$ : $k_p$ augmente le terme d'amortissement, $k_i$ crée le terme constant (raideur) qui annule l'erreur, $k_d$ alourdit le terme du second ordre. Ce tableau donne les tendances habituelles ; la question 7 montre que, sur le moteur, plus rapide et oscillant, la dérivée retrouve son rôle d'amortisseur utile.</p>
+[[/interp]]
+[[/q]]
+
+[[q q4 "4" "Erreur statique, temps de réponse et dépassement avant et après PID"]]
+[[enonce]]<p>Déterminer l'erreur statique, le temps de réponse et le dépassement avant et après l'utilisation du régulateur PID, avec Simulink et avec la commande <code>stepinfo</code>.</p>[[/enonce]]
+[[code automatique-echantillonnee/TP4/TP4_PID.m "III-4"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>Indicateur (consigne 2 m)</th><th>Sans PID</th><th>Avec PI (4 ; 0,08 ; 0)</th></tr>
+<tr><td>Valeur finale</td><td>{{ae.tp4.III.sans.yfinal|.3f}} m</td><td>2,000 m</td></tr>
+<tr><td>Erreur statique</td><td>{{ae.tp4.III.sans.erreur|.3f}} m ({{ae.tp4.III.sans.erreur_pct|.1f}} %)</td><td>{{ae.tp4.III.final.erreur|.3f}} m</td></tr>
+<tr><td>Temps de montée 10-90 %</td><td>{{ae.tp4.III.sans.tr|.2f}} s</td><td>{{ae.tp4.III.final.tr|.2f}} s</td></tr>
+<tr><td>Temps de réponse à 5 %</td><td>{{ae.tp4.III.sans.t5|.2f}} s</td><td>{{ae.tp4.III.final.t5|.2f}} s</td></tr>
+<tr><td>Temps d'établissement à 2 % (stepinfo)</td><td>{{ae.tp4.III.sans.ts2|.2f}} s</td><td>{{ae.tp4.III.final.ts2|.2f}} s</td></tr>
+<tr><td>Dépassement</td><td>{{ae.tp4.III.sans.Overshoot|.0f}} %</td><td>{{ae.tp4.III.final.Overshoot|.0f}} %</td></tr>
+</table></div>
+[[interp]]
+<p>Le régulateur annule l'erreur statique (de 14,8 cm à zéro) et divise le temps de réponse par près de 4 (de 11,1 s à 3,0 s), sans dépassement. Les valeurs de Simulink et de <code>stepinfo</code> coïncident puisque les deux calculs portent sur le même modèle linéaire ; le temps de réponse à 5 % vaut exactement $3\tau = 3$ s, signature d'une boucle fermée du premier ordre. Le prix à payer est un débit initial quatre fois plus élevé (8 au lieu de 2) : en pratique, la pompe devra pouvoir le fournir, ou bien la réponse sera limitée par sa saturation.</p>
+[[/interp]]
+[[/q]]
+
+[[part p4 "IV. Asservissement de la vitesse d'un MCC"]]
+<p>La boucle de vitesse de la figure 4.3 entoure le modèle du moteur (boucle interne de force électromotrice) d'un PID qui fournit la tension d'induit ; la consigne est de 10 rad/s. La numérotation des questions (5 à 8) est celle du fascicule.</p>
+[[note "Remarque sur les données du tableau 4.1"]]
+<p>Le tableau 4.1 indique $L = 0{,}011$ mH, alors que le tableau 2.1 donne $L = 0{,}011$ H pour le même moteur. Avec 0,011 mH, la constante électrique $L/R$ vaudrait 14 µs, valeur peu réaliste pour un moteur d'inertie 0,2 kg·m² : il s'agit très probablement d'une coquille. Le réglage est fait avec <strong>L = 0,011 H</strong> (pôles {{ae.tp4.IV.poles_H.0.0|.1f}} ± j {{ae.tp4.IV.poles_H.0.1|.1f}} s<sup>−1</sup>), puis vérifié avec 0,011 mH (pôles {{ae.tp4.IV.poles_mH.1|.1f}} et {{ae.tp4.IV.poles_mH.0|.0f}} s<sup>−1</sup>, modèle quasi du premier ordre). De même, « U = 10 V » désigne ici la consigne de vitesse, 10 rad/s, appliquée à l'entrée U du schéma : une tension de 10 V ne suffirait pas, puisque le régime permanent à 10 rad/s demande {{ae.tp4.IV.bo.U_necessaire|.1f}} V.</p>
+[[/note]]
+
+[[q q5 "5" "Schéma bloc du MCC sans et avec PID"]]
+[[enonce]]<p>Faire le schéma bloc du MCC dans Simulink sans et avec le régulateur PID.</p>[[/enonce]]
+[[schema ae/tp4/schema02.svg "Modèle TP4_IV_MCC_PID.slx : PID, modèle du moteur (sous-système commun avec le TP2) et retour de vitesse"]]
+[[code automatique-echantillonnee/TP4/generate_slx_TP4.m "fn:modele_mcc"]]
+[[code automatique-echantillonnee/TP4/TP4_PID.m "IV-1"]]
+[[fig ae/tp4/fig06.svg "Vitesse et tension de commande sans PID et avec le PID retenu, pour les deux valeurs de L"]]
+[[interp]]
+<p>Sans PID, le retour unitaire applique l'erreur directement comme tension : la vitesse plafonne à {{ae.tp4.IV.sans.yfinal|.2f}} rad/s, soit une erreur de {{ae.tp4.IV.sans.erreur_pct|.1f}} %, avec un léger dépassement ({{ae.tp4.IV.sans.Overshoot|.1f}} %). Le gain statique du moteur ({{ae.tp4.IV.K|.3f}} rad/s par volt) est trop faible pour qu'un correcteur unitaire soit précis.</p>
+<p>Avec le PID (2 ; 60 ; 0,02), la vitesse atteint 10 rad/s en moins de 0,1 s avec un dépassement de 0,6 %, et la tension, après un pic de 40 V, se stabilise à {{ae.tp4.IV.final.cas.PID, L = 0,011 H.uinf|.1f}} V, tension nécessaire pour entretenir 10 rad/s. Le même réglage reste satisfaisant avec $L = 0{,}011$ mH (dépassement de 2 %), ce qui montre sa robustesse à l'incertitude sur l'inductance.</p>
+[[/interp]]
+[[/q]]
+
+[[q q6 "6" "Variation des gains kp, ki et kd"]]
+[[enonce]]<p>Faire varier la valeur des gains $k_p$, $k_i$ et $k_d$ afin d'obtenir une réponse désirée.</p>[[/enonce]]
+<p>Cahier des charges retenu : erreur statique nulle, dépassement inférieur à 2 %, temps d'établissement à 2 % inférieur à 0,1 s, tension de commande raisonnable (bien en dessous des 200 V du TP2).</p>
+[[code automatique-echantillonnee/TP4/TP4_PID.m "IV-2 et IV-3"]]
+<h4>Action proportionnelle seule</h4>
+[[fig ae/tp4/fig07.svg "Effet de $k_p$ seul sur la vitesse"]]
+[[table ae4_mcc_P]]
+<h4>Action intégrale, kp = 2</h4>
+[[fig ae/tp4/fig08.svg "Effet de $k_i$ à $k_p = 2$"]]
+[[table ae4_mcc_PI]]
+<h4>Action dérivée, kp = 2 et ki = 60</h4>
+[[fig ae/tp4/fig09.svg "Effet de $k_d$ à $k_p = 2$, $k_i = 60$ (filtre N = 100)"]]
+[[table ae4_mcc_PID]]
+[[interp]]
+<p>Le P seul illustre le dilemme du TP3 : $k_p = 10$ ramène l'erreur à 16 % mais produit 30 % de dépassement, car le moteur bouclé est un second ordre dont l'amortissement baisse quand le gain augmente. Le PI annule l'erreur : $k_i = 45$ donne une réponse propre en 0,2 s, $k_i$ plus grand accélère la montée mais fait osciller (27 % puis 63 % de dépassement).</p>
+<p>La dérivée permet d'aller plus loin : à $k_p = 2$ et $k_i = 60$ (rapide mais 5,7 % de dépassement), $k_d = 0{,}02$ amortit la réponse (0,6 %) et réduit l'établissement à 0,091 s, tout en limitant le pic de tension à 40 V. Au-delà ($k_d = 0{,}05$), la dérivée filtrée ralentit de nouveau la réponse et augmente la tension initiale (70 V). Le réglage (2 ; 60 ; 0,02) satisfait le cahier des charges.</p>
+[[/interp]]
+[[/q]]
+
+[[q q7 "7" "Effet de chaque gain sur la stabilité, la rapidité et la précision"]]
+[[enonce]]<p>Quel est l'effet de chaque gain sur la stabilité, la rapidité et la précision du système ?</p>[[/enonce]]
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>Augmenter</th><th>Stabilité (amortissement)</th><th>Rapidité</th><th>Précision</th></tr>
+<tr><td>$k_p$</td><td>diminue : dépassement de 3,7 % ($k_p$ = 1) à 30 % ($k_p$ = 10)</td><td>augmente (montée de 44 à 14 ms)</td><td>améliorée, erreur $10/(1+0{,}522k_p)$ jamais nulle</td></tr>
+<tr><td>$k_i$</td><td>diminue nettement au-delà de $k_i \approx 50$</td><td>montée plus rapide, établissement allongé par les oscillations</td><td>erreur statique nulle, y compris sous charge</td></tr>
+<tr><td>$k_d$</td><td>augmente (dépassement de 5,7 % à 0,6 %)</td><td>améliore l'établissement jusqu'à un optimum</td><td>sans effet en régime permanent</td></tr>
+</table></div>
+[[interp]]
+<p>Sur le moteur, processus du second ordre, les trois actions retrouvent leurs rôles classiques : $k_p$ fixe la rapidité au détriment de l'amortissement, $k_i$ assure la précision au détriment de la stabilité, $k_d$ rend de l'amortissement. La dérivée doit rester filtrée et modérée : elle amplifie le bruit de mesure et provoque des pics de tension à chaque variation brusque de consigne. Le contraste avec le réservoir (question 3) montre qu'il n'existe pas de règle universelle : l'utilité d'une action dépend de l'ordre et de l'amortissement du processus.</p>
+[[/interp]]
+[[/q]]
+
+[[q q8 "8" "Erreur statique, temps de réponse et dépassement avant et après PID"]]
+[[enonce]]<p>Déterminer l'erreur statique, le temps de réponse et le dépassement avant et après l'utilisation du régulateur PID, avec Simulink et avec la commande <code>stepinfo</code>.</p>[[/enonce]]
+[[code automatique-echantillonnee/TP4/TP4_PID.m "IV-4"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>Indicateur (consigne 10 rad/s)</th><th>Sans PID</th><th>PID, L = 0,011 H</th><th>PID, L = 0,011 mH</th></tr>
+<tr><td>Erreur statique</td><td>{{ae.tp4.IV.sans.erreur|.2f}} rad/s ({{ae.tp4.IV.sans.erreur_pct|.1f}} %)</td><td>0,00 rad/s</td><td>0,00 rad/s</td></tr>
+<tr><td>Temps de montée 10-90 %</td><td>{{ae.tp4.IV.sans.tr|.3f}} s</td><td>{{ae.tp4.IV.final.cas.PID, L = 0,011 H.tr|.3f}} s</td><td>{{ae.tp4.IV.final.cas.PID, L = 0,011 mH.tr|.3f}} s</td></tr>
+<tr><td>Temps de réponse à 5 %</td><td>{{ae.tp4.IV.sans.t5|.3f}} s</td><td>{{ae.tp4.IV.final.cas.PID, L = 0,011 H.t5|.3f}} s</td><td>{{ae.tp4.IV.final.cas.PID, L = 0,011 mH.t5|.3f}} s</td></tr>
+<tr><td>Temps d'établissement à 2 % (stepinfo)</td><td>{{ae.tp4.IV.sans.ts2|.3f}} s</td><td>{{ae.tp4.IV.final.cas.PID, L = 0,011 H.ts2|.3f}} s</td><td>{{ae.tp4.IV.final.cas.PID, L = 0,011 mH.ts2|.3f}} s</td></tr>
+<tr><td>Dépassement</td><td>{{ae.tp4.IV.sans.Overshoot|.1f}} %</td><td>{{ae.tp4.IV.final.cas.PID, L = 0,011 H.Overshoot|.1f}} %</td><td>{{ae.tp4.IV.final.cas.PID, L = 0,011 mH.Overshoot|.1f}} %</td></tr>
+<tr><td>Tension maximale</td><td>10 V</td><td>{{ae.tp4.IV.final.cas.PID, L = 0,011 H.umax|.0f}} V</td><td>{{ae.tp4.IV.final.cas.PID, L = 0,011 mH.umax|.0f}} V</td></tr>
+</table></div>
+<p>En complément, on applique au moteur un couple résistant de 10 N·m à $t = 0{,}4$ s (paramètre <code>Cr</code> du modèle Simulink).</p>
+[[code automatique-echantillonnee/TP4/TP4_PID.m "Complement"]]
+[[fig ae/tp4/fig10.svg "Rejet d'un couple résistant de 10 N·m sans et avec PID"]]
+[[interp]]
+<p>Le PID transforme le comportement : erreur statique nulle au lieu de 66 %, dépassement ramené de 3,7 % à 0,6 %, et établissement à 2 % plus court (91 ms contre 118 ms). Seul le temps de montée s'allonge un peu (54 ms contre 44 ms) : la boucle sans correcteur est vive, mais elle vise une vitesse fausse (3,4 rad/s). La comparaison des colonnes 3 et 4 confirme que le réglage tolère l'incertitude sur $L$.</p>
+<p>Le complément montre l'intérêt majeur de l'action intégrale : sous un couple de 10 N·m, la boucle sans PID perd {{ae.tp4.IV.perturbation.sans PID (retour unitaire).chute|.2f}} rad/s de façon permanente, alors qu'avec le PID la vitesse ne chute que transitoirement (minimum {{ae.tp4.IV.perturbation.avec PID (2 ; 60 ; 0,02).creux|.2f}} rad/s) et revient exactement à 10 rad/s. Un régulateur de vitesse doit rejeter les variations de charge : c'est précisément ce qu'apporte l'intégrateur.</p>
+[[/interp]]
+[[/q]]
+
+[[part conclusion "Conclusion générale"]]
+<p>Pour les deux procédés, le PID supprime l'erreur statique que laissaient le retour unitaire seul ou le correcteur proportionnel (TP3), grâce à l'action intégrale. Le réglage doit s'adapter au procédé : pour le réservoir, du premier ordre, un PI dont le zéro compense le pôle donne une boucle fermée du premier ordre de constante de temps 1 s, et la dérivée est inutile ; pour le moteur, du second ordre, la dérivée filtrée amortit la réponse et le PID (2 ; 60 ; 0,02) atteint 10 rad/s en moins de 0,1 s avec 0,6 % de dépassement, rejette un couple de charge et reste valable avec l'inductance du tableau 4.1. Les mesures de Simulink et de <code>stepinfo</code> concordent, et chaque gain se règle en surveillant aussi la commande (débit, tension), que l'actionneur réel devra fournir.</p>

@@ -1,0 +1,182 @@
+---
+id: ts-tp4
+module: ts
+num: 4
+titre: Analyse des filtres numériques
+sous_titre: Transformée en Z, pôles et zéros, stabilité, réponses impulsionnelle et fréquentielle
+resume: Fonctions MATLAB de la transformée en Z (tf, roots, zplane, impz, freqz, invfreqz) sur deux exemples, puis analyse d'un filtre RII passe-bas du second ordre.
+scripts: traitement-signal/TP4/TP4_filtres_numeriques.m
+notions: Transformée en Z, Pôles et zéros, Stabilité, impz, freqz, invfreqz, Filtre RII, Passe-bas
+---
+[[part objectifs "Objectifs et convention"]]
+<p>Se familiariser avec les fonctions MATLAB liées à la transformée en Z (<code>tf</code>, <code>roots</code>, <code>zplane</code>, <code>impz</code>, <code>freqz</code>, <code>invfreqz</code>), puis analyser un filtre numérique RII passe-bas du second ordre. Les deux exemples de la partie I sont traités ensemble dans chaque question :</p>
+$$H_1(z) = \frac{z-0{,}3}{z^2-1{,}3z+0{,}7}, \qquad H_2(z) = \frac{z^2-0{,}3}{z^3-1{,}3z^2+0{,}7z+1{,}5}, \qquad T_e = 0{,}01\ \text{s}.$$
+[[note "Convention des vecteurs de coefficients"]]
+<p><code>tf(num, den, Te)</code> lit les coefficients selon les puissances décroissantes de $z$, alors que <code>impz</code>, <code>freqz</code>, <code>zplane</code> et <code>dfilt</code> les lisent selon les puissances de $z^{-1}$ :</p>
+$$H_1(z) = \frac{z-0{,}3}{z^2-1{,}3z+0{,}7} = \frac{z^{-1}-0{,}3z^{-2}}{1-1{,}3z^{-1}+0{,}7z^{-2}} .$$
+<p>On écrit donc le numérateur avec un zéro en tête, <code>[0 1 -0.3]</code>, pour qu'il ait la même longueur que le dénominateur : les deux lectures représentent alors exactement $H_1$. Avec <code>[1 -0.3]</code>, comme dans le programme du fascicule, <code>impz</code> et <code>freqz</code> analyseraient $z\,H_1(z)$, c'est-à-dire la réponse avancée d'un échantillon.</p>
+[[/note]]
+
+[[part p1 "I. Fonction de transfert (transformée en Z)"]]
+
+[[q q1 "1" "Période d'échantillonnage et coefficients"]]
+[[enonce]]<p>Déclarer la période d'échantillonnage, les coefficients du numérateur de la TZ et les coefficients du dénominateur de la TZ.</p>[[/enonce]]
+[[code traitement-signal/TP4/TP4_filtres_numeriques.m "I-1"]]
+[[interp]]
+<p>Les vecteurs ont la même longueur deux à deux (3 pour $H_1$, 4 pour $H_2$) : c'est la condition pour que la lecture en $z$ et la lecture en $z^{-1}$ coïncident. Dans les deux cas, le degré du numérateur est inférieur à celui du dénominateur : les systèmes sont strictement propres, et leur réponse impulsionnelle commence en $n = 1$ (un échantillon de retard).</p>
+[[/interp]]
+[[/q]]
+
+[[q q2 "2" "Expression des fonctions de transfert"]]
+[[enonce]]<p>Déterminer la TZ, sans point-virgule afin de visualiser son expression dans l'invite MATLAB (insérer une pause de 5 s).</p>[[/enonce]]
+[[code traitement-signal/TP4/TP4_filtres_numeriques.m "I-2"]]
+<p>MATLAB affiche les fractions rationnelles, avec la période d'échantillonnage :</p>
+<pre class="cmd"><code>H1 =
+       z - 0.3
+  -----------------
+  z^2 - 1.3 z + 0.7
+Sample time: 0.01 seconds
+Discrete-time transfer function.
+
+H2 =
+          z^2 - 0.3
+  ---------------------------
+  z^3 - 1.3 z^2 + 0.7 z + 1.5
+Sample time: 0.01 seconds
+Discrete-time transfer function.</code></pre>
+[[note "Remarques sur le programme du fascicule"]]
+<ul>
+<li>La ligne commentée <code>%H=ft(Num,Den,Te)</code> contient une coquille : la fonction s'appelle <code>tf</code>.</li>
+<li><code>dfilt.df1(Num,Den)</code> lit les coefficients en puissances de $z^{-1}$ : avec <code>Num = [1 -0.3]</code>, l'objet représente $(1-0{,}3z^{-1})/(1-1{,}3z^{-1}+0{,}7z^{-2}) = z\,H_1(z)$. <code>dfilt</code> est par ailleurs déconseillé dans les versions récentes de la Signal Processing Toolbox.</li>
+</ul>
+[[/note]]
+[[interp]]
+<p><code>tf</code> crée un objet LTI à temps discret : la période $T_e$ y est mémorisée, ce qui permet ensuite de graduer les réponses en secondes et en hertz. Le zéro en tête du numérateur a disparu de l'affichage, preuve que <code>tf</code> le traite comme un coefficient de puissance supérieure nul : l'expression affichée est bien celle de l'énoncé.</p>
+[[/interp]]
+[[/q]]
+
+[[q q3 "3" "Zéros et pôles dans le plan complexe"]]
+[[enonce]]<p>Localiser les zéros et les pôles dans le plan complexe (sans point-virgule et avec une pause de 5 s).</p>[[/enonce]]
+[[code traitement-signal/TP4/TP4_filtres_numeriques.m "I-3"]]
+[[fig ts/tp4/fig01.svg "Zéros et pôles de $H_1(z)$" narrow]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>$H_1$</th><th>Valeur</th><th>Module</th></tr>
+<tr><td>Zéro</td><td>{{ts.tp4.H1.zeros.0|.4f}}</td><td>{{ts.tp4.H1.zeros.0|.4f}}</td></tr>
+<tr><td>Pôle</td><td>{{ts.tp4.H1.poles.0.0|.4f}} + j {{ts.tp4.H1.poles.0.1|.4f}}</td><td>{{ts.tp4.H1.mod|.4f}}</td></tr>
+<tr><td>Pôle</td><td>{{ts.tp4.H1.poles.0.0|.4f}} − j {{ts.tp4.H1.poles.0.1|.4f}}</td><td>{{ts.tp4.H1.mod|.4f}}</td></tr>
+</table></div>
+[[fig ts/tp4/fig04.svg "Zéros et pôles de $H_2(z)$" narrow]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>$H_2$</th><th>Valeur</th><th>Module</th></tr>
+<tr><td>Zéro</td><td>{{ts.tp4.H2.zeros.0|.4f}}</td><td>{{ts.tp4.H2.zeros.1|.4f}}</td></tr>
+<tr><td>Zéro</td><td>{{ts.tp4.H2.zeros.1|.4f}}</td><td>{{ts.tp4.H2.zeros.1|.4f}}</td></tr>
+<tr><td>Pôle</td><td>{{ts.tp4.H2.poles.0.0|.4f}} + j {{ts.tp4.H2.poles.0.1|.4f}}</td><td>{{ts.tp4.H2.mod.0|.4f}}</td></tr>
+<tr><td>Pôle</td><td>{{ts.tp4.H2.poles.0.0|.4f}} − j {{ts.tp4.H2.poles.0.1|.4f}}</td><td>{{ts.tp4.H2.mod.1|.4f}}</td></tr>
+<tr><td>Pôle</td><td>{{ts.tp4.H2.poles.2.0|.4f}}</td><td>{{ts.tp4.H2.mod.2|.4f}}</td></tr>
+</table></div>
+[[interp]]
+<p>Un système causal est stable si et seulement si tous ses pôles sont strictement à l'intérieur du cercle unité. <strong>$H_1$ est stable</strong> : ses pôles conjugués ont pour module $\sqrt{0{,}7} = {{ts.tp4.H1.mod|.4f}}$ (le produit des racines d'un trinôme unitaire vaut son terme constant). <strong>$H_2$ est instable</strong> : deux pôles complexes ont un module de {{ts.tp4.H2.mod.0|.4f}}, à l'extérieur du cercle ; seul le pôle réel {{ts.tp4.H2.poles.2.0|.4f}} est à l'intérieur. On le vérifie sans calcul de racines : le produit des trois pôles vaut $-1{,}5$, donc au moins un pôle a un module supérieur à 1.</p>
+[[/interp]]
+[[/q]]
+
+[[q q4 "4" "Transformée en Z inverse"]]
+[[enonce]]<p>Calculer la transformée en Z inverse et visualiser sa forme avec <code>stem</code> (pause de 5 s).</p>[[/enonce]]
+<p><code>impz</code> calcule la réponse impulsionnelle, c'est-à-dire la transformée en Z inverse de $H(z)$, par récurrence. Pour $H_1$, l'équation aux différences est $h[n] = 1{,}3\,h[n-1] - 0{,}7\,h[n-2] + \delta[n-1] - 0{,}3\,\delta[n-2]$.</p>
+[[code traitement-signal/TP4/TP4_filtres_numeriques.m "I-4"]]
+[[fig ts/tp4/fig02.svg "Réponse impulsionnelle de $H_1$"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+<tr><td>$h_1[n]$</td><td>{{ts.tp4.H1.h.0|.3f}}</td><td>{{ts.tp4.H1.h.1|.3f}}</td><td>{{ts.tp4.H1.h.2|.3f}}</td><td>{{ts.tp4.H1.h.3|.3f}}</td><td>{{ts.tp4.H1.h.4|.3f}}</td><td>{{ts.tp4.H1.h.5|.3f}}</td><td>{{ts.tp4.H1.h.6|.3f}}</td><td>{{ts.tp4.H1.h.7|.3f}}</td></tr>
+</table></div>
+[[fig ts/tp4/fig05.svg "Réponse impulsionnelle de $H_2$"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+<tr><td>$h_2[n]$</td><td>{{ts.tp4.H2.h.0|.3f}}</td><td>{{ts.tp4.H2.h.1|.3f}}</td><td>{{ts.tp4.H2.h.2|.3f}}</td><td>{{ts.tp4.H2.h.3|.3f}}</td><td>{{ts.tp4.H2.h.4|.3f}}</td><td>{{ts.tp4.H2.h.5|.3f}}</td><td>{{ts.tp4.H2.h.6|.3f}}</td><td>{{ts.tp4.H2.h.7|.3f}}</td></tr>
+</table></div>
+[[interp]]
+<p>Pour $H_1$, la réponse est une oscillation amortie qui tend vers zéro, conforme à des pôles complexes de module 0,837 : l'enveloppe décroît comme $0{,}837^n$ (constante de temps d'environ 5,6 échantillons, soit 56 ms) et l'angle des pôles, $\theta \approx {{ts.tp4.H1.theta|.3f}}$ rad, fixe la fréquence d'oscillation $\theta F_e/2\pi \approx {{ts.tp4.H1.f_osc|.1f}}$ Hz. La première valeur est nulle : c'est le retard d'un échantillon annoncé à la question 1.</p>
+<p>Pour $H_2$, l'oscillation est croissante (environ {{ts.tp4.H2.h29|.0f}} à $n = 29$) : les pôles de module 1,456 font croître l'enveloppe de 46 % par échantillon. La réponse impulsionnelle n'est pas absolument sommable, ce qui est la définition même de l'instabilité.</p>
+[[/interp]]
+[[/q]]
+
+[[q q5 "5" "Réponse en fréquence avec freqz"]]
+[[enonce]]<p>Calculer la TF en utilisant la fonction <code>freqz</code> et représenter sa réponse en amplitude et sa réponse en phase (pause de 5 s) dans la même figure.</p>[[/enonce]]
+[[code traitement-signal/TP4/TP4_filtres_numeriques.m "I-5"]]
+[[note "Remarque sur le programme du fascicule"]]
+<p>L'appel <code>freqz(Num,Den,1/Te)</code> passe 1/Te = {{ts.tp4.fascicule_freqz_points}} comme <em>nombre de points</em> : la fréquence d'échantillonnage est le quatrième argument. L'axe obtenu serait gradué en rad/échantillon et non en hertz. On utilise donc <code>freqz(Num, Den, 512, 1/Te)</code>.</p>
+[[/note]]
+[[fig ts/tp4/fig03.svg "Réponse en amplitude et en phase de $H_1$"]]
+[[fig ts/tp4/fig06.svg "$H_2$ évaluée sur le cercle unité"]]
+<p><code>invfreqz</code> retrouve, à partir de 256 points de la réponse de $H_1$, les coefficients $b = [{{ts.tp4.H1.invfreqz.b.0|.4f}} ;\ {{ts.tp4.H1.invfreqz.b.1|.4f}} ;\ {{ts.tp4.H1.invfreqz.b.2|.4f}}]$ et $a = [{{ts.tp4.H1.invfreqz.a.0|.4f}} ;\ {{ts.tp4.H1.invfreqz.a.1|.4f}} ;\ {{ts.tp4.H1.invfreqz.a.2|.4f}}]$.</p>
+[[interp]]
+<p>Le gain statique vaut $H_1(1) = 0{,}7/0{,}4 = {{ts.tp4.H1.H1_1|.2f}}$. Le gain est maximal ({{ts.tp4.H1.Gmax|.2f}}) vers {{ts.tp4.H1.fmax|.1f}} Hz, puis descend à $|H_1(-1)| = {{ts.tp4.H1.H1_m1|.2f}}$ à 50 Hz : le système se comporte comme un passe-bas résonant. La résonance vient des pôles proches du cercle unité, dont l'angle correspond à environ 10,8 Hz ; la phase passe de 0 à −π, chute la plus rapide au voisinage de la résonance. <code>invfreqz</code> inverse exactement le calcul (méthode de l'erreur d'équation, exacte pour des données sans bruit) : la réponse en fréquence d'un système rationnel contient toute l'information sur ses coefficients.</p>
+<p>Pour $H_2$, <code>freqz</code> évalue la formule sur le cercle unité et trace une courbe, mais pour ce système causal instable elle <strong>ne représente pas une réponse en fréquence physique</strong> : la sortie diverge et n'atteint jamais de régime sinusoïdal permanent. La transformée de Fourier n'existe que si le cercle unité appartient au domaine de convergence, ce qui exige des pôles intérieurs.</p>
+[[/interp]]
+[[/q]]
+
+[[part p2 "II. Filtre numérique RII passe-bas du second ordre"]]
+[[note "Remarque sur l'énoncé"]]
+<p>L'énoncé écrit le dénominateur $0{,}516z^2 - 1{,}2z + 1$. Ses racines ont un module de {{ts.tp4.RII.mod_enonce|.3f}}, supérieur à 1 : le filtre causal serait instable (complément en fin de partie). L'écriture correspond en fait aux puissances de $z^{-1}$ ($1 - 1{,}2z^{-1} + 0{,}516z^{-2}$), soit <code>a = [1 -1.2 0.516]</code> du programme fourni. On étudie donc</p>
+$$H(z) = \frac{0{,}079z^2 + 0{,}158z + 0{,}079}{z^2 - 1{,}2z + 0{,}516}.$$
+<p>Les deux écritures ont le même module sur le cercle unité (dénominateurs réciproques), mais pas la même phase ni la même stabilité.</p>
+[[/note]]
+
+[[q q21 "1" "Réponse impulsionnelle"]]
+[[enonce]]<p>Générer et tracer la réponse impulsionnelle du filtre RII avec la fonction <code>impz</code>. On donne l'ordre du filtre N = 32.</p>[[/enonce]]
+$$y[n] = 1{,}2\,y[n-1] - 0{,}516\,y[n-2] + 0{,}079\,x[n] + 0{,}158\,x[n-1] + 0{,}079\,x[n-2]$$
+<p>La valeur $N = 32$, appelée « ordre » dans l'énoncé, est le nombre d'échantillons calculés ; l'ordre du filtre est 2.</p>
+[[code traitement-signal/TP4/TP4_filtres_numeriques.m "II-1"]]
+[[fig ts/tp4/fig07.svg "Réponse impulsionnelle du filtre RII"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+<tr><td>h[n]</td><td>{{ts.tp4.RII.h.0|.3f}}</td><td>{{ts.tp4.RII.h.1|.3f}}</td><td>{{ts.tp4.RII.h.2|.3f}}</td><td>{{ts.tp4.RII.h.3|.3f}}</td><td>{{ts.tp4.RII.h.4|.3f}}</td><td>{{ts.tp4.RII.h.5|.3f}}</td><td>{{ts.tp4.RII.h.6|.3f}}</td><td>{{ts.tp4.RII.h.7|.3f}}</td></tr>
+</table></div>
+[[interp]]
+<p>La réponse atteint son maximum ({{ts.tp4.RII.hmax|.3f}}) en $n = {{ts.tp4.RII.nmax}}$, puis oscille faiblement (léger dépassement négatif vers $n = 7$) et tend vers zéro : le filtre est stable. Elle est théoriquement infinie, d'où le nom RII (réponse impulsionnelle infinie), mais pratiquement nulle après une vingtaine d'échantillons. La somme des échantillons vaut {{ts.tp4.RII.somme_h|.4f}} : c'est le gain statique $H(1)$, ce qui annonce un passe-bas de gain unitaire.</p>
+[[/interp]]
+[[/q]]
+
+[[q q22 "2" "Réponse en fréquence sur L = 256 points"]]
+[[enonce]]<p>Calculer la réponse en fréquence sur L = 256 points et représenter la réponse en amplitude (échelle logarithmique) et la réponse en phase.</p>[[/enonce]]
+[[code traitement-signal/TP4/TP4_filtres_numeriques.m "II-2"]]
+[[fig ts/tp4/fig08.svg "Réponse en amplitude en dB ; le trait pointillé marque −3 dB"]]
+[[fig ts/tp4/fig09.svg "Réponse en phase"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>Pulsation (rad/échantillon)</th><th>Gain</th></tr>
+<tr><td>0</td><td>0 dB (gain {{ts.tp4.RII.H0|.2f}})</td></tr>
+<tr><td>{{ts.tp4.RII.wmax|.3f}} (maximum)</td><td>+{{ts.tp4.RII.Gmax_dB|.2f}} dB</td></tr>
+<tr><td>{{ts.tp4.RII.wc_fin|.3f}} (coupure, grille fine)</td><td>−3,01 dB</td></tr>
+<tr><td>$\pi/2$</td><td>{{ts.tp4.RII.G_pi2_dB|.1f}} dB</td></tr>
+<tr><td>$3\pi/4$</td><td>{{ts.tp4.RII.G_3pi4_dB|.1f}} dB</td></tr>
+<tr><td>$\pi$</td><td>$-\infty$ (zéro double)</td></tr>
+</table></div>
+<p>Sur la grille de 256 points, le premier point sous −3 dB est {{ts.tp4.RII.wc|.3f}} rad/éch ({{ts.tp4.RII.G_wc_dB|.2f}} dB) ; une grille fine donne la coupure exacte {{ts.tp4.RII.wc_fin|.4f}} rad/éch, soit {{ts.tp4.RII.wc_sur_pi|.3f}}π.</p>
+[[interp]]
+<p>Le filtre laisse passer les basses fréquences avec un gain unitaire et atténue les hautes fréquences : c'est un <strong>passe-bas</strong>, de pulsation de coupure normalisée $\omega_c \approx 0{,}256\pi$ (pour une fréquence d'échantillonnage $F_e$, $f_c \approx 0{,}128\,F_e$). La légère bosse de +1 dB vers 0,45 rad/éch signale un amortissement modéré des pôles ($\zeta \approx 0{,}52$, voir question 3). L'atténuation dépasse 30 dB au-delà de $3\pi/4$ et devient infinie en $\pi$, où se trouve le zéro double. La phase varie de 0 vers $-\pi$ de façon non linéaire, ce qui est habituel pour un filtre RII : les composantes ne sont pas toutes retardées du même temps (temps de propagation de groupe non constant).</p>
+[[/interp]]
+[[/q]]
+
+[[q q23 "3" "Pôles et zéros dans le plan z"]]
+[[enonce]]<p>Représenter les pôles et les zéros dans le plan z.</p>[[/enonce]]
+[[code traitement-signal/TP4/TP4_filtres_numeriques.m "II-3"]]
+[[fig ts/tp4/fig10.svg "Zéros et pôles du filtre RII" narrow]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>Type</th><th>Valeur</th><th>Module</th></tr>
+<tr><td>Zéro double</td><td>{{ts.tp4.RII.zeros.0.0|.4f}}</td><td>1,0000</td></tr>
+<tr><td>Pôle</td><td>{{ts.tp4.RII.poles.0.0|.4f}} + j {{ts.tp4.RII.poles.0.1|.4f}}</td><td>{{ts.tp4.RII.mod|.4f}}</td></tr>
+<tr><td>Pôle</td><td>{{ts.tp4.RII.poles.0.0|.4f}} − j {{ts.tp4.RII.poles.0.1|.4f}}</td><td>{{ts.tp4.RII.mod|.4f}}</td></tr>
+</table></div>
+[[interp]]
+<p>Le numérateur $0{,}079(z+1)^2$ place un zéro double en $z = -1$, c'est-à-dire en $\omega = \pi$ : il annule le gain à la fréquence de Nyquist, ce qui explique l'atténuation infinie observée. Les pôles, de module $\sqrt{0{,}516} = {{ts.tp4.RII.mod|.4f}}$ et d'angle {{ts.tp4.RII.theta|.3f}} rad, sont à l'intérieur du cercle unité et proches de l'axe réel positif : ils renforcent les basses fréquences et assurent la stabilité.</p>
+<p>Ce placement (zéro double en $-1$, pôles complexes vers $z = 1$) est celui d'un passe-bas du second ordre obtenu par transformation bilinéaire $s = \frac{1-z^{-1}}{1+z^{-1}}$. En identifiant $1+a_1+a_2 = 4\Omega_n^2/D$ et $1-a_1+a_2 = 4/D$, avec $D = 1+2\zeta\Omega_n+\Omega_n^2$, on trouve $\Omega_n = 0{,}341$ et un amortissement $\zeta \approx 0{,}52$, inférieur à celui d'un Butterworth (0,707). Le modèle analogique prédit alors une surtension $1/(2\zeta\sqrt{1-\zeta^2}) = 1{,}12$, soit +1,0 dB, à $\omega = 2\arctan\!\big(\Omega_n\sqrt{1-2\zeta^2}\big) = 0{,}452$ rad/éch : c'est le maximum mesuré à la question 2 (0,454 sur la grille de 256 points, de pas $\pi/256$).</p>
+[[/interp]]
+[[/q]]
+
+[[part complement "Complément : dénominateur pris à la lettre"]]
+<p>Pour justifier la correction de l'énoncé, on calcule la réponse impulsionnelle avec le dénominateur tel qu'il est écrit ($0{,}516z^2 - 1{,}2z + 1$, normalisé par <code>impz</code>).</p>
+[[code traitement-signal/TP4/TP4_filtres_numeriques.m "II-4"]]
+[[fig ts/tp4/fig11.svg "Réponse impulsionnelle avec le dénominateur écrit dans l'énoncé : divergence"]]
+<p>La réponse diverge en oscillant ($h[31] \approx {{ts.tp4.RII.h_lit_31|.0f}}$) : avec des pôles de module {{ts.tp4.RII.mod_enonce|.3f}}, ce « filtre » serait inutilisable. Les pôles de ce dénominateur sont les inverses de ceux du filtre étudié ($1/0{,}7183 = 1{,}392$), ce qui confirme qu'il s'agit d'une confusion entre puissances de $z$ et de $z^{-1}$.</p>
+
+[[part conclusion "Conclusion générale"]]
+<p>La position des pôles et des zéros détermine le comportement d'un filtre : un système causal est stable si tous ses pôles sont à l'intérieur du cercle unité ; un pôle proche du cercle crée une résonance, un zéro sur le cercle annule la fréquence correspondante. $H_1$ est stable et résonant vers 10,8 Hz, $H_2$ est instable, et le filtre de la partie II est un passe-bas RII stable de gain unitaire, coupant à $0{,}256\pi$ rad/échantillon. L'audit du programme fourni a relevé trois points à corriger : l'ordre des arguments de <code>freqz</code>, la longueur des vecteurs de coefficients et l'écriture du dénominateur du filtre.</p>

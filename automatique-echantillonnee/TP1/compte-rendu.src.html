@@ -1,0 +1,69 @@
+---
+id: ae-tp1
+module: ae
+num: 1
+titre: Initialisation à MATLAB Simulink
+sous_titre: Schéma bloc d'un système du premier ordre et effet de la valeur finale de l'échelon
+resume: Construction par script du schéma bloc de la figure 1.6 (Step, Sum, Transfer Fcn, Mux, Scope) pour G(s) = 9/(s+9) en retour unitaire, puis effet de la valeur finale du Step.
+scripts: automatique-echantillonnee/TP1/TP1_premier_ordre.m
+generateur: automatique-echantillonnee/TP1/generate_slx_TP1.m
+slx: TP1_premier_ordre.slx
+notions: Simulink, Schéma bloc, Premier ordre, Constante de temps, Temps de réponse, Linéarité, Erreur statique
+---
+[[part but "I. But"]]
+<p>Se familiariser avec Simulink, ses bibliothèques de blocs et ses paramètres, puis construire le modèle d'un système du premier ordre afin d'étudier sa réponse temporelle.</p>
+
+[[part p2 "II. Prise en main de Simulink"]]
+<p>Le fascicule décrit l'accès à la bibliothèque (commande <code>simulink</code> ou bouton <em>Simulink Library</em>), les familles de blocs utiles (<em>Continuous</em> pour <em>Transfer Fcn</em> et <em>PID Controller</em>, <em>Sources</em> pour <em>Step</em> et <em>Ramp</em>, <em>Sinks</em> pour <em>Scope</em>) et trois façons de régler les paramètres : double-clic sur un bloc, script MATLAB exécuté avant la simulation, ou callback du modèle (<em>Model Properties</em>, <em>Callbacks</em>, <em>PreLoadFcn</em>).</p>
+<p>Dans ce dépôt, chaque modèle est construit par un <strong>script générateur</strong> qui enchaîne exactement les gestes manuels : <code>new_system</code> crée le modèle, <code>add_block</code> place chaque bloc de la bibliothèque, <code>set_param</code> règle ses paramètres, <code>add_line</code> relie les ports et <code>save_system</code> enregistre le fichier <code>.slx</code>. Les paramètres sont déclarés dans le callback <em>PreLoadFcn</em>, comme sur la figure 1.5 du fascicule. Le modèle se reconstruit à l'identique en une commande, sans erreur de câblage.</p>
+[[code automatique-echantillonnee/TP1/generate_slx_TP1.m "fn:generate_slx_TP1"]]
+<p>Les fonctions communes <code>preparer_modele</code> et <code>terminer_modele</code> ferment une éventuelle version ouverte, suppriment l'ancien fichier, rangent les blocs avec <code>Simulink.BlockDiagram.arrangeSystem</code> puis enregistrent le modèle.</p>
+
+[[part p3 "III. Réponse d'un système du premier ordre avec Simulink"]]
+
+[[q q1 "1" "Schéma bloc de G(p) = 9/(s+9)"]]
+[[enonce]]<p>Faire le schéma bloc d'un système de fonction de transfert $G(p) = \dfrac{9}{s+9}$ en utilisant les blocs <em>Transfer Fcn</em>, <em>Step</em>, <em>Sum</em>, <em>Mux</em> et <em>Scope</em> (voir figure 6).</p>[[/enonce]]
+[[schema ae/tp1/schema01.svg "Modèle TP1_premier_ordre.slx, conforme à la figure 1.6 du fascicule : la sortie revient sur l'entrée moins du comparateur"]]
+<p>Le schéma de la figure 1.6 comporte un <strong>retour unitaire</strong> : le comparateur forme l'écart $\varepsilon = e - y$, et le bloc <em>Mux</em> réunit la consigne et la sortie pour les afficher sur le même <em>Scope</em>. Le système simulé n'est donc pas $G$ seul mais la boucle fermée</p>
+$$F(s) = \frac{G(s)}{1+G(s)} = \frac{9}{s+18} = \frac{K_{BF}}{1+\tau s}, \qquad K_{BF} = \frac{9}{18} = 0{,}5, \qquad \tau = \frac{1}{18}\ \text{s} \approx 55{,}6\ \text{ms}.$$
+[[code automatique-echantillonnee/TP1/TP1_premier_ordre.m "III-1"]]
+[[fig ae/tp1/fig01.svg "Contenu du Scope pour un échelon unité appliqué à t = 1 s, et zoom sur le régime transitoire"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>Grandeur</th><th>Boucle ouverte $G$</th><th>Boucle fermée $F$</th></tr>
+<tr><td>Gain statique</td><td>1</td><td>{{ae.tp1.F.K|.1f}}</td></tr>
+<tr><td>Pôle</td><td>−9 s<sup>−1</sup></td><td>{{ae.tp1.F.pole|.0f}} s<sup>−1</sup></td></tr>
+<tr><td>Constante de temps $\tau$</td><td>{{ae.tp1.G.tau|.4f}} s</td><td>{{ae.tp1.F.tau|.4f}} s</td></tr>
+<tr><td>Temps de réponse à 5 % ($-\tau\ln 0{,}05 \approx 3\tau$)</td><td>{{ae.tp1.G.t5_exact|.3f}} s</td><td>{{ae.tp1.F.t5_exact|.3f}} s</td></tr>
+<tr><td>Temps de montée 10-90 % (stepinfo)</td><td>0,244 s</td><td>{{ae.tp1.F.stepinfo.RiseTime|.3f}} s</td></tr>
+<tr><td>Temps d'établissement 2 % (stepinfo)</td><td>0,435 s</td><td>{{ae.tp1.F.stepinfo.SettlingTime|.3f}} s</td></tr>
+<tr><td>Dépassement</td><td>0 %</td><td>{{ae.tp1.F.stepinfo.Overshoot|.0f}} %</td></tr>
+</table></div>
+[[interp]]
+<p>Le Scope reproduit la figure 1.6 : l'échelon passe de 0 à 1 à $t = 1$ s (instant par défaut du bloc <em>Step</em>) et la sortie se stabilise à 0,5 en quelques dizaines de millisecondes, d'où l'aspect presque vertical sur 10 s. Le zoom montre la forme exponentielle d'un premier ordre : 63 % de la valeur finale à $t_0 + \tau$, 95 % à $t_0 + 3\tau$, pas de dépassement (pôle réel unique).</p>
+<p>Le retour unitaire a deux effets opposés. Il double la rapidité (pôle de −9 à −18 s<sup>−1</sup>, $\tau$ divisé par 2), mais il laisse une <strong>erreur statique de 50 %</strong> : un système de classe 0 commandé par un simple comparateur ne peut pas annuler l'écart, car il faut un écart non nul pour produire une sortie non nulle ($y_\infty = \varepsilon_\infty \cdot G(0)$, donc $y_\infty = \varepsilon_\infty$).</p>
+[[/interp]]
+[[/q]]
+
+[[q q2 "2" "Effet de la valeur finale du Step"]]
+[[enonce]]<p>Faire varier la valeur finale du bloc Step et voir la réponse du système.</p>[[/enonce]]
+<p>Le paramètre <code>After</code> du bloc <em>Step</em> vaut la variable <code>A</code>, modifiée à chaque simulation par <code>Simulink.SimulationInput</code> sans toucher au modèle.</p>
+[[code automatique-echantillonnee/TP1/TP1_premier_ordre.m "III-2"]]
+[[fig ae/tp1/fig02.svg "Réponses pour A = 0,5 ; 1 ; 2 et 5 : sorties brutes et sorties divisées par A"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>A</th><th>Valeur finale $y_\infty$</th><th>Erreur statique $A - y_\infty$</th><th>Montée 10-90 %</th><th>Réponse à 5 %</th><th>Établissement 2 %</th></tr>
+<tr><td>{{ae.tp1.amplitudes.0.A|g}}</td><td>{{ae.tp1.amplitudes.0.yfinal|.3f}}</td><td>{{ae.tp1.amplitudes.0.erreur|.3f}}</td><td>{{ae.tp1.amplitudes.0.tr|.4f}} s</td><td>{{ae.tp1.amplitudes.0.t5|.4f}} s</td><td>{{ae.tp1.amplitudes.0.ts2|.4f}} s</td></tr>
+<tr><td>{{ae.tp1.amplitudes.1.A|g}}</td><td>{{ae.tp1.amplitudes.1.yfinal|.3f}}</td><td>{{ae.tp1.amplitudes.1.erreur|.3f}}</td><td>{{ae.tp1.amplitudes.1.tr|.4f}} s</td><td>{{ae.tp1.amplitudes.1.t5|.4f}} s</td><td>{{ae.tp1.amplitudes.1.ts2|.4f}} s</td></tr>
+<tr><td>{{ae.tp1.amplitudes.2.A|g}}</td><td>{{ae.tp1.amplitudes.2.yfinal|.3f}}</td><td>{{ae.tp1.amplitudes.2.erreur|.3f}}</td><td>{{ae.tp1.amplitudes.2.tr|.4f}} s</td><td>{{ae.tp1.amplitudes.2.t5|.4f}} s</td><td>{{ae.tp1.amplitudes.2.ts2|.4f}} s</td></tr>
+<tr><td>{{ae.tp1.amplitudes.3.A|g}}</td><td>{{ae.tp1.amplitudes.3.yfinal|.3f}}</td><td>{{ae.tp1.amplitudes.3.erreur|.3f}}</td><td>{{ae.tp1.amplitudes.3.tr|.4f}} s</td><td>{{ae.tp1.amplitudes.3.t5|.4f}} s</td><td>{{ae.tp1.amplitudes.3.ts2|.4f}} s</td></tr>
+</table></div>
+<p>En complément, la comparaison entre boucle ouverte et boucle fermée isole l'effet du retour unitaire.</p>
+[[code automatique-echantillonnee/TP1/TP1_premier_ordre.m "Complement"]]
+[[fig ae/tp1/fig03.svg "Boucle ouverte $G(s)$ et boucle fermée $F(s)$ pour un échelon unité"]]
+[[interp]]
+<p>La valeur finale suit exactement $y_\infty = A/2$ et les sorties divisées par $A$ se superposent : le système est <strong>linéaire</strong> (propriété d'homogénéité), si bien que la forme de la réponse et tous ses indicateurs temporels (montée, temps de réponse, établissement) sont indépendants de l'amplitude de l'échelon. Seules les grandeurs absolues changent : l'erreur statique vaut toujours 50 % de la consigne, soit 2,5 pour $A = 5$.</p>
+<p>Sur un système réel, cette proportionnalité cesse dès qu'une limitation intervient (saturation d'actionneur, butée) : c'est une propriété du modèle linéaire, valable tant que les signaux restent dans le domaine de linéarité.</p>
+[[/interp]]
+[[/q]]
+
+[[part conclusion "Conclusion générale"]]
+<p>Le schéma de la figure 1.6 a été construit et simulé ; il met en évidence que le bloc <em>Transfer Fcn</em> 9/(s+9), placé dans une boucle à retour unitaire, donne un premier ordre $0{,}5/(1 + s/18)$ : deux fois plus rapide que le système seul, mais affecté d'une erreur statique de 50 % (système de classe 0 sans correcteur). La réponse est proportionnelle à la valeur finale de l'échelon, tandis que la constante de temps et le temps de réponse à 5 % ({{ae.tp1.F.t5_exact|.3f}} s) n'en dépendent pas. Les TP suivants introduisent l'échantillonnage (TP2, TP3) puis un correcteur PID qui annule l'erreur statique (TP4).</p>

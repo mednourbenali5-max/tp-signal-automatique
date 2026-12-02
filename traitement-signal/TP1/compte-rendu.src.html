@@ -1,0 +1,202 @@
+---
+id: ts-tp1
+module: ts
+num: 1
+titre: Signaux discrets
+sous_titre: Opérations sur les signaux, échantillonnage et quantification
+resume: Signaux périodiques et PPCM, théorème de Shannon et repliement spectral, quantification uniforme et rapport signal sur bruit.
+scripts: traitement-signal/TP1/TP1_signaux_discrets.m
+notions: Signal discret, PPCM, Échantillonnage, Shannon, Repliement, freqz, Quantification, SNR
+---
+[[part objectifs "Objectifs et démarche"]]
+<p>Générer et manipuler des signaux avec MATLAB, étudier l'effet de la fréquence d'échantillonnage (théorème de Shannon, repliement spectral), puis mesurer le bruit introduit par la quantification.</p>
+<p>Chaque question correspond à une section <code>%%</code> du script <code>TP1_signaux_discrets.m</code> : le code affiché est extrait de ce fichier avec ses numéros de ligne. Les valeurs numériques des tableaux sont celles que calcule le script.</p>
+
+[[part p11 "1.1 Opérations sur les signaux discrets"]]
+
+[[q q11-1 "1" "Signal cosinus de période 5"]]
+[[enonce]]<p>En utilisant la fonction <code>cos</code>, générez un signal cosinus de période 5, pour les valeurs de temps t = 0:0.01:30. En utilisant <code>plot</code>, <code>xlabel</code> et <code>title</code>, affichez le résultat avec la bonne échelle et un titre.</p>[[/enonce]]
+<p>On utilise $s_1(t)=\cos(2\pi t/T_1)$ avec $T_1 = 5$ s, pour $t$ allant de 0 à 30 s par pas de 0,01 s, soit {{ts.tp1.npts_t}} points.</p>
+[[code traitement-signal/TP1/TP1_signaux_discrets.m "1.1 - Q1"]]
+[[fig ts/tp1/fig01.svg "Signal cosinus $s_1(t)$ de période $T_1 = 5$ s"]]
+[[interp]]
+<p>L'amplitude varie entre −1 et +1 et le motif se répète toutes les 5 s : on compte 30/5 = 6 périodes complètes, avec un maximum en $t = 0$ puisque le cosinus est pair. Le pas de 0,01 s donne 500 points par période, si bien que la courbe tracée par <code>plot</code> (qui relie les points par des segments) paraît continue. Le signal manipulé reste discret : c'est la finesse du pas devant la période qui le rend représentatif du signal continu.</p>
+[[/interp]]
+[[/q]]
+
+[[q q11-2 "2" "Signal carré de période 3"]]
+[[enonce]]<p>En utilisant la fonction <code>sign</code>, générez un signal carré de période 3. Affichez le résultat avec la bonne échelle, les unités et un titre. Utilisez la fonction <code>axis</code> pour visualiser le signal entre −1,5 et 1,5.</p>[[/enonce]]
+<p>Le signal carré est le signe d'un sinus : $s_2(t) = \operatorname{sign}\big(\sin(2\pi t/T_2)\big)$ avec $T_2 = 3$ s. Aux passages par zéro ($t = 1{,}5\,k$), le calcul en virgule flottante donne des résidus de l'ordre de $10^{-15}$ au lieu de 0 ; on les annule pour que le signal reste exactement périodique.</p>
+[[code traitement-signal/TP1/TP1_signaux_discrets.m "1.1 - Q2"]]
+[[fig ts/tp1/fig02.svg "Signal carré $s_2(t)$ de période $T_2 = 3$ s"]]
+[[interp]]
+<p>Le signal vaut +1 pendant la première demi-période et −1 pendant la seconde : rapport cyclique de 50 %, 30/3 = 10 périodes. La fonction <code>sign</code> renvoie 0 aux {{ts.tp1.n_trans}} instants de transition ; sans la correction des résidus, ces points vaudraient ±1 au hasard des arrondis et le test de périodicité de la question 3 échouerait. Les fronts verticaux traduisent une discontinuité : le spectre d'un carré contient toutes les harmoniques impaires (en $1/k$), donc une bande infinie. Un signal carré échantillonné subit toujours un léger repliement, que le pas de 0,01 s rend ici négligeable.</p>
+[[/interp]]
+[[/q]]
+
+[[q q11-3 "3" "Somme des deux signaux et période résultante"]]
+[[enonce]]<p>Additionnez les deux signaux générés auparavant et vérifiez que la période résultante est égale au PPCM des deux périodes originales. Affichez le résultat avec la bonne échelle, les unités et un titre.</p>[[/enonce]]
+<p>On forme $s_3 = s_1 + s_2$ et on teste numériquement l'égalité $s_3(t + T_k) = s_3(t)$ pour $T_k$ = 5, 3 et 15 s, en décalant le vecteur d'un nombre entier d'échantillons.</p>
+[[code traitement-signal/TP1/TP1_signaux_discrets.m "1.1 - Q3"]]
+[[fig ts/tp1/fig03.svg "Somme $s_1(t)+s_2(t)$ ; les pointillés marquent t = 15 s et t = 30 s"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>Décalage $T_k$</th><th>Écart maximal $\max|s_3(t+T_k)-s_3(t)|$</th><th class="l">$T_k$ est-il une période ?</th></tr>
+<tr><td>5 s</td><td>{{ts.tp1.ecarts.5|.3f}}</td><td class="l">non</td></tr>
+<tr><td>3 s</td><td>{{ts.tp1.ecarts.3|.3f}}</td><td class="l">non</td></tr>
+<tr><td>15 s</td><td>{{ts.tp1.ecarts.15|.1e}} (arrondi)</td><td class="l">oui</td></tr>
+</table></div>
+<p><strong>Démonstration.</strong> $T$ est une période commune si $T = 5k = 3l$ avec $k$ et $l$ entiers. La plus petite valeur positive est $T = \operatorname{PPCM}(5,3) = 15$ s, soit 3 périodes du cosinus et 5 périodes du carré : $s_3(t+15) = s_1(t+3T_1) + s_2(t+5T_2) = s_3(t)$.</p>
+[[interp]]
+<p>La vérification numérique confirme la théorie. Le décalage de 3 s laisse le carré inchangé, et l'écart restant vient du seul cosinus : $\max\left|\cos\frac{2\pi(t+3)}{5}-\cos\frac{2\pi t}{5}\right| = 2\left|\sin\frac{3\pi}{5}\right| \approx 1{,}902$, valeur retrouvée exactement. Le décalage de 5 s laisse le cosinus inchangé mais décale le carré de 2 s, d'où un écart de 2 (passage de +1 à −1). Pour 15 s, l'écart est de l'ordre de $10^{-14}$ : ce sont les erreurs d'arrondi.</p>
+<p>Plus généralement, une somme de deux signaux périodiques n'est périodique que si le rapport des périodes est rationnel ($T_1/T_2 = 5/3$ ici). Avec un rapport irrationnel, par exemple $T_2 = \pi$, aucun motif ne se répéterait exactement.</p>
+[[/interp]]
+[[/q]]
+
+[[q q11-4 "4" "Les trois courbes dans la même fenêtre"]]
+[[enonce]]<p>Utilisez la fonction <code>subplot</code> combinée avec <code>plot</code> de façon à afficher les trois courbes sur la même fenêtre, avec la bonne échelle, les unités et un titre pour chaque courbe.</p>[[/enonce]]
+[[code traitement-signal/TP1/TP1_signaux_discrets.m "1.1 - Q4"]]
+[[fig ts/tp1/fig04.svg "Cosinus, signal carré et somme sur une même échelle de temps"]]
+[[interp]]
+<p>La commande <code>subplot(3,1,k)</code> aligne les trois signaux sur le même axe des temps, ce qui permet de lire directement la construction de la somme : chaque discontinuité de $s_3$ coïncide avec un front du carré, et l'enveloppe lente suit le cosinus. Le motif de la somme se répète exactement deux fois sur 30 s, ce qui confirme visuellement la période de 15 s. Les échelles verticales sont choisies par courbe ([−1,5 ; 1,5] puis [−2,5 ; 2,5]) pour que l'amplitude crête de la somme, égale à 2, reste visible.</p>
+[[/interp]]
+[[/q]]
+
+[[part p12 "1.2 Échantillonnage"]]
+<p><strong>Rappel.</strong> L'échantillonnage à la fréquence $F_e = 1/T_e$ donne $x[n] = \sin(2\pi f_0 n/F_e)$ avec $f_0 = 1/T_0 = 1$ kHz. D'après le théorème de Shannon, le signal peut être reconstruit sans ambiguïté si $F_e > 2f_0 = 2$ kHz. Sinon, la fréquence $f_0$ se replie et apparaît à $f_a = |f_0 - kF_e|$, où $k$ est l'entier le plus proche de $f_0/F_e$.</p>
+
+[[q q12-1 "1" "Signal sinusoïdal de période 1 ms"]]
+[[enonce]]<p>Générer un signal sinusoïdal $x(t)$ de période $T_0 = 1$ ms et de durée $t_{max} = 20$ ms avec un incrément temporel de 20 µs. Tracer ce signal dans une fenêtre <code>subplot(5,1,1)</code>.</p>[[/enonce]]
+[[code traitement-signal/TP1/TP1_signaux_discrets.m "1.2 - Q1"]]
+<p>Le vecteur <code>t</code> contient 1001 instants et le signal compte 50 points par période. Le tracé occupe la première ligne de la figure 5 (question suivante).</p>
+[[interp]]
+<p>Le « signal continu » est lui-même une suite d'échantillons, prise à 50 kHz. Cette cadence vaut 50 fois $f_0$ : bien au-delà de la limite de Shannon (2 kHz), elle sert de référence pour juger les échantillonnages plus lents de la question 2. La durée de 20 ms contient exactement 20 périodes.</p>
+[[/interp]]
+[[/q]]
+
+[[q q12-2 "2" "Échantillonnage à 4 ; 2 ; 1,1 et 0,9 kHz"]]
+[[enonce]]<p>Échantillonner ce signal avec les fréquences d'échantillonnage $f_e$ valant 4 kHz, 2 kHz, 1,1 kHz et 0,9 kHz et tracer les signaux $x[n]$ dans les fenêtres (5,1,k).</p>[[/enonce]]
+[[code traitement-signal/TP1/TP1_signaux_discrets.m "1.2 - Q2"]]
+[[fig ts/tp1/fig05.svg "Signal $x(t)$ et signaux échantillonnés $x[n]$ sur 20 ms"]]
+[[fig ts/tp1/fig06.svg "Zoom sur 10 ms : échantillons et sinusoïde apparente lorsque Shannon n'est pas respecté"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>$F_e$</th><th>Échantillons par période</th><th>Échantillons sur 20 ms</th><th class="l">Fréquence observée</th><th class="l">Condition de Shannon</th></tr>
+<tr><td>4 kHz</td><td>4</td><td>{{ts.tp1.n_ech.4000}}</td><td class="l">1 kHz</td><td class="l">respectée</td></tr>
+<tr><td>2 kHz</td><td>2</td><td>{{ts.tp1.n_ech.2000}}</td><td class="l">aucune (signal nul)</td><td class="l">cas limite</td></tr>
+<tr><td>1,1 kHz</td><td>1,1</td><td>{{ts.tp1.n_ech.1100}}</td><td class="l">100 Hz, phase inversée</td><td class="l">non respectée</td></tr>
+<tr><td>0,9 kHz</td><td>0,9</td><td>{{ts.tp1.n_ech.900}}</td><td class="l">100 Hz</td><td class="l">non respectée</td></tr>
+</table></div>
+<p><strong>Démonstrations.</strong></p>
+<ul>
+<li>$F_e = 2$ kHz : $x[n] = \sin(\pi n) = 0$ pour tout $n$.</li>
+<li>$F_e = 1{,}1$ kHz : $x[n] = \sin\!\left(2\pi n - \frac{2\pi n}{11}\right) = -\sin\!\left(2\pi\cdot 100\,\frac{n}{1100}\right)$.</li>
+<li>$F_e = 0{,}9$ kHz : $x[n] = \sin\!\left(2\pi n + \frac{2\pi n}{9}\right) = \sin\!\left(2\pi\cdot 100\,\frac{n}{900}\right)$.</li>
+</ul>
+[[interp]]
+<p>À 4 kHz, quatre échantillons par période suffisent à reconnaître la sinusoïde de 1 kHz. À 2 kHz, cas limite $F_e = 2f_0$, tous les échantillons tombent sur les passages par zéro : l'information est perdue. Le résultat dépend de la phase (un cosinus donnerait une suite +1, −1, +1…), ce qui montre que l'égalité $F_e = 2f_0$ ne suffit pas.</p>
+<p>À 1,1 et 0,9 kHz, les échantillons sont exactement ceux d'une sinusoïde de 100 Hz : rien, dans la suite $x[n]$, ne permet de distinguer le signal de 1 kHz de ce signal apparent. C'est le <strong>repliement spectral</strong>, irréversible après l'échantillonnage. Le signe change selon que $F_e$ est au-dessus ou au-dessous de $f_0$ : à 1,1 kHz, la fréquence se replie en −100 Hz, ce qui inverse la phase.</p>
+[[/interp]]
+[[/q]]
+
+[[q q12-3 "3" "Spectres avec freqz"]]
+[[enonce]]<p>Tracer les spectres des signaux générés à l'aide de l'instruction <code>freqz</code>.</p>[[/enonce]]
+<p><code>freqz(xn,1,Nf,Fe)</code> évalue la transformée de Fourier à temps discret de la suite sur $N_f$ points entre 0 et $F_e/2$ (Signal Processing Toolbox). Le module est normalisé par $2/L$, où $L$ est le nombre d'échantillons, pour qu'une sinusoïde d'amplitude 1 donne un pic proche de 1.</p>
+[[code traitement-signal/TP1/TP1_signaux_discrets.m "1.2 - Q3"]]
+[[fig ts/tp1/fig07.svg "Spectres normalisés du signal de référence et des quatre signaux échantillonnés"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>Signal</th><th>Position du maximum</th><th>Amplitude du maximum</th></tr>
+<tr><td>$x(t)$, 50 kHz</td><td>{{ts.tp1.spectres.0.f|.1f}} Hz</td><td>{{ts.tp1.spectres.0.A|.3f}}</td></tr>
+<tr><td>$F_e$ = 4 kHz</td><td>{{ts.tp1.spectres.1.f|.1f}} Hz</td><td>{{ts.tp1.spectres.1.A|.3f}}</td></tr>
+<tr><td>$F_e$ = 2 kHz</td><td>non significative</td><td>{{ts.tp1.spectres.2.A|.1e}} (nul)</td></tr>
+<tr><td>$F_e$ = 1,1 kHz</td><td>{{ts.tp1.spectres.3.f|.1f}} Hz</td><td>{{ts.tp1.spectres.3.A|.3f}}</td></tr>
+<tr><td>$F_e$ = 0,9 kHz</td><td>{{ts.tp1.spectres.4.f|.1f}} Hz</td><td>{{ts.tp1.spectres.4.A|.3f}}</td></tr>
+</table></div>
+[[interp]]
+<p>Le spectre confirme l'analyse temporelle : pic à 1 kHz pour les échantillonnages corrects, pic près de 100 Hz pour 1,1 et 0,9 kHz, spectre nul à 2 kHz. Le spectre d'un signal échantillonné est périodique de période $F_e$ ; <code>freqz</code> n'en montre que la bande $[0, F_e/2]$, seule partie non ambiguë, ce qui explique que les courbes s'arrêtent à 2 kHz, 1 kHz, 550 Hz et 450 Hz.</p>
+<p>Les pics ont une largeur non nulle car la durée d'observation est limitée à 20 ms (lobe principal de largeur $2/t_{max} = 100$ Hz). Pour les suites courtes, le lobe centré en +100 Hz chevauche celui de l'image en −100 Hz, distante de seulement 200 Hz : cette interférence décale le maximum vers 97 Hz et le ramène sous 1. L'amplitude reste proche de 1 grâce à la normalisation par $2/L$.</p>
+[[/interp]]
+[[/q]]
+
+[[q q12-4 "4" "Observations et conclusion"]]
+[[enonce]]<p>Observer et conclure.</p>[[/enonce]]
+<ul>
+<li>À 4 kHz, le pic est à 1 kHz : la fréquence du signal est conservée.</li>
+<li>À 2 kHz, tous les échantillons tombent sur les passages par zéro : le signal est perdu. L'égalité $F_e = 2f_0$ ne suffit donc pas, il faut $F_e > 2f_0$.</li>
+<li>À 1,1 kHz et 0,9 kHz, le pic apparaît près de 100 Hz : le signal de 1 kHz est confondu avec un signal de 100 Hz.</li>
+<li>La largeur des pics et le léger décalage (97 Hz au lieu de 100 Hz) viennent de la durée d'observation limitée à 20 ms.</li>
+</ul>
+[[interp]]
+<p>Le théorème de Shannon impose une inégalité stricte, $F_e > 2f_{max}$. En pratique, on garde une marge ($F_e$ de 2,5 à 5 fois $f_{max}$) et l'on place un filtre anti-repliement avant l'échantillonneur, car le repliement ne peut pas être corrigé après coup : deux signaux différents donnent la même suite d'échantillons.</p>
+[[/interp]]
+[[/q]]
+
+[[part p13 "1.3 Quantification"]]
+
+[[q q13-1 "1" "Signal sinusoïdal"]]
+[[enonce]]<p>Générer un signal sinusoïdal $x(t)$ de période $T_0 = 1$ ms et de durée $t_{max} = 20$ ms avec un incrément temporel de 20 µs.</p>[[/enonce]]
+[[code traitement-signal/TP1/TP1_signaux_discrets.m "1.3 - Q1"]]
+[[interp]]
+<p>C'est le signal de référence de la partie 1.2 (1001 points à 50 kHz). Il est régénéré pour que la section s'exécute seule ; il servira aussi à mesurer le rapport signal sur bruit sur un grand nombre de valeurs (question 5).</p>
+[[/interp]]
+[[/q]]
+
+[[q q13-2 "2" "Fréquence de Nyquist"]]
+[[enonce]]<p>Déterminer $f_c$, la fréquence de Nyquist de ce signal.</p>[[/enonce]]
+<p>On prend ici pour « fréquence de Nyquist » la cadence d'échantillonnage minimale imposée par Shannon : $f_c = 2f_0 = 2$ kHz.</p>
+[[code traitement-signal/TP1/TP1_signaux_discrets.m "1.3 - Q2"]]
+[[note "Remarque sur l'énoncé"]]
+<p>Le terme est ambigu : on appelle aussi fréquence de Nyquist la moitié de la fréquence d'échantillonnage, $F_e/2$. Avec l'autre lecture ($f_c = f_0 = 1$ kHz), la question 3 imposerait $F_e = 2$ kHz : tous les échantillons seraient nuls (partie 1.2) et le rapport signal sur bruit ne serait pas défini. La lecture retenue, $f_c = 2$ kHz, est la seule qui donne une quantification exploitable.</p>
+[[/note]]
+[[interp]]
+<p>$f_c = 2$ kHz est la limite au-dessous de laquelle le signal de 1 kHz se replie. Échantillonner à $2f_c = 4$ kHz donne une marge d'un facteur 2 au-dessus de cette limite.</p>
+[[/interp]]
+[[/q]]
+
+[[q q13-3 "3" "Échantillonnage à $2 f_c$"]]
+[[enonce]]<p>Échantillonner ce signal avec la fréquence d'échantillonnage $2 \times f_c$.</p>[[/enonce]]
+<p>À $F_e = 4$ kHz : $x[n] = \sin(\pi n/2) \in \{0, 1, 0, -1, \dots\}$, soit {{ts.tp1.quant.n_ech}} échantillons ({{ts.tp1.quant.n_nuls}} nuls et {{ts.tp1.quant.n_pm1}} égaux à ±1).</p>
+[[code traitement-signal/TP1/TP1_signaux_discrets.m "1.3 - Q3"]]
+[[interp]]
+<p>La suite ne prend que trois valeurs. Sa puissance moyenne vaut $P_s = 40/81 \approx {{ts.tp1.quant.Ps_4k|.4f}}$ et non 1/2, à cause de l'échantillon nul supplémentaire en $t = 20$ ms (81 points pour 20 périodes). Ce cas particulier va peser sur la mesure du bruit de quantification.</p>
+[[/interp]]
+[[/q]]
+
+[[q q13-4 "4" "Quantification linéaire à 64 et 256 niveaux"]]
+[[enonce]]<p>Quantifier les échantillons trouvés à la question précédente par un quantificateur linéaire (sans bruit de saturation) ayant N = 64 et 256 niveaux.</p>[[/enonce]]
+<p>La plage $[-1, 1]$ couvre toute l'amplitude du signal (pas de saturation). Avec $N$ niveaux, le pas vaut $\Delta = 2/N$ et la valeur quantifiée est</p>
+$$x_q = \left(\left\lfloor \frac{x}{\Delta} \right\rfloor + \frac{1}{2}\right)\Delta,$$
+<p>l'indice étant limité à l'intervalle $[-N/2,\ N/2-1]$. L'erreur vérifie $|x - x_q| \le \Delta/2$ : $\Delta$ = {{ts.tp1.quant.64.q|.5f}} pour N = 64 et {{ts.tp1.quant.256.q|.7f}} pour N = 256.</p>
+[[code traitement-signal/TP1/TP1_signaux_discrets.m "1.3 - Q4"]]
+[[fig ts/tp1/fig08.svg "Quantification sur 64 niveaux : échantillons, valeurs quantifiées et erreur"]]
+[[fig ts/tp1/fig09.svg "Quantification sur 256 niveaux : échantillons, valeurs quantifiées et erreur"]]
+[[interp]]
+<p>À l'échelle du signal, $x_q[n]$ est presque confondu avec $x[n]$ : l'erreur est 64 ou 256 fois plus petite que la plage. Elle vaut toujours $\pm\Delta/2$ en module ($|e|_{max}/\Delta$ = {{ts.tp1.quant.64.emax_over_q|.3f}}) : le quantificateur à milieu de marche n'a pas de niveau 0, donc un échantillon nul est codé $\pm\Delta/2$, et la valeur 1, limitée au dernier niveau $1 - \Delta/2$, subit la même erreur. Pour les échantillons nuls, le signe dépend du résidu d'arrondi de $\sin(k\pi) \approx \pm 10^{-16}$ et peut différer d'un logiciel à l'autre, sans effet sur la puissance du bruit.</p>
+[[/interp]]
+[[/q]]
+
+[[q q13-5 "5" "Rapport signal sur bruit de quantification"]]
+[[enonce]]<p>Pour chaque valeur de N, déterminer le rapport signal-à-bruit de quantification. Exprimer les valeurs trouvées en dB et comparer le résultat pratique au résultat théorique.</p>[[/enonce]]
+$$\mathrm{SNR}_{\mathrm{dB}} = 10\log_{10}\frac{\sum_n x^2[n]}{\sum_n \left(x[n]-x_q[n]\right)^2}$$
+<p><strong>Valeur théorique.</strong> Pour une sinusoïde d'amplitude $A$, $P_s = A^2/2$. Si l'erreur est uniformément répartie sur $[-\Delta/2, \Delta/2]$, $P_b = \Delta^2/12$ avec $\Delta = 2A/N$. D'où</p>
+$$\mathrm{SNR} = \frac{3}{2}N^2 \quad\Longrightarrow\quad \mathrm{SNR}_{\mathrm{dB}} \approx 6{,}02\,b + 1{,}76, \qquad N = 2^b .$$
+<p><strong>Calcul à 4 kHz.</strong> Ici $P_s = 40/81$ et $P_b = \Delta^2/4 = 1/N^2$, donc $\mathrm{SNR} = \frac{40}{81}N^2$.</p>
+[[code traitement-signal/TP1/TP1_signaux_discrets.m "1.3 - Q5"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th></th><th>N = 64 (6 bits)</th><th>N = 256 (8 bits)</th></tr>
+<tr><td>Pas $\Delta$</td><td>{{ts.tp1.quant.64.q|.5f}}</td><td>{{ts.tp1.quant.256.q|.7f}}</td></tr>
+<tr><td>SNR mesuré à 4 kHz</td><td>{{ts.tp1.quant.64.snr_4k|.2f}} dB</td><td>{{ts.tp1.quant.256.snr_4k|.2f}} dB</td></tr>
+<tr><td>SNR calculé à 4 kHz, $\frac{40}{81}N^2$</td><td>{{ts.tp1.quant.64.snr_4k_formule|.2f}} dB</td><td>{{ts.tp1.quant.256.snr_4k_formule|.2f}} dB</td></tr>
+<tr><td>SNR mesuré à 50 kHz (pas de 20 µs)</td><td>{{ts.tp1.quant.64.snr_50k|.2f}} dB</td><td>{{ts.tp1.quant.256.snr_50k|.2f}} dB</td></tr>
+<tr><td>SNR mesuré, signal très dense (0,1 µs)</td><td>{{ts.tp1.quant.64.snr_dense|.2f}} dB</td><td>{{ts.tp1.quant.256.snr_dense|.2f}} dB</td></tr>
+<tr><td>SNR théorique, $\frac{3}{2}N^2$</td><td>{{ts.tp1.quant.64.snr_th|.2f}} dB</td><td>{{ts.tp1.quant.256.snr_th|.2f}} dB</td></tr>
+</table></div>
+<p>En complément, la distribution de l'erreur montre pourquoi les mesures s'écartent de la théorie.</p>
+[[code traitement-signal/TP1/TP1_signaux_discrets.m "1.3 - Complement"]]
+[[fig ts/tp1/fig10.svg "Distribution de l'erreur de quantification pour N = 64 : deux valeurs seulement à 4 kHz, répartition presque uniforme pour le signal dense"]]
+[[interp]]
+<p>À 4 kHz, le SNR mesuré est inférieur de {{ts.tp1.quant.ecart_4k_th|.2f}} dB à la théorie, et l'écart s'explique exactement : l'erreur vaut toujours $\pm\Delta/2$, d'où $P_b = \Delta^2/4$, trois fois la valeur $\Delta^2/12$ du modèle uniforme ($10\log_{10}3 = 4{,}77$ dB), et $P_s = 40/81$ au lieu de 1/2 (0,05 dB). L'hypothèse du modèle, une erreur uniformément répartie, n'est pas vérifiée pour un signal qui ne prend que trois valeurs.</p>
+<p>Avec un signal très dense, l'erreur parcourt tout l'intervalle $[-\Delta/2, \Delta/2]$ (figure de droite) et la mesure rejoint la théorie à {{ts.tp1.quant.64.snr_th|.2f}} − {{ts.tp1.quant.64.snr_dense|.2f}} = 0,27 dB près pour N = 64. Cet écart résiduel correspond à la variance mesurée, $\sigma_e^2 = {{ts.tp1.quant.var_dense_over_q2|.4f}}\,\Delta^2$ au lieu de $\Delta^2/12 = 0{,}0833\,\Delta^2$ : la sinusoïde passe plus de temps près de ses crêtes, et l'erreur n'est pas exactement uniforme. Dans tous les cas, passer de 64 à 256 niveaux (2 bits de plus) améliore le SNR de {{ts.tp1.quant.gain_64_256|.2f}} dB, soit environ 6 dB par bit.</p>
+[[/interp]]
+[[/q]]
+
+[[part conclusion "Conclusion générale"]]
+<p>La somme de deux signaux de périodes 5 s et 3 s est périodique de période 15 s, le PPCM des deux périodes, parce que leur rapport est rationnel. L'échantillonnage doit respecter strictement $F_e > 2f_{max}$ : au cas limite le signal peut disparaître, au-dessous il se replie vers une fréquence plus basse sans qu'on puisse le détecter dans les échantillons. La quantification ajoute un bruit qui diminue d'environ 6 dB par bit ; la formule $6{,}02\,b + 1{,}76$ suppose une erreur uniformément répartie, hypothèse qui dépend du signal et de la fréquence d'échantillonnage (4,8 dB d'écart dans le cas pathologique à 4 kHz).</p>

@@ -1,0 +1,2038 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="532.8pt" height="223.2pt" viewBox="0 0 532.8 223.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 223.2 
+L 532.8 223.2 
+L 532.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 40.30024 187.73976 
+L 525.44376 187.73976 
+L 525.44376 19.50024 
+L 40.30024 19.50024 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 40.30024 187.73976 
+L 40.30024 19.50024 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="ma3edb07bbd" d="M 0 0 
+L 0 3 
+" style="stroke: #666666; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#ma3edb07bbd" x="40.30024" y="187.73976" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <!-- $\mathdefault{0}$ -->
+      <g style="fill: #666666" transform="translate(38.05624 203.03976) scale(0.088 -0.088)">
+       <defs>
+        <path id="BarlowSemiCondensed-Regular-1e9" d="M 1606 -64 
+Q 1056 -64 723 269 
+Q 390 602 390 1158 
+L 390 3322 
+Q 390 3872 723 4205 
+Q 1056 4538 1606 4538 
+Q 2163 4538 2499 4205 
+Q 2835 3872 2835 3322 
+L 2835 1158 
+Q 2835 602 2499 269 
+Q 2163 -64 1606 -64 
+z
+M 1606 333 
+Q 1958 333 2169 550 
+Q 2381 768 2381 1126 
+L 2381 3347 
+Q 2381 3706 2169 3923 
+Q 1958 4141 1606 4141 
+Q 1267 4141 1056 3923 
+Q 845 3706 845 3347 
+L 845 1126 
+Q 845 774 1056 553 
+Q 1267 333 1606 333 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(0 0.09375)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 100.94318 187.73976 
+L 100.94318 19.50024 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#ma3edb07bbd" x="100.94318" y="187.73976" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <!-- $\mathdefault{5}$ -->
+      <g style="fill: #666666" transform="translate(98.87518 203.03976) scale(0.088 -0.088)">
+       <defs>
+        <path id="BarlowSemiCondensed-Regular-1ee" d="M 2592 2067 
+Q 2675 1766 2675 1376 
+Q 2675 1050 2618 813 
+Q 2522 397 2237 173 
+Q 1952 -51 1523 -51 
+Q 1088 -51 800 179 
+Q 512 410 422 826 
+Q 390 941 384 1062 
+L 384 1075 
+Q 384 1126 442 1126 
+L 774 1126 
+Q 832 1126 838 1075 
+L 838 1050 
+L 864 922 
+Q 922 646 1091 499 
+Q 1261 352 1523 352 
+Q 1779 352 1948 502 
+Q 2118 653 2176 928 
+Q 2221 1107 2221 1370 
+Q 2221 1613 2170 1869 
+Q 2112 2125 1945 2256 
+Q 1779 2387 1523 2387 
+Q 1280 2387 1104 2275 
+Q 928 2163 858 1952 
+L 845 1926 
+Q 838 1882 781 1882 
+L 442 1882 
+Q 378 1882 378 1946 
+L 378 4416 
+Q 378 4480 442 4480 
+L 2470 4480 
+Q 2534 4480 2534 4416 
+L 2534 4147 
+Q 2534 4083 2470 4083 
+L 858 4083 
+Q 832 4083 832 4058 
+L 832 2490 
+Q 832 2477 841 2473 
+Q 851 2470 864 2483 
+Q 992 2624 1187 2704 
+Q 1382 2784 1606 2784 
+Q 1984 2784 2237 2601 
+Q 2490 2419 2592 2067 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1ee"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 161.58612 187.73976 
+L 161.58612 19.50024 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#ma3edb07bbd" x="161.58612" y="187.73976" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <!-- $\mathdefault{10}$ -->
+      <g style="fill: #666666" transform="translate(158.02212 203.03976) scale(0.088 -0.088)">
+       <defs>
+        <path id="BarlowSemiCondensed-Regular-1ea" d="M 960 4461 
+Q 998 4480 1043 4480 
+L 1389 4480 
+Q 1453 4480 1453 4416 
+L 1453 64 
+Q 1453 0 1389 0 
+L 1062 0 
+Q 998 0 998 64 
+L 998 3955 
+Q 998 3968 988 3974 
+Q 979 3981 966 3974 
+L 326 3738 
+Q 314 3731 294 3731 
+Q 262 3731 250 3782 
+L 218 4019 
+L 218 4032 
+Q 218 4064 262 4096 
+L 960 4461 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1ea" transform="translate(0 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(30.299973 0.09375)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 222.22906 187.73976 
+L 222.22906 19.50024 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#ma3edb07bbd" x="222.22906" y="187.73976" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <!-- $\mathdefault{15}$ -->
+      <g style="fill: #666666" transform="translate(218.84106 203.03976) scale(0.088 -0.088)">
+       <use xlink:href="#BarlowSemiCondensed-Regular-1ea"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1ee" transform="translate(30.299973 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 282.872 187.73976 
+L 282.872 19.50024 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#ma3edb07bbd" x="282.872" y="187.73976" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <!-- $\mathdefault{20}$ -->
+      <g style="fill: #666666" transform="translate(278.56 203.03976) scale(0.088 -0.088)">
+       <defs>
+        <path id="BarlowSemiCondensed-Regular-1eb" d="M 890 429 
+Q 870 397 902 397 
+L 2662 397 
+Q 2726 397 2726 333 
+L 2726 64 
+Q 2726 0 2662 0 
+L 384 0 
+Q 320 0 320 64 
+L 320 346 
+Q 320 384 346 429 
+Q 922 1210 1632 2221 
+Q 2138 2957 2138 3398 
+Q 2138 3731 1946 3932 
+Q 1754 4134 1440 4134 
+Q 1133 4134 947 3932 
+Q 762 3731 768 3398 
+L 768 3181 
+Q 768 3117 704 3117 
+L 371 3117 
+Q 307 3117 307 3181 
+L 307 3437 
+Q 320 3930 637 4230 
+Q 954 4531 1453 4531 
+Q 1965 4531 2278 4217 
+Q 2592 3904 2592 3398 
+Q 2592 2835 2067 2067 
+Q 1741 1594 1037 634 
+L 890 429 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1eb" transform="translate(0 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(46.899948 0.09375)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 343.51494 187.73976 
+L 343.51494 19.50024 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#ma3edb07bbd" x="343.51494" y="187.73976" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <!-- $\mathdefault{25}$ -->
+      <g style="fill: #666666" transform="translate(339.42294 203.03976) scale(0.088 -0.088)">
+       <use xlink:href="#BarlowSemiCondensed-Regular-1eb" transform="translate(0 0.203125)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1ee" transform="translate(46.899948 0.203125)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 404.15788 187.73976 
+L 404.15788 19.50024 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#ma3edb07bbd" x="404.15788" y="187.73976" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <!-- $\mathdefault{30}$ -->
+      <g style="fill: #666666" transform="translate(399.88988 203.03976) scale(0.088 -0.088)">
+       <defs>
+        <path id="BarlowSemiCondensed-Regular-1ec" d="M 2458 2125 
+Q 2579 1792 2579 1363 
+Q 2579 979 2483 698 
+Q 2246 -51 1434 -51 
+Q 998 -51 704 182 
+Q 410 416 326 826 
+Q 282 1030 282 1293 
+Q 282 1357 346 1357 
+L 672 1357 
+Q 736 1357 736 1293 
+Q 749 1018 768 922 
+Q 826 653 998 499 
+Q 1171 346 1434 346 
+Q 1926 346 2074 845 
+Q 2131 1075 2131 1395 
+Q 2131 1779 2048 2029 
+Q 1882 2477 1434 2477 
+Q 1331 2477 1254 2438 
+Q 1216 2426 1210 2426 
+Q 1184 2426 1165 2451 
+L 998 2624 
+Q 966 2669 992 2714 
+L 1990 4051 
+Q 2003 4064 1996 4073 
+Q 1990 4083 1978 4083 
+L 378 4083 
+Q 314 4083 314 4147 
+L 314 4416 
+Q 314 4480 378 4480 
+L 2496 4480 
+Q 2560 4480 2560 4416 
+L 2560 4128 
+Q 2560 4077 2534 4045 
+L 1606 2778 
+Q 1600 2771 1606 2758 
+Q 1613 2746 1626 2746 
+Q 1926 2733 2137 2573 
+Q 2349 2413 2458 2125 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1ec" transform="translate(0 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(46.199951 0.09375)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_15">
+      <path d="M 464.80082 187.73976 
+L 464.80082 19.50024 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#ma3edb07bbd" x="464.80082" y="187.73976" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <!-- $\mathdefault{35}$ -->
+      <g style="fill: #666666" transform="translate(460.70882 203.03976) scale(0.088 -0.088)">
+       <use xlink:href="#BarlowSemiCondensed-Regular-1ec"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1ee" transform="translate(46.199951 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_17">
+      <path d="M 525.44376 187.73976 
+L 525.44376 19.50024 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#ma3edb07bbd" x="525.44376" y="187.73976" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <!-- $\mathdefault{40}$ -->
+      <g style="fill: #666666" transform="translate(521.08776 203.03976) scale(0.088 -0.088)">
+       <defs>
+        <path id="BarlowSemiCondensed-Regular-1ed" d="M 2765 1638 
+Q 2829 1638 2829 1574 
+L 2829 1293 
+Q 2829 1229 2765 1229 
+L 2528 1229 
+Q 2502 1229 2502 1203 
+L 2502 64 
+Q 2502 0 2438 0 
+L 2112 0 
+Q 2048 0 2048 64 
+L 2048 1203 
+Q 2048 1229 2022 1229 
+L 288 1229 
+Q 224 1229 224 1293 
+L 224 1536 
+Q 224 1581 237 1613 
+L 1376 4429 
+Q 1395 4480 1446 4480 
+L 1798 4480 
+Q 1830 4480 1843 4457 
+Q 1856 4435 1843 4403 
+L 755 1670 
+Q 749 1658 755 1648 
+Q 762 1638 774 1638 
+L 2022 1638 
+Q 2048 1638 2048 1664 
+L 2048 2675 
+Q 2048 2739 2112 2739 
+L 2438 2739 
+Q 2502 2739 2502 2675 
+L 2502 1664 
+Q 2502 1638 2528 1638 
+L 2765 1638 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1ed" transform="translate(0 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(48.299957 0.09375)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_10">
+     <!-- t (s) -->
+     <g style="fill: #666666" transform="translate(276.103992 218.29976) scale(0.095 -0.095)">
+      <defs>
+       <path id="BarlowSemiCondensed-Regular-134" d="M 1747 2944 
+Q 1747 2880 1683 2880 
+L 1075 2880 
+Q 1050 2880 1050 2854 
+L 1050 934 
+Q 1050 634 1168 515 
+Q 1286 397 1549 397 
+L 1658 397 
+Q 1722 397 1722 333 
+L 1722 64 
+Q 1722 0 1658 0 
+L 1459 -6 
+Q 1043 -6 825 163 
+Q 608 333 608 794 
+L 608 2854 
+Q 608 2880 582 2880 
+L 262 2880 
+Q 198 2880 198 2944 
+L 198 3174 
+Q 198 3238 262 3238 
+L 582 3238 
+Q 608 3238 608 3264 
+L 608 3994 
+Q 608 4058 672 4058 
+L 986 4058 
+Q 1050 4058 1050 3994 
+L 1050 3264 
+Q 1050 3238 1075 3238 
+L 1683 3238 
+Q 1747 3238 1747 3174 
+L 1747 2944 
+z
+" transform="scale(0.015625)"/>
+       <path id="BarlowSemiCondensed-Regular-3" transform="scale(0.015625)"/>
+       <path id="BarlowSemiCondensed-Regular-231" d="M 685 -666 
+Q 634 -666 608 -621 
+Q 326 -147 150 569 
+Q -26 1286 -26 2080 
+Q -26 2886 153 3619 
+Q 333 4352 621 4838 
+Q 646 4883 698 4883 
+L 1005 4883 
+Q 1037 4883 1049 4860 
+Q 1062 4838 1050 4806 
+Q 806 4307 649 3587 
+Q 493 2867 493 2086 
+Q 493 1325 649 614 
+Q 806 -96 1050 -589 
+Q 1056 -602 1056 -621 
+Q 1056 -666 1005 -666 
+L 685 -666 
+z
+" transform="scale(0.015625)"/>
+       <path id="BarlowSemiCondensed-Regular-12e" d="M 1402 -32 
+Q 909 -32 608 205 
+Q 307 442 307 813 
+L 307 870 
+Q 307 934 371 934 
+L 685 934 
+Q 749 934 749 870 
+L 749 826 
+Q 749 621 931 470 
+Q 1114 320 1402 320 
+Q 1683 320 1856 467 
+Q 2029 614 2029 838 
+Q 2029 998 1933 1107 
+Q 1837 1216 1696 1280 
+Q 1555 1344 1306 1427 
+Q 1005 1530 806 1632 
+Q 608 1734 470 1916 
+Q 333 2099 333 2381 
+Q 333 2790 621 3030 
+Q 909 3270 1382 3270 
+Q 1869 3270 2160 3020 
+Q 2451 2771 2451 2381 
+L 2451 2368 
+Q 2451 2304 2387 2304 
+L 2093 2304 
+Q 2029 2304 2029 2368 
+L 2029 2394 
+Q 2029 2611 1853 2755 
+Q 1677 2899 1382 2899 
+Q 1107 2899 937 2761 
+Q 768 2624 768 2406 
+Q 768 2182 937 2067 
+Q 1107 1952 1472 1824 
+Q 1786 1722 1990 1619 
+Q 2195 1517 2339 1334 
+Q 2483 1152 2483 864 
+Q 2483 454 2188 211 
+Q 1894 -32 1402 -32 
+z
+" transform="scale(0.015625)"/>
+       <path id="BarlowSemiCondensed-Regular-232" d="M 858 4883 
+Q 909 4883 934 4838 
+Q 1216 4365 1392 3648 
+Q 1568 2931 1568 2138 
+Q 1568 1325 1389 592 
+Q 1210 -141 922 -621 
+Q 896 -666 845 -666 
+L 538 -666 
+Q 506 -666 493 -643 
+Q 480 -621 493 -589 
+Q 736 -90 893 630 
+Q 1050 1350 1050 2125 
+Q 1050 2893 893 3603 
+Q 736 4314 493 4806 
+Q 486 4819 486 4838 
+Q 486 4883 538 4883 
+L 858 4883 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#BarlowSemiCondensed-Regular-134"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(31.5 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-231" transform="translate(51.5 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-12e" transform="translate(75.59375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-232" transform="translate(118.390625 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_19">
+      <path d="M 40.30024 180.092509 
+L 525.44376 180.092509 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20">
+      <defs>
+       <path id="m200fd92150" d="M 0 0 
+L -3 0 
+" style="stroke: #666666; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m200fd92150" x="40.30024" y="180.092509" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <!-- $\mathdefault{0.00}$ -->
+      <g style="fill: #666666" transform="translate(18.40024 184.492509) scale(0.088 -0.088)">
+       <defs>
+        <path id="BarlowSemiCondensed-Regular-222" d="M 742 13 
+Q 582 13 483 115 
+Q 384 218 384 372 
+Q 384 532 483 631 
+Q 582 730 742 730 
+Q 896 730 998 631 
+Q 1100 532 1100 372 
+Q 1100 218 998 115 
+Q 896 13 742 13 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(0 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-222" transform="translate(50.399948 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(73.799927 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(124.199875 0.09375)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_21">
+      <path d="M 40.30024 160.992412 
+L 525.44376 160.992412 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m200fd92150" x="40.30024" y="160.992412" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <!-- $\mathdefault{0.25}$ -->
+      <g style="fill: #666666" transform="translate(19.10424 165.392412) scale(0.088 -0.088)">
+       <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(0 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-222" transform="translate(50.399948 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1eb" transform="translate(73.799927 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1ee" transform="translate(120.699875 0.09375)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_23">
+      <path d="M 40.30024 141.892315 
+L 525.44376 141.892315 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m200fd92150" x="40.30024" y="141.892315" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <!-- $\mathdefault{0.50}$ -->
+      <g style="fill: #666666" transform="translate(18.75224 146.292315) scale(0.088 -0.088)">
+       <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(0 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-222" transform="translate(50.399948 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1ee" transform="translate(73.799927 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(119.899887 0.09375)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_25">
+      <path d="M 40.30024 122.792218 
+L 525.44376 122.792218 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m200fd92150" x="40.30024" y="122.792218" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <!-- $\mathdefault{0.75}$ -->
+      <g style="fill: #666666" transform="translate(19.54424 127.192218) scale(0.088 -0.088)">
+       <defs>
+        <path id="BarlowSemiCondensed-Regular-1f0" d="M 838 0 
+Q 768 0 787 70 
+L 2074 4051 
+Q 2080 4064 2070 4073 
+Q 2061 4083 2048 4083 
+L 602 4083 
+Q 576 4083 576 4058 
+L 576 3782 
+Q 576 3718 512 3718 
+L 256 3718 
+Q 192 3718 192 3782 
+L 192 4416 
+Q 192 4480 256 4480 
+L 2496 4480 
+Q 2560 4480 2560 4416 
+L 2560 4122 
+Q 2560 4096 2547 4045 
+L 1267 51 
+Q 1248 0 1190 0 
+L 838 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(0 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-222" transform="translate(50.399948 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1f0" transform="translate(73.799927 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1ee" transform="translate(115.69989 0.09375)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_27">
+      <path d="M 40.30024 103.692121 
+L 525.44376 103.692121 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#m200fd92150" x="40.30024" y="103.692121" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <!-- $\mathdefault{1.00}$ -->
+      <g style="fill: #666666" transform="translate(20.16024 108.092121) scale(0.088 -0.088)">
+       <use xlink:href="#BarlowSemiCondensed-Regular-1ea" transform="translate(0 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-222" transform="translate(30.299973 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(53.699951 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(104.099899 0.09375)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_29">
+      <path d="M 40.30024 84.592023 
+L 525.44376 84.592023 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#m200fd92150" x="40.30024" y="84.592023" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <!-- $\mathdefault{1.25}$ -->
+      <g style="fill: #666666" transform="translate(20.86424 88.992023) scale(0.088 -0.088)">
+       <use xlink:href="#BarlowSemiCondensed-Regular-1ea" transform="translate(0 0.203125)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-222" transform="translate(30.299973 0.203125)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1eb" transform="translate(53.699951 0.203125)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1ee" transform="translate(100.599899 0.203125)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_31">
+      <path d="M 40.30024 65.491926 
+L 525.44376 65.491926 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_32">
+      <g>
+       <use xlink:href="#m200fd92150" x="40.30024" y="65.491926" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <!-- $\mathdefault{1.50}$ -->
+      <g style="fill: #666666" transform="translate(20.51224 69.891926) scale(0.088 -0.088)">
+       <use xlink:href="#BarlowSemiCondensed-Regular-1ea" transform="translate(0 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-222" transform="translate(30.299973 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1ee" transform="translate(53.699951 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(99.799911 0.09375)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_33">
+      <path d="M 40.30024 46.391829 
+L 525.44376 46.391829 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_34">
+      <g>
+       <use xlink:href="#m200fd92150" x="40.30024" y="46.391829" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <!-- $\mathdefault{1.75}$ -->
+      <g style="fill: #666666" transform="translate(21.30424 50.791829) scale(0.088 -0.088)">
+       <use xlink:href="#BarlowSemiCondensed-Regular-1ea"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-222" transform="translate(30.299973 0)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1f0" transform="translate(53.699951 0)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1ee" transform="translate(95.599915 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_35">
+      <path d="M 40.30024 27.291732 
+L 525.44376 27.291732 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_36">
+      <g>
+       <use xlink:href="#m200fd92150" x="40.30024" y="27.291732" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <!-- $\mathdefault{2.00}$ -->
+      <g style="fill: #666666" transform="translate(18.66424 31.691732) scale(0.088 -0.088)">
+       <use xlink:href="#BarlowSemiCondensed-Regular-1eb" transform="translate(0 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-222" transform="translate(46.899948 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(70.299927 0.09375)"/>
+       <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(120.699875 0.09375)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_20">
+     <!-- H (m) -->
+     <g style="fill: #666666" transform="translate(12.50024 113.033906) rotate(-90) scale(0.095 -0.095)">
+      <defs>
+       <path id="BarlowSemiCondensed-Regular-3e" d="M 2624 4416 
+Q 2624 4480 2688 4480 
+L 3014 4480 
+Q 3078 4480 3078 4416 
+L 3078 64 
+Q 3078 0 3014 0 
+L 2688 0 
+Q 2624 0 2624 64 
+L 2624 2022 
+Q 2624 2048 2598 2048 
+L 1011 2048 
+Q 986 2048 986 2022 
+L 986 64 
+Q 986 0 922 0 
+L 595 0 
+Q 531 0 531 64 
+L 531 4416 
+Q 531 4480 595 4480 
+L 922 4480 
+Q 986 4480 986 4416 
+L 986 2470 
+Q 986 2445 1011 2445 
+L 2598 2445 
+Q 2624 2445 2624 2470 
+L 2624 4416 
+z
+" transform="scale(0.015625)"/>
+       <path id="BarlowSemiCondensed-Regular-109" d="M 3386 3283 
+Q 3814 3283 4060 2998 
+Q 4307 2714 4307 2214 
+L 4307 64 
+Q 4307 0 4243 0 
+L 3923 0 
+Q 3859 0 3859 64 
+L 3859 2150 
+Q 3859 2490 3689 2688 
+Q 3520 2886 3245 2886 
+Q 2957 2886 2781 2691 
+Q 2605 2496 2605 2163 
+L 2605 64 
+Q 2605 0 2541 0 
+L 2214 0 
+Q 2150 0 2150 64 
+L 2150 2150 
+Q 2150 2490 1980 2688 
+Q 1811 2886 1536 2886 
+Q 1248 2886 1075 2691 
+Q 902 2496 902 2163 
+L 902 64 
+Q 902 0 838 0 
+L 512 0 
+Q 448 0 448 64 
+L 448 3174 
+Q 448 3238 512 3238 
+L 838 3238 
+Q 902 3238 902 3174 
+L 902 2950 
+Q 902 2938 912 2934 
+Q 922 2931 934 2944 
+Q 1062 3117 1260 3200 
+Q 1459 3283 1683 3283 
+Q 1965 3283 2176 3155 
+Q 2387 3027 2496 2797 
+Q 2509 2765 2528 2797 
+Q 2656 3046 2883 3164 
+Q 3110 3283 3386 3283 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3e"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(56.296875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-231" transform="translate(76.296875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-109" transform="translate(100.390625 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-232" transform="translate(174.09375 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_37">
+    <path d="M 40.30024 180.092509 
+L 41.998242 160.130346 
+L 43.696245 142.776075 
+L 45.394247 127.688997 
+L 47.092249 114.572921 
+L 48.790252 103.170352 
+L 50.488254 93.257435 
+L 52.186256 84.63956 
+L 53.884259 77.147538 
+L 55.582261 70.634288 
+L 57.280263 64.97194 
+L 58.978266 60.049331 
+L 60.736911 55.627785 
+L 62.495556 51.80305 
+L 64.254201 48.494568 
+L 66.07349 45.541182 
+L 67.892778 42.99918 
+L 69.772709 40.743828 
+L 71.713283 38.754852 
+L 73.775143 36.962763 
+L 75.897646 35.410147 
+L 78.141435 34.038982 
+L 80.567152 32.815913 
+L 83.235442 31.724991 
+L 86.146303 30.779057 
+L 89.421021 29.953884 
+L 93.180884 29.24428 
+L 97.547175 28.653978 
+L 102.823111 28.173466 
+L 109.493835 27.800448 
+L 118.529633 27.533237 
+L 132.356223 27.36897 
+L 160.797762 27.299135 
+L 355.400956 27.291732 
+L 525.44376 27.291732 
+L 525.44376 27.291732 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke: #0072bd; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_38">
+    <path d="M 40.30024 180.092509 
+L 40.482169 152.42444 
+L 40.724741 146.180017 
+L 41.209884 142.088027 
+L 43.089815 128.781405 
+L 44.969746 117.019036 
+L 46.849678 106.619687 
+L 48.729609 97.425413 
+L 50.60954 89.296569 
+L 52.489471 82.109695 
+L 54.430045 75.563412 
+L 56.370619 69.798662 
+L 58.311193 64.722141 
+L 60.251767 60.251686 
+L 62.252984 56.199801 
+L 64.254201 52.645804 
+L 66.316061 49.440286 
+L 68.377921 46.639805 
+L 70.500424 44.126109 
+L 72.68357 41.880608 
+L 74.927359 39.884181 
+L 77.292433 38.074545 
+L 79.778794 36.451477 
+L 82.447083 34.980032 
+L 85.297301 33.667963 
+L 88.390091 32.495796 
+L 91.725453 31.471446 
+L 95.424672 30.568773 
+L 99.609035 29.779584 
+L 104.460471 29.098304 
+L 110.160907 28.53087 
+L 117.074202 28.074434 
+L 125.928071 27.723854 
+L 138.117302 27.478703 
+L 157.583686 27.334442 
+L 202.338176 27.282299 
+L 525.44376 27.284461 
+L 525.44376 27.284461 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #d95319; stroke-width: 1.5"/>
+   </g>
+   <g id="line2d_39">
+    <path d="M 40.30024 180.092509 
+L 40.482169 97.323675 
+L 40.664098 94.096404 
+L 41.088598 92.99674 
+L 43.756888 87.03594 
+L 46.425177 81.61528 
+L 49.093466 76.685788 
+L 51.822399 72.105946 
+L 54.551331 67.950072 
+L 57.340906 64.099209 
+L 60.191124 60.54035 
+L 63.101985 57.259934 
+L 66.07349 54.244008 
+L 69.105637 51.478382 
+L 72.259069 48.901898 
+L 75.533788 46.515498 
+L 78.929793 44.317704 
+L 82.447083 42.304902 
+L 86.146303 40.443064 
+L 90.088094 38.711283 
+L 94.272457 37.120372 
+L 98.699391 35.676313 
+L 103.490183 34.349863 
+L 108.705476 33.141265 
+L 114.405913 32.053305 
+L 120.712778 31.08098 
+L 127.747359 30.225428 
+L 135.752228 29.480146 
+L 145.030597 28.844589 
+L 156.128255 28.314993 
+L 169.83356 27.893503 
+L 187.723227 27.578646 
+L 213.314548 27.368736 
+L 257.401965 27.260128 
+L 391.483506 27.243045 
+L 525.44376 27.252727 
+L 525.44376 27.252727 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke-dasharray: 9.6,2.4,1.5,2.4; stroke-dashoffset: 0; stroke: #7e2f8e; stroke-width: 1.5"/>
+   </g>
+   <g id="line2d_40">
+    <path d="M 40.30024 180.092509 
+L 40.421526 52.965839 
+L 40.603455 52.595833 
+L 48.365751 50.280911 
+L 56.673834 48.033949 
+L 65.406417 45.904763 
+L 74.563501 43.902382 
+L 84.266372 42.010766 
+L 94.515028 40.241324 
+L 105.430758 38.584672 
+L 117.074202 37.044569 
+L 129.566648 35.618315 
+L 143.090023 34.300988 
+L 157.765615 33.097584 
+L 173.896637 32.001891 
+L 191.725661 31.018179 
+L 211.677188 30.145013 
+L 234.297005 29.383012 
+L 260.434112 28.73121 
+L 291.362012 28.189749 
+L 329.203206 27.758715 
+L 377.838844 27.438611 
+L 445.758937 27.230175 
+L 525.44376 27.147491 
+L 525.44376 27.147491 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke-dasharray: 1.5,2.475; stroke-dashoffset: 0; stroke: #2e7d32; stroke-width: 1.5"/>
+   </g>
+   <g id="line2d_41">
+    <path d="M 40.30024 27.291732 
+L 525.44376 27.291732 
+" clip-path="url(#pf56167e992)" style="fill: none; stroke-dasharray: 3,2; stroke-dashoffset: 0; stroke: #8a8f98"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 40.30024 187.73976 
+L 40.30024 19.50024 
+" style="fill: none; stroke: #c2c2c2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 525.44376 187.73976 
+L 525.44376 19.50024 
+" style="fill: none; stroke: #c2c2c2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 40.30024 187.73976 
+L 525.44376 187.73976 
+" style="fill: none; stroke: #c2c2c2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 40.30024 19.50024 
+L 525.44376 19.50024 
+" style="fill: none; stroke: #c2c2c2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_21">
+    <!-- Action dérivée (kp = 4, ki = 0,08) -->
+    <g style="fill: #191919" transform="translate(217.708016 13.50024) scale(0.105 -0.105)">
+     <defs>
+      <path id="BarlowSemiCondensed-Medium-4" d="M 2701 0 
+Q 2643 0 2630 58 
+L 2438 800 
+Q 2432 819 2406 819 
+L 992 819 
+Q 960 819 960 800 
+L 774 58 
+Q 768 0 704 0 
+L 205 0 
+Q 173 0 157 19 
+Q 141 38 147 70 
+L 1331 4422 
+Q 1344 4480 1402 4480 
+L 2003 4480 
+Q 2061 4480 2074 4422 
+L 3264 70 
+L 3270 51 
+Q 3270 0 3206 0 
+L 2701 0 
+z
+M 1094 1331 
+Q 1088 1325 1097 1315 
+Q 1107 1306 1120 1306 
+L 2278 1306 
+Q 2291 1306 2300 1315 
+Q 2310 1325 2304 1331 
+L 1709 3648 
+Q 1702 3661 1696 3661 
+Q 1690 3661 1683 3648 
+L 1094 1331 
+z
+" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-c6" d="M 1555 -51 
+Q 1062 -51 745 208 
+Q 429 467 358 915 
+Q 314 1203 314 1638 
+Q 314 2016 358 2349 
+Q 429 2784 749 3046 
+Q 1069 3309 1555 3309 
+Q 2029 3309 2355 3059 
+Q 2682 2810 2746 2419 
+L 2771 2266 
+Q 2771 2208 2707 2195 
+L 2227 2157 
+L 2214 2157 
+Q 2176 2157 2163 2202 
+L 2157 2227 
+L 2144 2304 
+Q 2112 2502 1952 2640 
+Q 1792 2778 1549 2778 
+Q 1306 2778 1149 2630 
+Q 992 2483 960 2240 
+Q 928 1971 928 1632 
+Q 928 1254 966 1011 
+Q 998 768 1152 624 
+Q 1306 480 1549 480 
+Q 1798 480 1958 617 
+Q 2118 755 2144 960 
+L 2150 1024 
+Q 2157 1088 2221 1082 
+L 2701 1050 
+Q 2765 1050 2765 979 
+L 2746 870 
+Q 2694 461 2368 205 
+Q 2042 -51 1555 -51 
+z
+" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-134" d="M 1830 2848 
+Q 1830 2784 1766 2784 
+L 1197 2784 
+Q 1171 2784 1171 2758 
+L 1171 1005 
+Q 1171 742 1276 636 
+Q 1382 531 1606 531 
+L 1728 531 
+Q 1792 531 1792 467 
+L 1792 64 
+Q 1792 0 1728 0 
+L 1478 -6 
+Q 1030 -6 803 163 
+Q 576 333 576 794 
+L 576 2758 
+Q 576 2784 550 2784 
+L 237 2784 
+Q 173 2784 173 2848 
+L 173 3194 
+Q 173 3258 237 3258 
+L 550 3258 
+Q 576 3258 576 3283 
+L 576 4019 
+Q 576 4083 640 4083 
+L 1107 4083 
+Q 1171 4083 1171 4019 
+L 1171 3283 
+Q 1171 3258 1197 3258 
+L 1766 3258 
+Q 1830 3258 1830 3194 
+L 1830 2848 
+z
+" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-f0" d="M 749 3770 
+Q 570 3770 454 3885 
+Q 339 4000 339 4179 
+Q 339 4365 454 4477 
+Q 570 4589 749 4589 
+Q 928 4589 1043 4473 
+Q 1158 4358 1158 4179 
+Q 1158 4000 1040 3885 
+Q 922 3770 749 3770 
+z
+M 499 0 
+Q 435 0 435 64 
+L 435 3194 
+Q 435 3258 499 3258 
+L 986 3258 
+Q 1050 3258 1050 3194 
+L 1050 64 
+Q 1050 0 986 0 
+L 499 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-10f" d="M 1568 -51 
+Q 1069 -51 749 208 
+Q 429 467 365 915 
+Q 314 1235 314 1632 
+Q 314 2035 365 2342 
+Q 429 2784 749 3046 
+Q 1069 3309 1568 3309 
+Q 2061 3309 2381 3046 
+Q 2701 2784 2765 2349 
+Q 2816 2074 2816 1632 
+Q 2816 1190 2765 915 
+Q 2701 467 2384 208 
+Q 2067 -51 1568 -51 
+z
+M 1568 480 
+Q 1805 480 1968 627 
+Q 2131 774 2170 1018 
+Q 2202 1306 2202 1632 
+Q 2202 1965 2170 2240 
+Q 2131 2483 1968 2630 
+Q 1805 2778 1562 2778 
+Q 1325 2778 1161 2630 
+Q 998 2483 960 2240 
+Q 934 2016 934 1632 
+Q 934 1242 960 1018 
+Q 998 774 1161 627 
+Q 1325 480 1568 480 
+z
+" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-10a" d="M 1766 3302 
+Q 2234 3302 2493 3014 
+Q 2752 2726 2752 2221 
+L 2752 64 
+Q 2752 0 2688 0 
+L 2202 0 
+Q 2138 0 2138 64 
+L 2138 2131 
+Q 2138 2426 1987 2598 
+Q 1837 2771 1581 2771 
+Q 1318 2771 1161 2595 
+Q 1005 2419 1005 2125 
+L 1005 64 
+Q 1005 0 941 0 
+L 454 0 
+Q 390 0 390 64 
+L 390 3194 
+Q 390 3258 454 3258 
+L 941 3258 
+Q 1005 3258 1005 3194 
+L 1005 2995 
+Q 1005 2976 1014 2973 
+Q 1024 2970 1037 2989 
+Q 1286 3302 1766 3302 
+z
+" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-3" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-cc" d="M 2138 4416 
+Q 2138 4480 2202 4480 
+L 2688 4480 
+Q 2752 4480 2752 4416 
+L 2752 64 
+Q 2752 0 2688 0 
+L 2202 0 
+Q 2138 0 2138 64 
+L 2138 282 
+Q 2138 294 2125 300 
+Q 2112 307 2106 294 
+Q 1875 -51 1382 -51 
+Q 986 -51 742 179 
+Q 499 410 384 890 
+Q 307 1222 307 1619 
+Q 307 2029 371 2349 
+Q 563 3309 1414 3309 
+Q 1664 3309 1830 3225 
+Q 1997 3142 2106 2976 
+Q 2118 2963 2128 2963 
+Q 2138 2963 2138 2982 
+L 2138 4416 
+z
+M 2048 909 
+Q 2131 1165 2131 1632 
+Q 2131 2112 2042 2362 
+Q 1984 2566 1865 2672 
+Q 1747 2778 1555 2778 
+Q 1178 2778 1030 2374 
+Q 928 2086 928 1632 
+Q 928 1171 1011 922 
+Q 1146 480 1549 480 
+Q 1920 480 2048 909 
+z
+" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-d1" d="M 1574 480 
+Q 1792 480 1942 585 
+Q 2093 691 2170 877 
+Q 2189 934 2246 922 
+L 2682 826 
+Q 2746 806 2726 749 
+Q 2605 371 2304 160 
+Q 2003 -51 1568 -51 
+Q 1069 -51 761 198 
+Q 454 448 371 883 
+Q 339 1062 329 1264 
+Q 320 1466 320 1798 
+Q 320 2125 352 2317 
+Q 410 2765 730 3037 
+Q 1050 3309 1536 3309 
+Q 2067 3309 2393 3008 
+Q 2720 2707 2758 2214 
+Q 2778 1997 2778 1414 
+Q 2778 1350 2714 1350 
+L 960 1350 
+Q 934 1350 934 1325 
+Q 934 1146 954 1011 
+Q 986 774 1152 627 
+Q 1318 480 1574 480 
+z
+M 1542 2778 
+Q 1299 2778 1142 2630 
+Q 986 2483 954 2246 
+Q 934 2074 934 1869 
+Q 934 1843 960 1843 
+L 2138 1843 
+Q 2163 1843 2163 1869 
+Q 2150 2125 2138 2240 
+Q 2106 2477 1946 2627 
+Q 1786 2778 1542 2778 
+z
+M 1261 3667 
+Q 1222 3667 1209 3689 
+Q 1197 3712 1216 3744 
+L 1593 4435 
+Q 1613 4480 1670 4480 
+L 2080 4480 
+Q 2118 4480 2131 4457 
+Q 2144 4435 2125 4403 
+L 1664 3706 
+Q 1632 3667 1587 3667 
+L 1261 3667 
+z
+" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-12b" d="M 1741 3290 
+Q 1933 3290 2067 3213 
+Q 2112 3194 2099 3136 
+L 2003 2650 
+Q 1997 2586 1926 2611 
+Q 1830 2643 1715 2643 
+Q 1632 2643 1594 2637 
+Q 1344 2618 1177 2410 
+Q 1011 2202 1011 1914 
+L 1011 64 
+Q 1011 0 947 0 
+L 461 0 
+Q 397 0 397 64 
+L 397 3194 
+Q 397 3258 461 3258 
+L 947 3258 
+Q 1011 3258 1011 3194 
+L 1011 2784 
+Q 1011 2765 1020 2761 
+Q 1030 2758 1037 2771 
+Q 1267 3290 1741 3290 
+z
+" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-152" d="M 1152 0 
+Q 1101 0 1082 51 
+L 160 3187 
+L 154 3206 
+Q 154 3258 218 3258 
+L 755 3258 
+Q 819 3258 826 3200 
+L 1414 902 
+Q 1421 890 1427 890 
+Q 1434 890 1440 902 
+L 2022 3200 
+Q 2035 3258 2093 3258 
+L 2630 3251 
+Q 2662 3251 2678 3232 
+Q 2694 3213 2688 3181 
+L 1773 51 
+Q 1754 0 1702 0 
+L 1152 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-d0" d="M 1574 480 
+Q 1792 480 1942 585 
+Q 2093 691 2170 877 
+Q 2189 934 2246 922 
+L 2682 826 
+Q 2746 806 2726 749 
+Q 2605 371 2304 160 
+Q 2003 -51 1568 -51 
+Q 1069 -51 761 198 
+Q 454 448 371 883 
+Q 339 1062 329 1264 
+Q 320 1466 320 1798 
+Q 320 2125 352 2317 
+Q 410 2765 730 3037 
+Q 1050 3309 1536 3309 
+Q 2067 3309 2393 3008 
+Q 2720 2707 2758 2214 
+Q 2778 1997 2778 1414 
+Q 2778 1350 2714 1350 
+L 960 1350 
+Q 934 1350 934 1325 
+Q 934 1146 954 1011 
+Q 986 774 1152 627 
+Q 1318 480 1574 480 
+z
+M 1542 2778 
+Q 1299 2778 1142 2630 
+Q 986 2483 954 2246 
+Q 934 2074 934 1869 
+Q 934 1843 960 1843 
+L 2138 1843 
+Q 2163 1843 2163 1869 
+Q 2150 2125 2138 2240 
+Q 2106 2477 1946 2627 
+Q 1786 2778 1542 2778 
+z
+" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-231" d="M 742 -640 
+Q 698 -640 666 -602 
+Q 358 -115 172 589 
+Q -13 1293 -13 2099 
+Q -13 2918 176 3635 
+Q 365 4352 678 4838 
+Q 704 4877 755 4877 
+L 1222 4877 
+Q 1254 4877 1267 4854 
+Q 1280 4832 1267 4800 
+Q 1011 4288 844 3590 
+Q 678 2893 678 2106 
+Q 678 1325 844 633 
+Q 1011 -58 1267 -563 
+Q 1274 -576 1274 -595 
+Q 1274 -640 1222 -640 
+L 742 -640 
+z
+" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-101" d="M 454 0 
+Q 390 0 390 64 
+L 390 4416 
+Q 390 4480 454 4480 
+L 941 4480 
+Q 1005 4480 1005 4416 
+L 1005 1971 
+Q 1005 1958 1017 1952 
+Q 1030 1946 1037 1958 
+L 2035 3219 
+Q 2067 3258 2118 3258 
+L 2656 3258 
+Q 2694 3258 2707 3235 
+Q 2720 3213 2694 3181 
+L 1952 2214 
+Q 1939 2189 1946 2176 
+L 2816 77 
+L 2822 51 
+Q 2822 0 2765 0 
+L 2253 0 
+Q 2202 0 2182 51 
+L 1542 1728 
+Q 1530 1766 1510 1734 
+L 1018 1120 
+Q 1005 1094 1005 1088 
+L 1005 64 
+Q 1005 0 941 0 
+L 454 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-128" d="M 2790 2368 
+Q 2867 2035 2867 1638 
+Q 2867 1229 2803 909 
+Q 2611 -51 1766 -51 
+Q 1299 -51 1075 275 
+Q 1069 294 1056 291 
+Q 1043 288 1043 269 
+L 1043 -1158 
+Q 1043 -1222 979 -1222 
+L 493 -1222 
+Q 429 -1222 429 -1158 
+L 429 3194 
+Q 429 3258 493 3258 
+L 979 3258 
+Q 1043 3258 1043 3194 
+L 1043 2989 
+Q 1043 2976 1052 2969 
+Q 1062 2963 1075 2976 
+Q 1312 3309 1792 3309 
+Q 2195 3309 2438 3078 
+Q 2682 2848 2790 2368 
+z
+M 2150 883 
+Q 2246 1152 2246 1626 
+Q 2246 2080 2170 2336 
+Q 2099 2554 1971 2666 
+Q 1843 2778 1632 2778 
+Q 1434 2778 1312 2666 
+Q 1190 2554 1126 2342 
+Q 1050 2086 1050 1626 
+Q 1050 1152 1133 896 
+Q 1197 691 1315 585 
+Q 1434 480 1626 480 
+Q 1997 480 2150 883 
+z
+" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-25c" d="M 269 2419 
+Q 205 2419 205 2483 
+L 205 2854 
+Q 205 2918 269 2918 
+L 2720 2918 
+Q 2784 2918 2784 2854 
+L 2784 2483 
+Q 2784 2419 2720 2419 
+L 269 2419 
+z
+M 269 1139 
+Q 205 1139 205 1203 
+L 205 1574 
+Q 205 1638 269 1638 
+L 2720 1638 
+Q 2784 1638 2784 1574 
+L 2784 1203 
+Q 2784 1139 2720 1139 
+L 269 1139 
+z
+" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-1ed" d="M 2925 1754 
+Q 2989 1754 2989 1690 
+L 2989 1261 
+Q 2989 1197 2925 1197 
+L 2688 1197 
+Q 2662 1197 2662 1171 
+L 2662 64 
+Q 2662 0 2598 0 
+L 2112 0 
+Q 2048 0 2048 64 
+L 2048 1171 
+Q 2048 1197 2022 1197 
+L 262 1197 
+Q 198 1197 198 1261 
+L 198 1613 
+Q 198 1658 211 1690 
+L 1306 4429 
+Q 1325 4480 1376 4480 
+L 1901 4480 
+Q 1933 4480 1945 4457 
+Q 1958 4435 1946 4403 
+L 915 1786 
+Q 909 1773 915 1763 
+Q 922 1754 934 1754 
+L 2022 1754 
+Q 2048 1754 2048 1779 
+L 2048 2688 
+Q 2048 2752 2112 2752 
+L 2598 2752 
+Q 2662 2752 2662 2688 
+L 2662 1779 
+Q 2662 1754 2688 1754 
+L 2925 1754 
+z
+" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-223" d="M 358 -550 
+Q 333 -550 313 -531 
+Q 294 -512 301 -480 
+L 518 941 
+Q 525 998 582 998 
+L 1011 998 
+Q 1082 998 1062 928 
+L 723 -493 
+Q 710 -550 653 -550 
+L 358 -550 
+z
+" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-1e9" d="M 1619 -64 
+Q 1037 -64 688 281 
+Q 339 627 339 1210 
+L 339 3270 
+Q 339 3846 688 4192 
+Q 1037 4538 1619 4538 
+Q 2202 4538 2554 4192 
+Q 2906 3846 2906 3270 
+L 2906 1210 
+Q 2906 627 2554 281 
+Q 2202 -64 1619 -64 
+z
+M 1619 467 
+Q 1920 467 2105 662 
+Q 2291 858 2291 1178 
+L 2291 3296 
+Q 2291 3616 2105 3811 
+Q 1920 4006 1619 4006 
+Q 1318 4006 1136 3811 
+Q 954 3616 954 3296 
+L 954 1178 
+Q 954 858 1136 662 
+Q 1318 467 1619 467 
+z
+" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-1f1" d="M 2624 1907 
+Q 2746 1645 2746 1267 
+Q 2746 870 2605 589 
+Q 2464 288 2185 118 
+Q 1907 -51 1530 -51 
+Q 1152 -51 870 121 
+Q 589 294 448 608 
+Q 307 909 307 1274 
+Q 307 1626 429 1907 
+Q 557 2208 845 2349 
+Q 877 2368 845 2387 
+Q 621 2522 499 2739 
+Q 339 3002 339 3360 
+Q 339 3712 486 3974 
+Q 634 4243 909 4396 
+Q 1184 4550 1530 4550 
+Q 1888 4550 2157 4400 
+Q 2426 4250 2566 3974 
+Q 2720 3699 2720 3360 
+Q 2720 3014 2560 2739 
+Q 2438 2522 2214 2387 
+Q 2182 2368 2208 2355 
+Q 2496 2214 2624 1907 
+z
+M 1018 3667 
+Q 947 3494 947 3315 
+Q 947 3085 1037 2918 
+Q 1107 2771 1235 2688 
+Q 1363 2605 1530 2605 
+Q 1702 2605 1830 2691 
+Q 1958 2778 2029 2931 
+Q 2112 3091 2112 3322 
+Q 2112 3520 2035 3674 
+Q 1971 3834 1840 3926 
+Q 1709 4019 1523 4019 
+Q 1350 4019 1216 3923 
+Q 1082 3827 1018 3667 
+z
+M 2042 832 
+Q 2138 1024 2138 1306 
+Q 2138 1562 2067 1741 
+Q 2003 1926 1865 2028 
+Q 1728 2131 1530 2131 
+Q 1126 2131 992 1754 
+Q 922 1581 922 1306 
+Q 922 1018 1011 838 
+Q 1152 480 1530 480 
+Q 1901 480 2042 832 
+z
+" transform="scale(0.015625)"/>
+      <path id="BarlowSemiCondensed-Medium-232" d="M 998 4877 
+Q 1050 4877 1075 4838 
+Q 1382 4346 1571 3645 
+Q 1760 2944 1760 2138 
+Q 1760 1318 1568 604 
+Q 1376 -109 1069 -602 
+Q 1037 -640 992 -640 
+L 518 -640 
+Q 486 -640 473 -617 
+Q 461 -595 474 -563 
+Q 736 -58 902 643 
+Q 1069 1344 1069 2131 
+Q 1069 2912 902 3603 
+Q 736 4294 474 4800 
+Q 467 4813 467 4832 
+Q 467 4877 518 4877 
+L 998 4877 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#BarlowSemiCondensed-Medium-4"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-c6" transform="translate(52.5 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-134" transform="translate(99.296875 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-f0" transform="translate(131.5 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-10f" transform="translate(154.796875 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-10a" transform="translate(203.796875 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-3" transform="translate(252.5 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-cc" transform="translate(272.5 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-d1" transform="translate(321.703125 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-12b" transform="translate(369.40625 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-f0" transform="translate(403.5 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-152" transform="translate(426.796875 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-d1" transform="translate(469.703125 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-d0" transform="translate(517.40625 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-3" transform="translate(565.203125 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-231" transform="translate(585.203125 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-101" transform="translate(612.40625 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-128" transform="translate(659.109375 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-3" transform="translate(708.8125 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-25c" transform="translate(728.8125 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-3" transform="translate(775.609375 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-1ed" transform="translate(795.609375 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-223" transform="translate(846.109375 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-3" transform="translate(868.8125 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-101" transform="translate(888.8125 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-f0" transform="translate(935.515625 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-3" transform="translate(958.8125 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-25c" transform="translate(978.8125 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-3" transform="translate(1025.609375 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-1e9" transform="translate(1045.609375 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-223" transform="translate(1096.3125 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-1e9" transform="translate(1115.515625 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-1f1" transform="translate(1166.21875 0)"/>
+     <use xlink:href="#BarlowSemiCondensed-Medium-232" transform="translate(1214.015625 0)"/>
+    </g>
+   </g>
+   <g id="legend_1">
+    <g id="patch_7">
+     <path d="M 418.51576 183.63976 
+L 519.70376 183.63976 
+Q 521.34376 183.63976 521.34376 181.99976 
+L 521.34376 127.05976 
+Q 521.34376 125.41976 519.70376 125.41976 
+L 418.51576 125.41976 
+Q 416.87576 125.41976 416.87576 127.05976 
+L 416.87576 181.99976 
+Q 416.87576 183.63976 418.51576 183.63976 
+z
+" style="fill: #ffffff; opacity: 0.92; stroke: #e7e7e7; stroke-linejoin: miter"/>
+    </g>
+    <g id="line2d_42">
+     <path d="M 420.15576 134.02976 
+L 428.35576 134.02976 
+L 436.55576 134.02976 
+" style="fill: none; stroke: #0072bd; stroke-width: 1.5; stroke-linecap: square"/>
+    </g>
+    <g id="text_22">
+     <!-- kp = 4, ki = 0.08, kd = 0 -->
+     <g style="fill: #191919" transform="translate(443.11576 136.89976) scale(0.082 -0.082)">
+      <defs>
+       <path id="BarlowSemiCondensed-Regular-101" d="M 512 0 
+Q 448 0 448 64 
+L 448 4416 
+Q 448 4480 512 4480 
+L 838 4480 
+Q 902 4480 902 4416 
+L 902 1818 
+Q 902 1805 915 1798 
+Q 928 1792 934 1805 
+L 2093 3200 
+Q 2125 3238 2170 3238 
+L 2534 3238 
+Q 2573 3238 2585 3216 
+Q 2598 3194 2573 3162 
+L 1843 2253 
+Q 1830 2234 1837 2221 
+L 2701 77 
+L 2707 51 
+Q 2707 0 2650 0 
+L 2310 0 
+Q 2259 0 2240 51 
+L 1542 1882 
+Q 1536 1894 1523 1897 
+Q 1510 1901 1504 1888 
+L 915 1178 
+Q 902 1152 902 1146 
+L 902 64 
+Q 902 0 838 0 
+L 512 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="BarlowSemiCondensed-Regular-128" d="M 2714 2387 
+Q 2797 2048 2797 1651 
+Q 2797 1216 2733 890 
+Q 2630 410 2371 182 
+Q 2112 -45 1683 -45 
+Q 1421 -45 1251 44 
+Q 1082 134 979 307 
+Q 973 326 960 323 
+Q 947 320 947 301 
+L 947 -1178 
+Q 947 -1242 883 -1242 
+L 557 -1242 
+Q 493 -1242 493 -1178 
+L 493 3174 
+Q 493 3238 557 3238 
+L 883 3238 
+Q 947 3238 947 3174 
+L 947 2931 
+Q 947 2912 960 2909 
+Q 973 2906 979 2925 
+Q 1210 3290 1715 3290 
+Q 2118 3290 2358 3075 
+Q 2598 2861 2714 2387 
+z
+M 2214 774 
+Q 2336 1101 2336 1619 
+Q 2336 2131 2240 2419 
+Q 2157 2656 2009 2777 
+Q 1862 2899 1626 2899 
+Q 1402 2899 1264 2777 
+Q 1126 2656 1050 2426 
+Q 954 2138 954 1619 
+Q 954 1088 1062 794 
+Q 1139 576 1267 461 
+Q 1395 346 1613 346 
+Q 2035 346 2214 774 
+z
+" transform="scale(0.015625)"/>
+       <path id="BarlowSemiCondensed-Regular-25c" d="M 294 2547 
+Q 230 2547 230 2611 
+L 230 2855 
+Q 230 2919 294 2919 
+L 2720 2919 
+Q 2784 2919 2784 2855 
+L 2784 2611 
+Q 2784 2547 2720 2547 
+L 294 2547 
+z
+M 294 1222 
+Q 230 1222 230 1286 
+L 230 1530 
+Q 230 1594 294 1594 
+L 2720 1594 
+Q 2784 1594 2784 1530 
+L 2784 1286 
+Q 2784 1222 2720 1222 
+L 294 1222 
+z
+" transform="scale(0.015625)"/>
+       <path id="BarlowSemiCondensed-Regular-223" d="M 397 -506 
+Q 365 -506 349 -486 
+Q 333 -467 339 -435 
+L 576 934 
+Q 589 992 646 992 
+L 934 992 
+Q 966 992 982 973 
+Q 998 954 986 922 
+L 666 -448 
+Q 653 -506 595 -506 
+L 397 -506 
+z
+" transform="scale(0.015625)"/>
+       <path id="BarlowSemiCondensed-Regular-f0" d="M 742 3827 
+Q 582 3827 483 3929 
+Q 384 4032 384 4186 
+Q 384 4346 483 4445 
+Q 582 4544 742 4544 
+Q 896 4544 998 4445 
+Q 1101 4346 1101 4186 
+Q 1101 4032 998 3929 
+Q 896 3827 742 3827 
+z
+M 570 0 
+Q 506 0 506 64 
+L 506 3174 
+Q 506 3238 570 3238 
+L 896 3238 
+Q 960 3238 960 3174 
+L 960 64 
+Q 960 0 896 0 
+L 570 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="BarlowSemiCondensed-Regular-1f1" d="M 2528 1933 
+Q 2656 1645 2656 1254 
+Q 2656 851 2515 570 
+Q 2387 275 2124 112 
+Q 1862 -51 1510 -51 
+Q 1158 -51 892 115 
+Q 627 282 493 582 
+Q 358 870 358 1254 
+Q 358 1626 480 1920 
+Q 602 2214 902 2368 
+Q 934 2381 902 2400 
+Q 685 2522 557 2739 
+Q 384 3021 384 3379 
+Q 384 3750 550 4026 
+Q 685 4269 937 4406 
+Q 1190 4544 1510 4544 
+Q 1837 4544 2080 4413 
+Q 2323 4282 2464 4032 
+Q 2630 3757 2630 3379 
+Q 2630 3021 2464 2739 
+Q 2349 2541 2118 2406 
+Q 2086 2387 2118 2374 
+Q 2400 2227 2528 1933 
+z
+M 934 3782 
+Q 838 3603 838 3360 
+Q 838 3098 954 2886 
+Q 1037 2733 1177 2649 
+Q 1318 2566 1504 2566 
+Q 1696 2566 1843 2656 
+Q 1990 2746 2074 2906 
+Q 2176 3091 2176 3366 
+Q 2176 3622 2080 3795 
+Q 1997 3962 1849 4054 
+Q 1702 4147 1504 4147 
+Q 1306 4147 1158 4051 
+Q 1011 3955 934 3782 
+z
+M 2099 749 
+Q 2202 973 2202 1280 
+Q 2202 1587 2112 1805 
+Q 2035 1997 1878 2102 
+Q 1722 2208 1504 2208 
+Q 1075 2208 902 1805 
+Q 813 1587 813 1280 
+Q 813 960 915 749 
+Q 992 557 1145 451 
+Q 1299 346 1510 346 
+Q 1926 346 2099 749 
+z
+" transform="scale(0.015625)"/>
+       <path id="BarlowSemiCondensed-Regular-cc" d="M 2195 4416 
+Q 2195 4480 2259 4480 
+L 2586 4480 
+Q 2650 4480 2650 4416 
+L 2650 64 
+Q 2650 0 2586 0 
+L 2259 0 
+Q 2195 0 2195 64 
+L 2195 320 
+Q 2195 339 2185 339 
+Q 2176 339 2163 326 
+Q 1926 -51 1421 -51 
+Q 1018 -51 778 163 
+Q 538 378 422 845 
+Q 339 1197 339 1587 
+Q 339 2035 410 2349 
+Q 506 2829 765 3056 
+Q 1024 3283 1453 3283 
+Q 1722 3283 1891 3190 
+Q 2061 3098 2163 2912 
+Q 2170 2893 2182 2896 
+Q 2195 2899 2195 2918 
+L 2195 4416 
+z
+M 2086 813 
+Q 2182 1101 2182 1619 
+Q 2182 2144 2080 2445 
+Q 2003 2662 1872 2777 
+Q 1741 2893 1523 2893 
+Q 1101 2893 922 2458 
+Q 800 2138 800 1619 
+Q 800 1101 902 819 
+Q 986 582 1130 460 
+Q 1274 339 1517 339 
+Q 1741 339 1875 460 
+Q 2010 582 2086 813 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#BarlowSemiCondensed-Regular-101"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-128" transform="translate(45.296875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(94.296875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-25c" transform="translate(114.296875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(161.390625 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1ed" transform="translate(181.390625 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-223" transform="translate(229.6875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(251.78125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-101" transform="translate(271.78125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-f0" transform="translate(317.078125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(340.28125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-25c" transform="translate(360.28125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(407.375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(427.375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-222" transform="translate(477.78125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(497.6875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1f1" transform="translate(548.09375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-223" transform="translate(595.296875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(617.390625 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-101" transform="translate(637.390625 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-cc" transform="translate(681.1875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(729.59375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-25c" transform="translate(749.59375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(796.6875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(816.6875 0)"/>
+     </g>
+    </g>
+    <g id="line2d_43">
+     <path d="M 420.15576 147.96976 
+L 428.35576 147.96976 
+L 436.55576 147.96976 
+" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #d95319; stroke-width: 1.5"/>
+    </g>
+    <g id="text_23">
+     <!-- kp = 4, ki = 0.08, kd = 1 -->
+     <g style="fill: #191919" transform="translate(443.11576 150.83976) scale(0.082 -0.082)">
+      <use xlink:href="#BarlowSemiCondensed-Regular-101"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-128" transform="translate(45.296875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(94.296875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-25c" transform="translate(114.296875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(161.390625 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1ed" transform="translate(181.390625 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-223" transform="translate(229.6875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(251.78125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-101" transform="translate(271.78125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-f0" transform="translate(317.078125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(340.28125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-25c" transform="translate(360.28125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(407.375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(427.375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-222" transform="translate(477.78125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(497.6875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1f1" transform="translate(548.09375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-223" transform="translate(595.296875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(617.390625 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-101" transform="translate(637.390625 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-cc" transform="translate(681.1875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(729.59375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-25c" transform="translate(749.59375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(796.6875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1ea" transform="translate(816.6875 0)"/>
+     </g>
+    </g>
+    <g id="line2d_44">
+     <path d="M 420.15576 161.90976 
+L 428.35576 161.90976 
+L 436.55576 161.90976 
+" style="fill: none; stroke-dasharray: 9.6,2.4,1.5,2.4; stroke-dashoffset: 0; stroke: #7e2f8e; stroke-width: 1.5"/>
+    </g>
+    <g id="text_24">
+     <!-- kp = 4, ki = 0.08, kd = 5 -->
+     <g style="fill: #191919" transform="translate(443.11576 164.77976) scale(0.082 -0.082)">
+      <use xlink:href="#BarlowSemiCondensed-Regular-101"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-128" transform="translate(45.296875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(94.296875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-25c" transform="translate(114.296875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(161.390625 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1ed" transform="translate(181.390625 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-223" transform="translate(229.6875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(251.78125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-101" transform="translate(271.78125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-f0" transform="translate(317.078125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(340.28125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-25c" transform="translate(360.28125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(407.375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(427.375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-222" transform="translate(477.78125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(497.6875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1f1" transform="translate(548.09375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-223" transform="translate(595.296875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(617.390625 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-101" transform="translate(637.390625 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-cc" transform="translate(681.1875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(729.59375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-25c" transform="translate(749.59375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(796.6875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1ee" transform="translate(816.6875 0)"/>
+     </g>
+    </g>
+    <g id="line2d_45">
+     <path d="M 420.15576 175.84976 
+L 428.35576 175.84976 
+L 436.55576 175.84976 
+" style="fill: none; stroke-dasharray: 1.5,2.475; stroke-dashoffset: 0; stroke: #2e7d32; stroke-width: 1.5"/>
+    </g>
+    <g id="text_25">
+     <!-- kp = 4, ki = 0.08, kd = 20 -->
+     <g style="fill: #191919" transform="translate(443.11576 178.71976) scale(0.082 -0.082)">
+      <use xlink:href="#BarlowSemiCondensed-Regular-101"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-128" transform="translate(45.296875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(94.296875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-25c" transform="translate(114.296875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(161.390625 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1ed" transform="translate(181.390625 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-223" transform="translate(229.6875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(251.78125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-101" transform="translate(271.78125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-f0" transform="translate(317.078125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(340.28125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-25c" transform="translate(360.28125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(407.375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(427.375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-222" transform="translate(477.78125 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(497.6875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1f1" transform="translate(548.09375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-223" transform="translate(595.296875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(617.390625 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-101" transform="translate(637.390625 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-cc" transform="translate(681.1875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(729.59375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-25c" transform="translate(749.59375 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-3" transform="translate(796.6875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1eb" transform="translate(816.6875 0)"/>
+      <use xlink:href="#BarlowSemiCondensed-Regular-1e9" transform="translate(863.59375 0)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf56167e992">
+   <rect x="40.30024" y="19.50024" width="485.14352" height="168.23952"/>
+  </clipPath>
+ </defs>
+</svg>

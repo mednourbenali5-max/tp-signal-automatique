@@ -1,0 +1,209 @@
+---
+id: ae-tp2
+module: ae
+num: 2
+titre: Discrétisation d'un signal à temps continu
+sous_titre: Bloqueur d'ordre zéro, discrétisation d'un premier ordre et du moteur à courant continu
+resume: Effet du bloqueur d'ordre zéro sur une sinusoïde, discrétisation de G(s) = 9/(s+9) avec c2d (avec et sans BOZ), puis modèle, transformée en Z et réponses du moteur à courant continu.
+scripts: automatique-echantillonnee/TP2/TP2_discretisation.m
+generateur: automatique-echantillonnee/TP2/generate_slx_TP2.m
+slx: TP2_II_BOZ_sinus.slx, TP2_III_premier_ordre_BOZ.slx, TP2_IV_MCC.slx
+notions: BOZ, Échantillonnage, Shannon, c2d, Transformée en Z, Pôles et zéros, Lieu des racines, Invariance impulsionnelle, MCC, Simulink
+---
+[[part but "I. But"]]
+<p>Étudier la discrétisation d'un signal à temps continu par un bloqueur d'ordre zéro (BOZ), sur une sinusoïde, sur un système du premier ordre puis sur un moteur à courant continu (MCC).</p>
+<p>Le bloqueur d'ordre zéro maintient chaque échantillon pendant une période $T$ : c'est le rôle d'un convertisseur numérique-analogique. Sa fonction de transfert et sa réponse en fréquence sont</p>
+$$B_0(s) = \frac{1-e^{-sT}}{s}, \qquad B_0(j\omega) = T\,\frac{\sin(\omega T/2)}{\omega T/2}\,e^{-j\omega T/2}.$$
+<p>Il se comporte donc, aux basses fréquences, comme un gain $T$ suivi d'un <strong>retard moyen de $T/2$</strong>, avec une atténuation en sinus cardinal.</p>
+
+[[part p2 "II. Effet de la période d'échantillonnage"]]
+
+[[q q21 "1" "Bloqueur d'ordre zéro sur une sinusoïde de 1 rad/s"]]
+[[enonce]]<p>Utiliser l'interface Simulink pour voir l'effet d'un bloqueur d'ordre zéro (bloc <em>Zero-Order Hold</em>) sur la discrétisation d'un signal sinusoïdal de fréquence 1 rad/s.</p>[[/enonce]]
+[[schema ae/tp2/schema01.svg "Modèle TP2_II_BOZ_sinus.slx : la sinusoïde et sa version bloquée sont affichées ensemble"]]
+[[code automatique-echantillonnee/TP2/generate_slx_TP2.m "fn:modele_boz_sinus"]]
+<p>Le script d'analyse simule le modèle pour quatre périodes $T$ en changeant la variable <code>T</code> du bloc <em>Zero-Order Hold</em>.</p>
+[[code automatique-echantillonnee/TP2/TP2_discretisation.m "II"]]
+[[fig ae/tp2/fig01.svg "Sinusoïde de 1 rad/s et sortie du bloqueur pour T = 0,1 ; 0,5 ; 2 et 4 s"]]
+[[interp]]
+<p>La sortie du BOZ est une fonction en escalier : elle prend la valeur de l'échantillon à $t = kT$ et la garde jusqu'à $(k+1)T$. Le signal bloqué est donc toujours <strong>en retard</strong> sur la sinusoïde, d'une demi-période d'échantillonnage en moyenne, et il présente des discontinuités qui ajoutent des composantes à haute fréquence (images autour des multiples de $2\pi/T$). Pour $T = 0{,}1$ s, l'escalier épouse presque la sinusoïde ; pour $T = 2$ s, il n'en garde qu'une silhouette grossière.</p>
+[[/interp]]
+[[/q]]
+
+[[q q22 "2" "Influence de la période d'échantillonnage"]]
+[[enonce]]<p>Varier la période d'échantillonnage pour voir son effet sur la discrétisation de ce signal.</p>[[/enonce]]
+<p>Pour chaque période, on compare la pulsation d'échantillonnage $\omega_e = 2\pi/T$ à la limite de Shannon $2\omega = 2$ rad/s, et l'on évalue le gain $\frac{\sin(\omega T/2)}{\omega T/2}$ et le déphasage $\omega T/2$ apportés par le BOZ à la pulsation du signal ($\omega = 1$ rad/s), ainsi que l'écart efficace entre la sinusoïde et sa version bloquée.</p>
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>T</th><th>$\omega_e$</th><th class="l">Shannon ($\omega_e > 2$ rad/s)</th><th>Gain du BOZ</th><th>Retard moyen $T/2$</th><th>Déphasage</th><th>Écart efficace</th></tr>
+<tr><td>{{ae.tp2.II.0.T|g}} s</td><td>{{ae.tp2.II.0.we|.2f}} rad/s</td><td class="l">respecté</td><td>{{ae.tp2.II.0.gain|.4f}}</td><td>{{ae.tp2.II.0.retard|.2f}} s</td><td>{{ae.tp2.II.0.phase_deg|.1f}}°</td><td>{{ae.tp2.II.0.err_rms|.3f}}</td></tr>
+<tr><td>{{ae.tp2.II.1.T|g}} s</td><td>{{ae.tp2.II.1.we|.2f}} rad/s</td><td class="l">respecté</td><td>{{ae.tp2.II.1.gain|.4f}}</td><td>{{ae.tp2.II.1.retard|.2f}} s</td><td>{{ae.tp2.II.1.phase_deg|.1f}}°</td><td>{{ae.tp2.II.1.err_rms|.3f}}</td></tr>
+<tr><td>{{ae.tp2.II.2.T|g}} s</td><td>{{ae.tp2.II.2.we|.2f}} rad/s</td><td class="l">respecté (de peu)</td><td>{{ae.tp2.II.2.gain|.4f}}</td><td>{{ae.tp2.II.2.retard|.2f}} s</td><td>{{ae.tp2.II.2.phase_deg|.1f}}°</td><td>{{ae.tp2.II.2.err_rms|.3f}}</td></tr>
+<tr><td>{{ae.tp2.II.3.T|g}} s</td><td>{{ae.tp2.II.3.we|.2f}} rad/s</td><td class="l">violé</td><td>{{ae.tp2.II.3.gain|.4f}}</td><td>{{ae.tp2.II.3.retard|.2f}} s</td><td>{{ae.tp2.II.3.phase_deg|.1f}}°</td><td>{{ae.tp2.II.3.err_rms|.3f}}</td></tr>
+</table></div>
+[[interp]]
+<p>Plus $T$ augmente, plus l'escalier s'écarte de la sinusoïde : l'écart efficace passe de 0,04 à près de 1 (soit l'ordre de grandeur du signal lui-même). Tant que la condition de Shannon $T < \pi$ s est respectée, la sinusoïde reste reconnaissable, mais le BOZ l'atténue ($\sin(\omega T/2)/(\omega T/2) = 0{,}84$ pour $T = 2$ s) et la retarde (57° pour $T = 2$ s). Ce déphasage est le point clé pour l'automatique : dans une boucle de régulation, il réduit la marge de phase et peut déstabiliser le système (TP3).</p>
+<p>Pour $T = 4$ s, la condition de Shannon est violée ($\omega_e = 1{,}57$ rad/s) : les échantillons sont ceux d'une sinusoïde apparente de pulsation $|1 - 2\pi/4| = {{ae.tp2.II.3.w_apparente|.3f}}$ rad/s, tracée en tirets. C'est le repliement spectral vu au TP1 de traitement du signal, transposé aux pulsations. Règle pratique : choisir $T$ tel que $\omega_e$ vaille au moins 5 à 10 fois la pulsation la plus élevée utile.</p>
+[[/interp]]
+[[/q]]
+
+[[part p3 "III. Discrétisation d'un système du premier ordre"]]
+<p>Le système $G(s) = \dfrac{9}{s+9}$ est discrétisé par un BOZ de période $T$. La période n'étant pas imposée, on la choisit au regard de la constante de temps $\tau = 1/9 \approx 0{,}111$ s : $T = 0{,}05$ s ($T \approx 0{,}45\,\tau$) sert de cas principal, et l'on compare $T$ = 0,01 ; 0,1 et 0,2 s.</p>
+
+[[q q31 "1" "Système continu du premier ordre (tf)"]]
+[[enonce]]<p>En utilisant la commande <code>tf</code>, créer un système continu du premier ordre.</p>[[/enonce]]
+[[code automatique-echantillonnee/TP2/TP2_discretisation.m "III-1"]]
+[[interp]]
+<p>$G(s) = \dfrac{9}{s+9} = \dfrac{1}{1 + s/9}$ est un premier ordre de gain statique 1 et de constante de temps $\tau = 1/9$ s : sa réponse indicielle atteint 95 % de la valeur finale en $3\tau \approx 0{,}33$ s. C'est cette dynamique qui guide le choix de la période d'échantillonnage.</p>
+[[/interp]]
+[[/q]]
+
+[[q q32 "2" "Pôles et zéros avec rlocus"]]
+[[enonce]]<p>Déterminer les pôles et les zéros de ce système en utilisant la commande <code>rlocus</code>.</p>[[/enonce]]
+[[code automatique-echantillonnee/TP2/TP2_discretisation.m "III-2"]]
+[[fig ae/tp2/fig02.svg "Lieu des racines de $G(s)$ : un pôle en −9, pas de zéro fini"]]
+[[interp]]
+<p>Le lieu des racines part des pôles de la boucle ouverte (croix) et aboutit aux zéros : ici un pôle unique en $s = -9$, aucun zéro fini, donc une branche qui part vers $-\infty$ sur l'axe réel. Le pôle de la boucle fermée $1 + K G(s) = 0$ vaut $s = -9(1+K)$ : pour $K = 1$, on retrouve le pôle −18 du TP1. En continu, ce système bouclé est stable pour tout gain $K > 0$ ; le TP3 montrera que l'échantillonnage supprime cette propriété.</p>
+[[/interp]]
+[[/q]]
+
+[[q q33 "3" "Diagramme des pôles et des zéros (bloc Zero-Pole)"]]
+[[enonce]]<p>En utilisant le bloc <em>Zero-Pole</em> de Simulink, déterminer le diagramme des pôles et des zéros.</p>[[/enonce]]
+<p>Le bloc <em>Zero-Pole</em> décrit le système sous forme factorisée $K\,\dfrac{\prod(s-z_i)}{\prod(s-p_i)}$ ; ses paramètres sont ici : zéros <code>[]</code>, pôles <code>[-9]</code>, gain <code>9</code>. Il figure dans le modèle de la question 5, et le script en trace le diagramme avec <code>pzmap</code>.</p>
+[[code automatique-echantillonnee/TP2/TP2_discretisation.m "III-3"]]
+[[fig ae/tp2/fig03.svg "Diagramme des pôles et des zéros du bloc Zero-Pole" ]]
+[[interp]]
+<p>La forme zéros-pôles et la forme polynomiale décrivent le même système ; la première donne directement la position des pôles, donc la dynamique et la stabilité, sans calcul de racines. Le pôle unique, réel et négatif, garantit une réponse apériodique et stable ; son éloignement de l'axe imaginaire (9 s<sup>−1</sup>) fixe la rapidité.</p>
+[[/interp]]
+[[/q]]
+
+[[q q34 "4" "Transformée en Z avec c2d"]]
+[[enonce]]<p>En utilisant la commande <code>c2d</code>, déterminer la transformation en Z $G(z)$ de la fonction $G(s)$.</p>[[/enonce]]
+<p><strong>Calcul analytique.</strong> Avec le bloqueur, $G(z) = (1-z^{-1})\,\mathcal{Z}\!\left\{\dfrac{G(s)}{s}\right\}$. Or $\dfrac{9}{s(s+9)} = \dfrac{1}{s} - \dfrac{1}{s+9}$, d'où</p>
+$$G(z) = \frac{z-1}{z}\left(\frac{z}{z-1} - \frac{z}{z-e^{-9T}}\right) = \frac{1-e^{-9T}}{z-e^{-9T}} .$$
+<p>Pour $T = 0{,}05$ s : $e^{-0{,}45} = {{ae.tp2.III.c2d.1.a|.4f}}$ et $G(z) = \dfrac{ {{ae.tp2.III.c2d.1.b|.4f}} }{z - {{ae.tp2.III.c2d.1.a|.4f}} }$.</p>
+[[code automatique-echantillonnee/TP2/TP2_discretisation.m "III-4"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>T</th><th>$T/\tau$</th><th>Pôle $e^{-9T}$</th><th>Numérateur $1-e^{-9T}$</th><th>Gain statique $G(1)$</th></tr>
+<tr><td>0,01 s</td><td>{{ae.tp2.III.c2d.0.T_sur_tau|.2f}}</td><td>{{ae.tp2.III.c2d.0.a|.4f}}</td><td>{{ae.tp2.III.c2d.0.b|.4f}}</td><td>{{ae.tp2.III.c2d.0.dc_zoh|.4f}}</td></tr>
+<tr><td>0,05 s</td><td>{{ae.tp2.III.c2d.1.T_sur_tau|.2f}}</td><td>{{ae.tp2.III.c2d.1.a|.4f}}</td><td>{{ae.tp2.III.c2d.1.b|.4f}}</td><td>{{ae.tp2.III.c2d.1.dc_zoh|.4f}}</td></tr>
+<tr><td>0,1 s</td><td>{{ae.tp2.III.c2d.2.T_sur_tau|.2f}}</td><td>{{ae.tp2.III.c2d.2.a|.4f}}</td><td>{{ae.tp2.III.c2d.2.b|.4f}}</td><td>{{ae.tp2.III.c2d.2.dc_zoh|.4f}}</td></tr>
+<tr><td>0,2 s</td><td>{{ae.tp2.III.c2d.3.T_sur_tau|.2f}}</td><td>{{ae.tp2.III.c2d.3.a|.4f}}</td><td>{{ae.tp2.III.c2d.3.b|.4f}}</td><td>{{ae.tp2.III.c2d.3.dc_zoh|.4f}}</td></tr>
+</table></div>
+[[fig ae/tp2/fig04.svg "Réponse indicielle de $G(s)$ et échantillons de $G(z)$ pour T = 0,05 s et T = 0,1 s"]]
+[[interp]]
+<p>Le pôle continu $s = -9$ devient le pôle discret $z = e^{-9T}$ : c'est la correspondance $z = e^{sT}$, qui envoie le demi-plan gauche à l'intérieur du cercle unité. Plus $T$ est grand, plus le pôle se rapproche de 0 et plus la réponse discrète « saute » d'un échantillon à l'autre. Le gain statique vaut exactement 1 pour toute période : le BOZ conserve le régime permanent.</p>
+<p>Les échantillons de $G(z)$ tombent exactement sur la courbe continue, quel que soit $T$ : la discrétisation avec BOZ est <strong>invariante à l'échelon</strong>. Elle est exacte aux instants $kT$ pour une entrée constante par morceaux, ce qui est précisément la sortie d'un convertisseur numérique-analogique.</p>
+[[/interp]]
+[[/q]]
+
+[[q q35 "5" "Schéma bloc Simulink du système discrétisé"]]
+[[enonce]]<p>Faire le schéma bloc par Simulink nécessaire pour créer ce système.</p>[[/enonce]]
+[[schema ae/tp2/schema02.svg "Modèle TP2_III_premier_ordre_BOZ.slx : BOZ suivi de G(s), bloc Zero-Pole continu et bloc Discrete Transfer Fcn G(z)"]]
+<p>Les coefficients de $G(z)$ sont calculés par <code>c2d</code> dans le callback <em>PreLoadFcn</em> et transmis au bloc <em>Discrete Transfer Fcn</em> (coefficients en puissances décroissantes de $z$).</p>
+[[code automatique-echantillonnee/TP2/generate_slx_TP2.m "fn:modele_premier_ordre"]]
+[[code automatique-echantillonnee/TP2/TP2_discretisation.m "III-5"]]
+[[interp]]
+<p>Les trois branches reçoivent le même échelon, appliqué à $t = 0$, instant d'échantillonnage. La branche « BOZ + G(s) » donne exactement la réponse continue, puisqu'un échelon est déjà constant par morceaux : le bloqueur ne le modifie pas. La branche $G(z)$ fournit une sortie discrète en escalier dont les marches valent les valeurs continues aux instants $kT$. Le modèle illustre ainsi la propriété démontrée à la question 4 : $G(z)$ décrit le système continu vu à travers un convertisseur numérique-analogique et un échantillonneur.</p>
+[[/interp]]
+[[/q]]
+
+[[q q36 "6" "Discrétisation sans bloqueur (méthode « imp »)"]]
+[[enonce]]<p>Comparer la discrétisation de ce système sans la présence du bloqueur d'ordre zéro en utilisant la commande « imp ».</p>[[/enonce]]
+<p>Sans bloqueur, on discrétise par <strong>invariance impulsionnelle</strong> : <code>c2d(G, T, 'impulse')</code> (la méthode <code>'imp'</code> du fascicule) impose $h[k] = T\,g(kT)$, où $g(t) = 9e^{-9t}$ est la réponse impulsionnelle continue. D'où</p>
+$$G_{imp}(z) = T\sum_{k\ge 0} 9\,e^{-9kT}z^{-k} = \frac{9T\,z}{z-e^{-9T}}, \qquad G_{imp}(1) = \frac{9T}{1-e^{-9T}} \approx 1 + \frac{9T}{2}.$$
+[[code automatique-echantillonnee/TP2/TP2_discretisation.m "III-6"]]
+[[fig ae/tp2/fig05.svg "Comparaison des discrétisations avec BOZ et par invariance impulsionnelle, T = 0,05 s"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>T</th><th>Gain statique avec BOZ</th><th>Gain statique sans BOZ</th><th>Approximation $1 + 9T/2$</th></tr>
+<tr><td>0,01 s</td><td>{{ae.tp2.III.c2d.0.dc_zoh|.4f}}</td><td>{{ae.tp2.III.c2d.0.dc_imp|.4f}}</td><td>1,0450</td></tr>
+<tr><td>0,05 s</td><td>{{ae.tp2.III.c2d.1.dc_zoh|.4f}}</td><td>{{ae.tp2.III.c2d.1.dc_imp|.4f}}</td><td>{{ae.tp2.III.imp.dc_approx|.4f}}</td></tr>
+<tr><td>0,1 s</td><td>{{ae.tp2.III.c2d.2.dc_zoh|.4f}}</td><td>{{ae.tp2.III.c2d.2.dc_imp|.4f}}</td><td>1,4500</td></tr>
+<tr><td>0,2 s</td><td>{{ae.tp2.III.c2d.3.dc_zoh|.4f}}</td><td>{{ae.tp2.III.c2d.3.dc_imp|.4f}}</td><td>1,9000</td></tr>
+</table></div>
+[[interp]]
+<p>Les deux modèles ont le même pôle $e^{-9T}$ (même dynamique) mais des numérateurs différents : le BOZ donne un retard d'un échantillon (pas de terme en $z$ au numérateur), l'invariance impulsionnelle un zéro en $z = 0$ et une réponse immédiate $h[0] = 9T = {{ae.tp2.III.imp.h_imp0|.2f}}$. Chacun est exact pour l'entrée qu'il suppose : le modèle impulsionnel reproduit $g(kT)$ (figure de droite, au facteur $T$ près), le modèle avec BOZ reproduit la réponse indicielle.</p>
+<p>Pour un échelon, le modèle sans bloqueur se trompe de gain statique : {{ae.tp2.III.c2d.1.dc_imp|.3f}} au lieu de 1 pour $T = 0{,}05$ s, soit +24 %, et l'erreur croît avec $T$. Ce modèle suppose que le système reçoit des impulsions de Dirac pondérées, ce qu'aucun actionneur réel ne fournit : en commande numérique, l'entrée du processus sort d'un convertisseur qui bloque la valeur, d'où le choix systématique de la discrétisation avec BOZ.</p>
+[[/interp]]
+[[/q]]
+
+[[part p4 "IV. Discrétisation d'un moteur à courant continu"]]
+<p>Le moteur est décrit par ses équations électrique et mécanique, avec les paramètres du tableau 2.1 :</p>
+$$I(s) = \frac{U(s) - k_{em}\,\Omega(s)}{Ls+R} \quad (1), \qquad \Omega(s) = \frac{k_c\,I(s) - C_r(s)}{Js+f} \quad (2)$$
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>L</th><th>R</th><th>J</th><th>f</th><th>$k_{em}$</th><th>$k_c$</th><th>U</th></tr>
+<tr><td>0,011 H</td><td>0,8 Ω</td><td>0,2 kg·m²</td><td>0,01 N·m·s/rad</td><td>1,91 V·s/rad</td><td>1,91 N·m/A</td><td>200 V</td></tr>
+</table></div>
+[[note "Remarque sur les unités"]]
+<p>Le tableau donne $f$ en N·m ; un coefficient de frottement visqueux s'exprime en N·m·s/rad (couple par unité de vitesse). Les constantes $k_{em}$ et $k_c$ sont égales en unités SI (V·s/rad et N·m/A), comme il se doit pour un moteur idéal. Le couple résistant $C_r$ est pris nul, sauf mention contraire.</p>
+[[/note]]
+
+[[q q41 "1" "Schéma bloc du moteur dans Simulink"]]
+[[enonce]]<p>Créer le schéma bloc de ce système en utilisant Simulink.</p>[[/enonce]]
+[[schema ae/tp2/schema03.svg "Modèle TP2_IV_MCC.slx : équations (1) et (2), retour de force électromotrice et couple résistant"]]
+<p>Le moteur est un sous-système réutilisable (il sert aussi au TP4), construit par la fonction commune <code>ajouter_mcc</code> ; le modèle du TP2 l'instancie deux fois, avec et sans BOZ.</p>
+[[code automatique-echantillonnee/commun/ajouter_mcc.m "fn:ajouter_mcc"]]
+<p>En éliminant $I(s)$ entre (1) et (2), avec $C_r = 0$ :</p>
+$$\frac{\Omega(s)}{U(s)} = \frac{k_c}{(Ls+R)(Js+f) + k_c k_{em}} = \frac{1{,}91}{0{,}0022\,s^2 + 0{,}16011\,s + 3{,}6561}$$
+[[code automatique-echantillonnee/TP2/TP2_discretisation.m "IV-1"]]
+[[fig ae/tp2/fig06.svg "Démarrage du moteur sous 200 V : vitesse et courant d'induit"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>Grandeur</th><th>Valeur</th></tr>
+<tr><td>Gain statique $\Omega/U$</td><td>{{ae.tp2.IV.K|.4f}} rad/s par volt</td></tr>
+<tr><td>Vitesse finale pour U = 200 V</td><td>{{ae.tp2.IV.Omega_inf|.1f}} rad/s ({{ae.tp2.IV.Omega_tr_min|.0f}} tr/min)</td></tr>
+<tr><td>Pôles</td><td>{{ae.tp2.IV.poles.0.0|.2f}} ± j {{ae.tp2.IV.poles.0.1|.2f}} s<sup>−1</sup></td></tr>
+<tr><td>Pulsation propre, amortissement</td><td>$\omega_n$ = {{ae.tp2.IV.wn|.2f}} rad/s, $\zeta$ = {{ae.tp2.IV.zeta|.3f}}</td></tr>
+<tr><td>Constantes de temps $L/R$ et $RJ/(k_ck_{em})$</td><td>{{ae.tp2.IV.tau_e|.4f}} s et {{ae.tp2.IV.tau_em|.4f}} s</td></tr>
+<tr><td>Montée 10-90 %, réponse à 5 %, établissement 2 %</td><td>{{ae.tp2.IV.stepinfo.RiseTime|.3f}} s ; {{ae.tp2.IV.t5|.3f}} s ; {{ae.tp2.IV.stepinfo.SettlingTime|.3f}} s</td></tr>
+<tr><td>Dépassement</td><td>{{ae.tp2.IV.stepinfo.Overshoot|.2f}} %</td></tr>
+<tr><td>Courant maximal au démarrage</td><td>{{ae.tp2.IV.I_max|.0f}} A à t = {{ae.tp2.IV.t_Imax|.3f}} s</td></tr>
+<tr><td>Courant en régime permanent</td><td>{{ae.tp2.IV.I_inf|.3f}} A</td></tr>
+</table></div>
+[[interp]]
+<p>Le moteur est un second ordre bien amorti ($\zeta = 0{,}89$) : la vitesse monte vers 104,5 rad/s sans dépassement notable (0,2 %) en une centaine de millisecondes. La boucle interne de force électromotrice joue le rôle d'un retour naturel : elle fixe la vitesse à vide ($k_c U / (Rf + k_ck_{em})$) et transforme la constante mécanique $J/f = 20$ s en une constante électromécanique $RJ/(k_ck_{em}) = 44$ ms, bien plus courte.</p>
+<p>Le courant de démarrage culmine à 177 A, alors que le régime permanent ne demande que 0,55 A (pour vaincre le frottement) : au démarrage, la force électromotrice est nulle et seule l'inductance limite le courant. C'est ce pic qui impose, en pratique, un démarrage progressif ou une limitation de courant.</p>
+[[/interp]]
+[[/q]]
+
+[[q q42 "2" "Transformée en Z du moteur"]]
+[[enonce]]<p>Déterminer la transformation en Z de ce système.</p>[[/enonce]]
+<p>Avec un BOZ de période $T = 0{,}01$ s (environ un tiers de la constante $1/\sigma = 27{,}5$ ms des pôles), <code>c2d</code> donne</p>
+$$G(z) = \frac{ {{ae.tp2.IV.z.num.0|.5f}}\,z + {{ae.tp2.IV.z.num.1|.5f}} }{z^2 {{ae.tp2.IV.z.den.1|.5f}}\,z + {{ae.tp2.IV.z.den.2|.5f}} } .$$
+<p><strong>Vérification analytique.</strong> Pour des pôles continus $-\sigma \pm j\omega_d$, le dénominateur de $G(z)$ est $z^2 - 2e^{-\sigma T}\cos(\omega_d T)\,z + e^{-2\sigma T}$, soit $a_1 = {{ae.tp2.IV.z.a1_th|.5f}}$ et $a_0 = {{ae.tp2.IV.z.a0_th|.5f}}$ : on retrouve les coefficients de MATLAB.</p>
+[[code automatique-echantillonnee/TP2/TP2_discretisation.m "IV-2"]]
+[[fig ae/tp2/fig07.svg "Pôles et zéro de $G(z)$ du moteur, T = 0,01 s" narrow]]
+[[interp]]
+<p>Les pôles discrets {{ae.tp2.IV.z.poles.0.0|.4f}} ± j {{ae.tp2.IV.z.poles.0.1|.4f}} ont un module {{ae.tp2.IV.z.mod_p|.4f}} $= e^{-\sigma T}$ : ils sont l'image exacte des pôles continus par $z = e^{sT}$ et sont à l'intérieur du cercle unité, donc le modèle discret est stable. Le gain statique est conservé ($G(1) = {{ae.tp2.IV.z.dc|.4f}}$).</p>
+<p>Le zéro en $z = {{ae.tp2.IV.z.zeros.0|.4f}}$ n'a pas d'équivalent continu ($G(s)$ n'a pas de zéro) : c'est un <strong>zéro d'échantillonnage</strong>, créé par le BOZ pour un système de degré relatif 2. Il reste ici à l'intérieur du cercle unité, mais il tend vers −1 quand $T$ diminue, ce qui peut gêner certaines méthodes de commande (inversion du modèle).</p>
+[[/interp]]
+[[/q]]
+
+[[q q43 "3" "Réponse avec bloqueur d'ordre zéro"]]
+[[enonce]]<p>Ce système est attaqué par un signal discrétisé par un bloqueur d'ordre zéro : déterminer la réponse du système dans ce cas en utilisant Simulink.</p>[[/enonce]]
+[[code automatique-echantillonnee/TP2/generate_slx_TP2.m "fn:modele_mcc"]]
+[[code automatique-echantillonnee/TP2/TP2_discretisation.m "IV-3"]]
+[[fig ae/tp2/fig08.svg "À gauche, échelon de 200 V avec et sans BOZ ; à droite, rampe de démarrage échantillonnée à T = 0,05 s"]]
+[[interp]]
+<p>Pour un échelon appliqué à un instant d'échantillonnage, la sortie du BOZ est identique à l'échelon : les réponses avec et sans bloqueur sont confondues (écart inférieur à $10^{-4}$ rad/s) et les échantillons de $G(z)$ tombent exactement sur la courbe continue. C'est l'invariance indicielle de la discrétisation avec BOZ.</p>
+<p>L'effet du bloqueur apparaît dès que l'entrée varie : sur une rampe de démarrage échantillonnée à 0,05 s, la tension appliquée devient un escalier et la vitesse suit avec un retard moyen mesuré de {{ae.tp2.IV.rampe_retard_ms|.1f}} ms, très proche de $T/2 = 25$ ms. On retrouve le retard moyen du BOZ établi en partie II ; il ne disparaît qu'en réduisant $T$.</p>
+[[/interp]]
+[[/q]]
+
+[[q q44 "4" "Réponse en l'absence du bloqueur"]]
+[[enonce]]<p>Déterminer sa réponse en cas d'absence du bloqueur d'ordre zéro.</p>[[/enonce]]
+<p>En Simulink, retirer le bloqueur revient à attaquer le moteur par l'échelon continu (branche « MCC sans BOZ ») : c'est la référence en tirets de la question précédente. En temps discret, l'absence de bloqueur correspond au modèle par invariance impulsionnelle.</p>
+[[code automatique-echantillonnee/TP2/TP2_discretisation.m "IV-4"]]
+[[fig ae/tp2/fig09.svg "Modèles discrets du moteur avec BOZ (c2d zoh) et sans BOZ (c2d impulse), T = 0,01 s"]]
+<div class="tbl-wrap"><table class="tbl num">
+<tr><th>Modèle</th><th>Gain statique</th><th>Écart maximal aux instants kT</th></tr>
+<tr><td>Continu $G(s)$</td><td>{{ae.tp2.IV.K|.4f}}</td><td>référence</td></tr>
+<tr><td>Avec BOZ : <code>c2d(Gm, T, 'zoh')</code></td><td>{{ae.tp2.IV.z.dc|.4f}}</td><td>{{ae.tp2.IV.ecart_zoh_samples|.1f}} rad/s</td></tr>
+<tr><td>Sans BOZ : <code>c2d(Gm, T, 'impulse')</code></td><td>{{ae.tp2.IV.z.dc_imp|.4f}}</td><td>{{ae.tp2.IV.ecart_imp_samples|.2f}} rad/s</td></tr>
+</table></div>
+[[interp]]
+<p>Sans bloqueur, le modèle discret n'est plus exact : il anticipe la montée pendant le régime transitoire (écart maximal de 6,9 rad/s) et sous-estime le gain statique de 1,4 %. L'erreur est plus faible que pour le premier ordre de la partie III (24 %) parce que la réponse impulsionnelle du moteur part de zéro (degré relatif 2) : la somme $T\sum g(kT)$ approche alors l'intégrale à l'ordre 2 en $T$.</p>
+<p>Physiquement, un calculateur ne peut pas commander le moteur sans bloqueur : un échantillonneur seul délivrerait des impulsions brèves, sans énergie utile. Le BOZ, c'est-à-dire le convertisseur numérique-analogique suivi de l'amplificateur de puissance, est l'élément qui rend la commande numérique possible, et la discrétisation avec BOZ est le modèle à utiliser pour concevoir un correcteur numérique (TP3).</p>
+[[/interp]]
+[[/q]]
+
+[[part conclusion "Conclusion générale"]]
+<p>Le bloqueur d'ordre zéro transforme les échantillons en escalier ; il atténue le signal et le retarde en moyenne de $T/2$, et la période d'échantillonnage doit respecter la condition de Shannon avec une large marge. La discrétisation avec BOZ, $G(z) = (1-z^{-1})\mathcal{Z}\{G(s)/s\}$, envoie chaque pôle $s$ sur $z = e^{sT}$, conserve le gain statique et reproduit exactement la réponse indicielle aux instants d'échantillonnage. Sans bloqueur, la discrétisation par invariance impulsionnelle a les mêmes pôles mais fausse la réponse à un échelon (+24 % de gain pour le premier ordre à T = 0,05 s). Pour le moteur, second ordre bien amorti ($\zeta = 0{,}89$), le modèle discret à T = 0,01 s est stable, possède un zéro d'échantillonnage en −0,78 et décrit fidèlement la réponse vue par un calculateur.</p>
