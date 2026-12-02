@@ -4,9 +4,10 @@
   "description": "Outils de build : rendu KaTeX cote serveur et polices auto-hebergees",
   "type": "module",
   "dependencies": {
-    "katex": "^0.16.11",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/source-code-pro": "^5.1.0",
     "@fontsource-variable/source-serif-4": "^5.1.0",
     "@fontsource/barlow-semi-condensed": "^5.1.0",
-    "@fontsource-variable/source-code-pro": "^5.1.0"
+    "katex": "^0.16.11"
   }
 }

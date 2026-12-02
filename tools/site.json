@@ -1,9 +1,8 @@
 {
   "identite": {
-    "noms": "……………………………………",
-    "groupe": "…………",
-    "enseignant": "……………………",
-    "date": "…… / …… / ………"
+    "etudiants": ["Mohamed Nour Ben Ali", "Youssef Atig"],
+    "groupe": "IIA3/1",
+    "enseignant": "Mr Moussa Mourad"
   },
   "notions_filtres": [
     "Échantillonnage",

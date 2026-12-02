@@ -24,7 +24,6 @@ Codes courts disponibles dans les sources :
 """
 from __future__ import annotations
 
-import datetime as dt
 import html
 import json
 import re
@@ -42,10 +41,22 @@ PAGES = ROOT / "pages"
 SITE = json.loads((ROOT / "tools" / "site.json").read_text(encoding="utf-8"))
 
 MODULES = {
-    "ts": {"nom": "Traitement du signal", "dossier": "traitement-signal"},
-    "ae": {"nom": "Automatique échantillonnée", "dossier": "automatique-echantillonnee"},
+    "ts": {"nom": "Traitement du signal", "dossier": "traitement-signal",
+           "desc": "Signaux discrets, convolution, transformée de Fourier discrète et filtres numériques"},
+    "ae": {"nom": "Automatique échantillonnée", "dossier": "automatique-echantillonnee",
+           "desc": "Simulink, discrétisation, stabilité et précision, correcteurs PID"},
 }
 RES = {k: json.loads((DATA / f"{k}.json").read_text(encoding="utf-8")) for k in ("ts", "ae")}
+ID = SITE["identite"]
+
+
+def liste_noms(noms: list[str], balise: str = "") -> str:
+    """« A et B », « A, B et C » ; chaque nom peut etre entoure d'une balise de classe nm."""
+    items = [f'<{balise} class="nm">{n}</{balise}>' if balise else n for n in noms]
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " et " + items[-1]
+
+
+NOMS = liste_noms(ID["etudiants"])
 NBSP, NNBSP = " ", " "
 
 
@@ -201,12 +212,67 @@ ICON = {
     "copy": _i('<rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>'),
     "download": _i('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'),
     "close": _i('<path d="M6 6l12 12M18 6L6 18"/>'),
+    "bulb": _i('<path d="M9.5 18h5M10.5 21h3"/><path d="M12 3.5a5.8 5.8 0 0 0-3.4 10.5c.7.5 1.1 1.3 1.1 2.1v.4h4.6v-.4'
+               'c0-.8.4-1.6 1.1-2.1A5.8 5.8 0 0 0 12 3.5z"/>'),
+    "info": _i('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/>'),
 }
-LOGO = ('<svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">'
-        '<circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.2 2.2"/>'
-        '<path d="M2 16h28M16 2v28" stroke="currentColor" stroke-width="1" opacity=".45"/>'
-        '<path d="M19.2 9.2l4.2 4.2M23.4 9.2l-4.2 4.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>'
-        '<circle cx="10.5" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>')
+# Logo : un petit ecran d'oscilloscope, sinusoide (voie cyan) et ses echantillons (voie magenta)
+LOGO = ('<svg class="logo" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">'
+        '<rect class="lg-bg" x="1" y="2" width="30" height="28" rx="8"/>'
+        '<path d="M5 16H27" stroke="#ffffff" stroke-opacity=".22" stroke-width="1"/>'
+        '<path d="M5 16Q8.5 6 12 16T19 16T26 16" fill="none" stroke="#4fd8e4" stroke-width="2" stroke-linecap="round"/>'
+        '<path d="M8.5 16V11M15.5 16V21M22.5 16V11" stroke="#ff6fa8" stroke-width="1.6" stroke-linecap="round"/>'
+        '<circle cx="8.5" cy="11" r="1.9" fill="#ff6fa8"/><circle cx="15.5" cy="21" r="1.9" fill="#ff6fa8"/>'
+        '<circle cx="22.5" cy="11" r="1.9" fill="#ff6fa8"/></svg>')
+
+
+# --------------------------------------------------------------------------- vignettes des TP
+def glyph(body: str) -> str:
+    return ('<svg class="glyph" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" '
+            f'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">{body}</svg>')
+
+
+def _stems(base: float, pts) -> str:
+    return "".join(f'<path d="M{x} {base}V{y}"/><circle cx="{x}" cy="{y}" r="2.6" fill="currentColor" stroke="none"/>'
+                   for x, y in pts)
+
+
+_FAINT = 'stroke-opacity=".4"'
+_DOT = 'r="2.6" fill="currentColor" stroke="none"'
+GLYPHS = {
+    # signaux discrets : une sinusoide echantillonnee
+    "ts-tp1": glyph(f'<path d="M4 28H44" {_FAINT}/>'
+                    + _stems(28, [(8, 21.7), (14.5, 14.7), (21, 17.5), (27.5, 31.5), (34, 39.9), (40.5, 36.4)])),
+    # convolution : fenetre glissante et triangle resultant
+    "ts-tp2": glyph(f'<path d="M4 37H44" {_FAINT}/><path d="M8 37L24 13L40 37"/>'
+                    '<path d="M17 37V25H31V37" stroke-dasharray="3.2 3.2" stroke-width="1.8"/>'),
+    # TFD : raie principale et fuite spectrale
+    "ts-tp3": glyph(f'<path d="M4 39H44" {_FAINT}/>'
+                    + "".join(f'<path d="M{x} 39V{y}" stroke-width="3"/>'
+                              for x, y in [(9, 36), (14, 34), (19, 29), (24, 13), (29, 29), (34, 34), (39, 36)])
+                    + f'<circle cx="24" cy="13" {_DOT}/>'),
+    # filtres numeriques : gain d'un passe-bas et point a -3 dB
+    "ts-tp4": glyph(f'<path d="M7 7V40H44" {_FAINT}/><path d="M8 14H18C24 14 26 15.5 28 19C31 25 34 34 43 37"/>'
+                    f'<circle cx="26.6" cy="17.2" {_DOT}/>'),
+    # Simulink : un bloc du premier ordre
+    "ae-tp1": glyph('<path d="M3 24H12M8.5 20.5L12 24L8.5 27.5"/><rect x="13" y="14" width="22" height="20" rx="4"/>'
+                    '<path d="M16.5 30C19 22 23 19.5 31.5 19"/><path d="M35 24H45M41.5 20.5L45 24L41.5 27.5"/>'),
+    # discretisation : escalier du bloqueur sur le signal continu
+    "ae-tp2": glyph(f'<path d="M6 38C16 37 26 23 42 11" {_FAINT}/>'
+                    '<path d="M6 38H12V35.5H18V30.5H24V24.5H30V18.5H36V13.5H42"/>'),
+    # stabilite : poles dans le cercle unite
+    "ae-tp3": glyph(f'<path d="M4 24H44M24 4V44" {_FAINT}/><circle cx="24" cy="24" r="16"/>'
+                    '<path d="M29 15L33 19M33 15L29 19M29 29L33 33M33 29L29 33"/><circle cx="15" cy="24" r="2.6"/>'),
+    # PID : reponse indicielle avec depassement
+    "ae-tp4": glyph(f'<path d="M6 17H44" stroke-dasharray="3 3" {_FAINT}/>'
+                    '<path d="M6 40C11 40 12 12 18 12C23 12 24 20 28 19.5C32 19 34 16.5 38 17C40 17.2 42 17 44 17"/>'),
+}
+MOD_GLYPHS = {
+    "ts": glyph(f'<path d="M4 24H44" {_FAINT}/><path d="M4 24Q10 8 16 24T28 24T40 24"/>'
+                + _stems(24, [(10, 16), (22, 32), (34, 16)])),
+    "ae": glyph('<circle cx="11" cy="20" r="4"/><path d="M2 20H7M15 20H20"/><rect x="20" y="13" width="14" height="14" rx="3"/>'
+                '<path d="M34 20H46M40 20V35H11V24"/>'),
+}
 
 
 # --------------------------------------------------------------------------- tableaux generes
@@ -315,9 +381,10 @@ def build_body(src: str, page: dict, root: str):
             return "</div>" if close else '<div class="enonce"><p class="enonce-label">Énoncé</p>'
         if name == "interp":
             return "</aside>" if close else ('<aside class="interp" aria-label="Interprétation et conclusion">'
-                                             '<p class="interp-label">Interprétation et conclusion</p>')
+                                             f'<p class="interp-label">{ICON["bulb"]}Interprétation et conclusion</p>')
         if name == "note":
-            return "</aside>" if close else (f'<aside class="note"><p class="note-label">{args[0] if args else "Remarque"}</p>')
+            return "</aside>" if close else (f'<aside class="note"><p class="note-label">{ICON["info"]}'
+                                             f'{args[0] if args else "Remarque"}</p>')
         if name in ("fig", "schema"):
             return fig_html(name, args, kw)
         if name == "table":
@@ -347,7 +414,17 @@ def build_body(src: str, page: dict, root: str):
 
     src = re.sub(r"\x00P(\d+)\x00", unprotect, src)
     src = re.sub(r"\x00R([\w-]+)\x00", lambda m: f'<a class="xref" href="#{m.group(1)}">figure {labels[m.group(1)]}</a>', src)
-    src = re.sub(r"(\x00M\d+\x00)([\u00a0\u202f][:;?!])", r'<span class="nobr">\1\2</span>', src)
+    # une formule en ligne reste collee a sa ponctuation : ni virgule ni deux-points en debut de
+    # ligne. Chrome coupe apres un bloc en ligne meme devant une virgule (le word joiner n'y fait
+    # rien) : seul nowrap tient. Les formules longues redeviennent secables sur petit ecran.
+    def glue(m):
+        tex, display = maths[int(m.group(2))]
+        if display or not (m.group(1) or m.group(3)):
+            return m.group(0)
+        cls = "nobr" if len(tex) <= 32 else "nobr nobr-long"
+        return f'<span class="{cls}">{m.group(0)}</span>'
+
+    src = re.sub(r"(\(?)\x00M(\d+)\x00((?:[\u00a0\u202f][:;?!])|[,.)]+)?", glue, src)
     rendered = render_math(maths)
     page["_math_plain"] = [t for t, _ in maths]
     src = re.sub(r"\x00M(\d+)\x00", lambda m: rendered[int(m.group(1))], src)
@@ -409,16 +486,15 @@ def topbar(root: str, crumbs: str, page_tools: bool) -> str:
 def sidebar(root: str, pages: list[dict], current: str | None) -> str:
     out = ['<nav class="sidebar" id="sidebar" aria-label="Travaux pratiques"><div class="sb-inner">']
     for mod, info in MODULES.items():
-        out.append(f'<p class="sb-mod">{info["nom"]}</p><ol class="sb-list">')
+        out.append(f'<div class="sb-group mod-{mod}"><p class="sb-mod">{info["nom"]}</p><ol class="sb-list">')
         for p in [p for p in pages if p["module"] == mod]:
             cur = ' aria-current="page"' if p["id"] == current else ""
             out.append(f'<li><a href="{root}/pages/{p["id"]}.html"{cur}><span class="sb-n">TP{p["num"]}</span>'
                        f'<span class="sb-t">{p["titre"]}</span></a></li>')
-        out.append("</ol>")
-    out.append(f'<p class="sb-mod">Fichiers</p><ul class="sb-files">'
+        out.append("</ol></div>")
+    out.append(f'<div class="sb-group"><p class="sb-mod sb-plain">Fichiers</p><ul class="sb-files">'
                f'<li><a href="{root}/index.html#fichiers">Scripts MATLAB et modèles Simulink</a></li>'
-               f'<li><a href="{root}/pages/audit.html">Rapport d\'audit des TP de traitement du signal</a></li>'
-               f'<li><a href="{SITE["depot"]}">Dépôt GitHub (code source)</a></li></ul>')
+               f'<li><a href="{SITE["depot"]}">Dépôt GitHub (code source)</a></li></ul></div>')
     out.append("</div></nav>")
     return "".join(out)
 
@@ -435,7 +511,7 @@ def toc_html(toc: list[dict]) -> str:
             '<p class="toc-title">Sommaire</p><ol class="toc-list">' + "".join(items) + "</ol></div></aside>")
 
 
-def cartouche(p: dict, nq: int, nf: int, root: str) -> str:
+def cartouche(p: dict, root: str) -> str:
     mod = MODULES[p["module"]]["nom"]
     scripts = "".join(f'<a href="{root}/{s}" download>{Path(s).name}</a>' for s in p["scripts"])
     slx = ""
@@ -443,23 +519,22 @@ def cartouche(p: dict, nq: int, nf: int, root: str) -> str:
         slx = (f'<div class="ct-cell ct-full"><span class="ct-k">Modèles Simulink</span><span class="ct-v ct-files">'
                + "".join(f'<span>{s}</span>' for s in p["slx"])
                + f'<a href="{root}/{p["generateur"]}" download>{Path(p["generateur"]).name}</a></span></div>')
-    f = SITE["identite"]
     return f"""<div class="cartouche" role="group" aria-label="Cartouche du compte rendu">
-<div class="ct-cell ct-wide"><span class="ct-k">Module</span><span class="ct-v">{mod}</span></div>
-<div class="ct-cell"><span class="ct-k">Travaux pratiques</span><span class="ct-v">TP {p['num']}</span></div>
-<div class="ct-cell ct-wide2"><span class="ct-k">Noms et prénoms</span><span class="ct-v ct-fill">{f['noms']}</span></div>
-<div class="ct-cell"><span class="ct-k">Groupe</span><span class="ct-v ct-fill">{f['groupe']}</span></div>
-<div class="ct-cell ct-wide"><span class="ct-k">Enseignant</span><span class="ct-v ct-fill">{f['enseignant']}</span></div>
-<div class="ct-cell"><span class="ct-k">Date</span><span class="ct-v ct-fill">{f['date']}</span></div>
-<div class="ct-cell ct-wide"><span class="ct-k">Scripts MATLAB</span><span class="ct-v ct-files">{scripts}</span></div>
-<div class="ct-cell"><span class="ct-k">Contenu</span><span class="ct-v">{nq} questions, {nf} figures</span></div>
+<div class="ct-cell ct-3"><span class="ct-k">Module</span><span class="ct-v">{mod}</span></div>
+<div class="ct-cell ct-tp"><span class="ct-k">Travaux pratiques</span><span class="ct-v">TP {p['num']}</span></div>
+<div class="ct-cell ct-3"><span class="ct-k">Noms et prénoms</span><span class="ct-v">{NOMS}</span></div>
+<div class="ct-cell"><span class="ct-k">Groupe</span><span class="ct-v">{ID['groupe']}</span></div>
+<div class="ct-cell ct-2"><span class="ct-k">Enseignant</span><span class="ct-v">{ID['enseignant']}</span></div>
+<div class="ct-cell ct-2"><span class="ct-k">Scripts MATLAB</span><span class="ct-v ct-files">{scripts}</span></div>
 {slx}</div>"""
 
 
 def footer(root: str) -> str:
-    return (f'<footer class="foot"><p>Figures recalculées par les scripts Python jumeaux de <code>tools/</code> '
-            f'(mêmes algorithmes que les scripts MATLAB). Formules rendues avec KaTeX, code coloré au build. '
-            f'Généré le {dt.date.today().strftime("%d/%m/%Y")}. <a href="{SITE["depot"]}">Code source sur GitHub</a>.</p></footer>')
+    return (f'<footer class="foot"><p class="foot-who">Réalisé par {liste_noms(ID["etudiants"], "strong")}, '
+            f'groupe {ID["groupe"]}. Enseignant : {ID["enseignant"]}.</p>'
+            f'<p class="foot-tech">Figures recalculées par les scripts Python jumeaux de <code>tools/</code> '
+            f'(mêmes algorithmes que les scripts MATLAB), formules rendues avec KaTeX. '
+            f'<a href="{SITE["depot"]}">Code source sur GitHub</a>.</p></footer>')
 
 
 def dialogs(root: str) -> str:
@@ -478,69 +553,115 @@ def page_html(p: dict, body: str, toc: list[dict], nf: int, pages: list[dict]) -
     crumbs = (f'<a href="{root}/index.html">Accueil</a><span aria-hidden="true">/</span>'
               f'<a href="{root}/index.html#{p["module"]}">{mod["nom"]}</a><span aria-hidden="true">/</span>'
               f'<span aria-current="page">TP {p["num"]}</span>')
-    nq = sum(1 for t in toc if t["kind"] == "q")
     idx = pages.index(p)
     prev_ = pages[idx - 1] if idx > 0 else None
     next_ = pages[idx + 1] if idx + 1 < len(pages) else None
     pn = '<nav class="prevnext" aria-label="TP précédent et suivant">'
     if prev_:
-        pn += (f'<a class="pn-prev" href="{prev_["id"]}.html"><span class="pn-k">Précédent</span>'
+        pn += (f'<a class="pn-prev mod-{prev_["module"]}" href="{prev_["id"]}.html"><span class="pn-k">Précédent</span>'
                f'<span class="pn-t">{MODULES[prev_["module"]]["nom"]}, TP {prev_["num"]} : {prev_["titre"]}</span></a>')
     if next_:
-        pn += (f'<a class="pn-next" href="{next_["id"]}.html"><span class="pn-k">Suivant</span>'
+        pn += (f'<a class="pn-next mod-{next_["module"]}" href="{next_["id"]}.html"><span class="pn-k">Suivant</span>'
                f'<span class="pn-t">{MODULES[next_["module"]]["nom"]}, TP {next_["num"]} : {next_["titre"]}</span></a>')
     pn += "</nav>"
     title = f"TP {p['num']} : {p['titre']} | {mod['nom']}"
-    return (head(title, root, p["resume"]) + '<body class="page-cr">' + topbar(root, crumbs, True)
+    return (head(title, root, p["resume"]) + f'<body class="page-cr mod-{p["module"]}">' + topbar(root, crumbs, True)
             + '<div class="layout">' + sidebar(root, pages, p["id"])
-            + f'<main class="article" id="contenu"><header class="cr-head"><p class="cr-mod">{mod["nom"]}, TP {p["num"]}</p>'
+            + '<main class="article" id="contenu"><header class="cr-head"><div class="cr-top">'
+            + f'<span class="medal medal-lg">{GLYPHS.get(p["id"], MOD_GLYPHS[p["module"]])}</span><div class="cr-titles">'
+            + f'<p class="cr-mod">{mod["nom"]}, TP {p["num"]}</p>'
             + f'<h1>{p["titre"]}</h1>'
-            + f'<p class="cr-sub">{p["sous_titre"]}</p>'
-            + cartouche(p, nq, nf, root) + "</header>" + body + pn + "</main>"
+            + f'<p class="cr-sub">{p["sous_titre"]}</p></div></div>'
+            + cartouche(p, root) + "</header>" + body + pn + "</main>"
             + toc_html(toc) + "</div>" + footer(root) + dialogs(root) + "</body></html>\n")
 
 
 # --------------------------------------------------------------------------- tableau de bord
-def hero_svg() -> str:
+# Oscilloscope de l'accueil : sinusoide de f0 Hz, echantillons a fe, sortie du bloqueur d'ordre zero.
+# Le curseur (site.js) recalcule les traces ; ce rendu initial sert aussi sans JavaScript.
+SCOPE = {"f0": 2.0, "phi": 0.5, "twin": 2.0, "fe": [1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 8, 10, 12, 16, 20, 25], "defaut": 10}
+
+
+def fr_hz(v: float) -> str:
+    return f"{v:g}".replace(".", ",")
+
+
+def scope_status(fe: float) -> str:
+    """Texte d'etat du cas fe > 2 f0 (meme phrase que celle de site.js)."""
+    f0 = SCOPE["f0"]
+    return (f"f<sub>e</sub> = {fr_hz(fe)} Hz, soit {fr_hz(fe / f0)} échantillons par période : "
+            f"la condition de Shannon (f<sub>e</sub> &gt; 2f<sub>0</sub> = {fr_hz(2 * f0)} Hz) est respectée "
+            "et le bloqueur suit le signal.")
+
+
+def scope_html() -> str:
     import math
-    W, H, x0, y0, A = 560, 230, 30, 120, 78
-    tmax = 4 * math.pi
-    sx = (W - 2 * x0) / tmax
-    pts = [(x0 + t * sx, y0 - A * math.sin(t) * math.exp(-0.06 * t)) for t in [i * tmax / 400 for i in range(401)]]
-    sine = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
-    T = tmax / 22
+    f0, phi, tw, fe = SCOPE["f0"], SCOPE["phi"], SCOPE["twin"], SCOPE["defaut"]
+    W, H, YC, A = 600, 300, 150, 100
+
+    def X(t: float) -> str:
+        return f"{W * t / tw:.1f}"
+
+    def Y(v: float) -> str:
+        return f"{YC - A * v:.1f}"
+
+    grid = ("".join(f"M{60 * i} 0V{H}" for i in range(1, 10) if i != 5)
+            + "".join(f"M0 {50 * j}H{W}" for j in range(1, 6) if j != 3))
+    ticks = ("".join(f"M{12 * i} {YC - 4}V{YC + 4}" for i in range(1, 50) if i % 5)
+             + "".join(f"M{W // 2 - 4} {10 * j}H{W // 2 + 4}" for j in range(1, 30) if j % 5))
+    sig = "M" + "L".join(f"{X(tw * i / 400)},{Y(math.sin(2 * math.pi * f0 * tw * i / 400 + phi))}" for i in range(401))
     stems, stair = [], []
-    prev = None
-    for k in range(23):
-        t = k * T
-        v = math.sin(t) * math.exp(-0.06 * t)
-        x, y = x0 + t * sx, y0 - A * v
-        stems.append(f'<g class="hs" style="--i:{k}"><line x1="{x:.1f}" y1="{y0}" x2="{x:.1f}" y2="{y:.1f}"/>'
-                     f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.6"/></g>')
-        if prev is None:
-            stair.append(f"M{x:.1f},{y:.1f}")
-        else:
-            stair.append(f"H{x:.1f} V{y:.1f}")
-        prev = y
-    stair.append(f"H{x0 + tmax * sx:.1f}")
-    return (f'<svg class="hero-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="hero-t">'
-            f'<title id="hero-t">Un signal continu, ses échantillons et la sortie du bloqueur d\'ordre zéro</title>'
-            f'<line class="h-axis" x1="{x0}" y1="{y0}" x2="{W - 10}" y2="{y0}"/>'
-            f'<path class="h-sine" d="{sine}" pathLength="1"/>'
-            f'<path class="h-stair" d="{" ".join(stair)}" pathLength="1"/>'
-            f'<g class="h-stems">{"".join(stems)}</g>'
-            f'<text class="h-lab" x="{W - 12}" y="{y0 + 18}" text-anchor="end">t</text>'
-            f'<text class="h-lab" x="{x0 + 6}" y="26">x(t), x[n] et sortie du bloqueur</text></svg>')
+    for k in range(int(tw * fe + 1e-9) + 1):
+        t = k / fe
+        v = math.sin(2 * math.pi * f0 * t + phi)
+        stems.append(f'<g class="hs" style="--i:{k}"><line x1="{X(t)}" y1="{YC}" x2="{X(t)}" y2="{Y(v)}"/>'
+                     f'<circle cx="{X(t)}" cy="{Y(v)}" r="4.2"/></g>')
+        stair.append((f"H{X(t)}V" if k else f"M{X(t)},") + Y(v))
+    stair.append(f"H{W}")
+    svg = (f'<svg class="scope-svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="scope-t">'
+           f'<title id="scope-t">Écran d\'oscilloscope : une sinusoïde de {fr_hz(f0)} Hz, ses échantillons '
+           'et la sortie du bloqueur d\'ordre zéro</title>'
+           '<defs><filter id="glow" x="-5%" y="-10%" width="110%" height="120%"><feGaussianBlur stdDeviation="2.2" result="b"/>'
+           '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+           f'<rect class="sc-bg" width="{W}" height="{H}" rx="10"/>'
+           f'<path class="sc-grid" d="{grid}"/>'
+           f'<path class="sc-axis" d="M{W // 2} 0V{H}M0 {YC}H{W}{ticks}"/>'
+           '<g filter="url(#glow)">'
+           f'<path class="tr1" d="{sig}" pathLength="1"/>'
+           f'<path class="tr3" d="{"".join(stair)}" pathLength="1"/>'
+           '<path class="tr4"/>'
+           f'<g class="tr2">{"".join(stems)}</g></g></svg>')
+    data = html.escape(json.dumps({k: SCOPE[k] for k in ("f0", "phi", "twin", "fe")}), quote=True)
+    idx = SCOPE["fe"].index(fe)
+    return (f'<div class="scope" id="scope" data-scope="{data}">{svg}'
+            '<div class="scope-legend">'
+            f'<span class="ch ch-1">x(t), sinusoïde de {fr_hz(f0)} Hz</span><span class="ch ch-2">x[n], échantillons</span>'
+            '<span class="ch ch-3">sortie du bloqueur</span><span class="ch ch-4">sinusoïde apparente</span></div>'
+            '<div class="scope-ctl" hidden><label for="fe-range">Fréquence d\'échantillonnage</label>'
+            f'<input id="fe-range" type="range" min="0" max="{len(SCOPE["fe"]) - 1}" step="1" value="{idx}" '
+            f'aria-valuetext="{fr_hz(fe)} Hz"><output id="fe-out" for="fe-range">f<sub>e</sub> = {fr_hz(fe)} Hz</output></div>'
+            f'<p class="scope-status" id="scope-status" aria-live="polite">{scope_status(fe)}</p></div>')
+
+
+def stem_height(words: int, wmax: int) -> float:
+    """Hauteur d'une tige du tableau de bord, proportionnelle a la longueur de la reponse."""
+    return 6 + 42 * words / wmax
 
 
 def index_html(pages: list[dict]) -> str:
     root = "."
+    wmax = max(max(p["qwords"].values()) for p in pages)
     rows = []
     for mod, info in MODULES.items():
-        rows.append(f'<section class="mod" id="{mod}"><h2>{info["nom"]}</h2><ol class="tp-rows">')
-        for p in [p for p in pages if p["module"] == mod]:
+        mp = [p for p in pages if p["module"] == mod]
+        rows.append(f'<section class="mod mod-{mod}" id="{mod}"><header class="mod-head">'
+                    f'<span class="medal">{MOD_GLYPHS[mod]}</span><div><h2>{info["nom"]}</h2>'
+                    f'<p class="mod-desc">{info["desc"]} : {len(mp)} TP, {sum(len(p["qwords"]) for p in mp)} questions, '
+                    f'{sum(p["nfig"] for p in mp)} figures.</p></div></header><ol class="tp-rows">')
+        for p in mp:
             qs = [t for t in p["toc"] if t["kind"] == "q"]
-            stems = "".join(f'<a class="st" href="pages/{p["id"]}.html#{t["id"]}" title="Question {t["n"]} : '
+            stems = "".join(f'<a class="st" href="pages/{p["id"]}.html#{t["id"]}" '
+                            f'style="--h:{stem_height(p["qwords"][t["id"]], wmax):.0f}px" title="Question {t["n"]} : '
                             f'{html.escape(t["title_plain"], quote=True)}"><span class="st-l"></span>'
                             f'<span class="st-d"></span></a>' for t in qs)
             notions = " ".join(f'<span class="tag">{n}</span>' for n in p["notions"][:6])
@@ -550,76 +671,74 @@ def index_html(pages: list[dict]) -> str:
             rows.append(
                 f'<li class="tp-row" data-page="{p["id"]}" data-notions="{html.escape(norm(" ".join(p["notions"])), quote=True)}" '
                 f'data-text="{html.escape(norm(p["titre"] + " " + p["sous_titre"]), quote=True)}">'
-                f'<a class="tp-main" href="pages/{p["id"]}.html"><span class="tp-n">TP {p["num"]}</span>'
-                f'<span class="tp-t">{p["titre"]}</span><span class="tp-s">{p["sous_titre"]}</span></a>'
-                f'<div class="tp-stems" aria-label="{len(qs)} questions, chacune suivie de son interprétation">{stems}'
-                f'<span class="tp-count">{len(qs)} questions, {p["nfig"]} figures</span></div>'
+                f'<a class="tp-main" href="pages/{p["id"]}.html"><span class="medal">{GLYPHS.get(p["id"], MOD_GLYPHS[mod])}</span>'
+                f'<span class="tp-n">TP {p["num"]}</span><span class="tp-t">{p["titre"]}</span>'
+                f'<span class="tp-s">{p["sous_titre"]}</span></a>'
+                f'<div class="tp-stems" aria-label="{len(qs)} questions ; la hauteur de chaque tige suit la longueur de la réponse">'
+                f'{stems}<span class="tp-count">{len(qs)} questions, {p["nfig"]} figures</span></div>'
                 f'<div class="tp-notions">{notions}</div><div class="tp-files">{files}</div></li>')
         rows.append("</ol></section>")
-    chips = "".join(f'<button type="button" class="chip" data-notion="{html.escape(norm(c), quote=True)}">{c}</button>'
-                    for c in SITE["notions_filtres"])
-    total_q = sum(sum(1 for t in p["toc"] if t["kind"] == "q") for p in pages)
+
+    def chip(c: str) -> str:
+        nc = norm(c)
+        mods = sorted({p["module"] for p in pages
+                       if nc in norm(" ".join(p["notions"]) + " " + p["titre"] + " " + p["sous_titre"])})
+        if len(mods) == 1:
+            cls, dots = f" mod-{mods[0]}", '<span class="dot"></span>'
+        elif mods:
+            cls, dots = " both", '<span class="dot dot-ts"></span><span class="dot dot-ae"></span>'
+        else:
+            cls, dots = "", ""
+        return f'<button type="button" class="chip{cls}" data-notion="{html.escape(nc, quote=True)}">{dots}{c}</button>'
+
+    chips = "".join(chip(c) for c in SITE["notions_filtres"])
+    total_q = sum(len(p["qwords"]) for p in pages)
     total_f = sum(p["nfig"] for p in pages)
+    n_slx = sum(len(p.get("slx") or []) for p in pages)
     files_rows = []
     for p in pages:
+        mcell = f'<td><span class="mdot mod-{p["module"]}"></span>{MODULES[p["module"]]["nom"]}</td>'
         for s in p["scripts"]:
-            files_rows.append(f'<tr><td>{MODULES[p["module"]]["nom"]}</td><td>TP {p["num"]}</td>'
+            files_rows.append(f'<tr>{mcell}<td>TP {p["num"]}</td>'
                               f'<td><a href="{s}" download>{Path(s).name}</a></td><td>Script d\'analyse, une section par question</td></tr>')
         if p.get("generateur"):
-            files_rows.append(f'<tr><td>{MODULES[p["module"]]["nom"]}</td><td>TP {p["num"]}</td>'
+            files_rows.append(f'<tr>{mcell}<td>TP {p["num"]}</td>'
                               f'<td><a href="{p["generateur"]}" download>{Path(p["generateur"]).name}</a></td>'
                               f'<td>Génère {", ".join(p["slx"])}</td></tr>')
-    files_rows.append('<tr><td>Automatique échantillonnée</td><td>TP 1 à 4</td><td><a href="automatique-echantillonnee/run_all_generate_slx.m" download>run_all_generate_slx.m</a></td>'
-                      '<td>Génère les 8 modèles Simulink en une commande</td></tr>')
+    files_rows.append('<tr><td><span class="mdot mod-ae"></span>Automatique échantillonnée</td><td>TP 1 à 4</td>'
+                      '<td><a href="automatique-echantillonnee/run_all_generate_slx.m" download>run_all_generate_slx.m</a></td>'
+                      f'<td>Génère les {n_slx} modèles Simulink en une commande</td></tr>')
     body = f"""<body class="page-home">{topbar(root, '<span aria-current="page">Accueil</span>', False)}
 <main class="home">
 <section class="hero">
 <div class="hero-text">
 <h1>Comptes rendus de travaux pratiques</h1>
-<p class="lede">Traitement du signal et automatique échantillonnée : {len(pages)} TP rédigés question par question, chaque réponse suivie de son interprétation, avec les scripts MATLAB et les modèles Simulink qui les produisent.</p>
-<p class="hero-meta"><span>{total_q} questions traitées</span><span>{total_f} figures</span><span>8 modèles Simulink générés par script</span></p>
+<p class="byline">Réalisé par {liste_noms(ID["etudiants"], "span")}</p>
+<p class="byline-sub"><span>Groupe <b>{ID["groupe"]}</b></span><span>Enseignant : <b>{ID["enseignant"]}</b></span></p>
+<p class="lede">Traitement du signal et automatique échantillonnée : {len(pages)} TP rédigés question par question, chaque réponse suivie de son interprétation, avec les scripts MATLAB et les modèles Simulink qui les produisent.</p>
+<p class="hero-meta"><span class="hm-ts">{total_q} questions traitées</span><span class="hm-ae">{total_f} figures</span><span class="hm-am">{n_slx} modèles Simulink générés par script</span></p>
 </div>
-<figure class="hero-fig">{hero_svg()}<figcaption>Échantillonner puis bloquer : le fil commun des deux modules.</figcaption></figure>
+<figure class="hero-fig">{scope_html()}<figcaption>Échantillonner puis bloquer : le fil commun des deux modules.</figcaption></figure>
 </section>
 <section class="finder" aria-label="Recherche par notion">
 <div class="finder-box">{ICON["search"]}<input id="home-search" type="search" autocomplete="off" placeholder="Chercher une notion, un TP, une question" aria-label="Chercher une notion, un TP, une question"></div>
 <div class="chips" role="group" aria-label="Filtrer par notion">{chips}</div>
 <ol class="home-results" id="home-results" hidden></ol>
 </section>
-<div class="mods">{"".join(rows)}</div>
+<div class="mods"><p class="stems-legend"><span class="sl-ico" aria-hidden="true"><i style="--h:8px"></i><i style="--h:17px"></i><i style="--h:12px"></i></span>Chaque tige est une question : sa hauteur suit la longueur de la réponse, un clic ouvre la question.</p>{"".join(rows)}</div>
 <section class="files" id="fichiers"><h2>Scripts MATLAB et modèles Simulink</h2>
-<p>MATLAB n'étant pas installé sur la machine de rédaction, les fichiers <code>.slx</code> ne sont pas versionnés : ils se génèrent en une commande depuis MATLAB. Les figures des comptes rendus viennent des scripts Python jumeaux de <code>tools/</code>, qui appliquent les mêmes algorithmes.</p>
+<p>MATLAB n'étant pas installé sur la machine de rédaction, les fichiers <code>.slx</code> ne sont pas versionnés : ils se génèrent en une commande depuis MATLAB. Les figures des comptes rendus viennent des scripts Python jumeaux de <code>tools/</code>, qui appliquent les mêmes algorithmes.</p>
 <pre class="cmd"><code>&gt;&gt; cd automatique-echantillonnee
-&gt;&gt; run_all_generate_slx          % crée les 8 modèles .slx
+&gt;&gt; run_all_generate_slx          % crée les {n_slx} modèles .slx
 &gt;&gt; run_all_generate_slx(true)    % et exécute les 4 scripts d'analyse</code></pre>
 <div class="tbl-wrap"><table class="tbl"><tr><th>Module</th><th>TP</th><th>Fichier</th><th>Rôle</th></tr>{"".join(files_rows)}</table></div>
-<p class="files-more"><a href="pages/audit.html">Rapport d'audit des TP de traitement du signal</a> et <a href="{SITE["depot"]}">dépôt GitHub</a> (README et historique des modifications).</p>
+<p class="files-more">Le <a href="{SITE["depot"]}">dépôt GitHub</a> contient le README et l'historique des modifications.</p>
 </section>
 </main>{footer(root)}{dialogs(root)}</body></html>
 """
     return head("Comptes rendus de TP : traitement du signal et automatique échantillonnée", root,
-                "Comptes rendus des TP de traitement du signal et d'automatique échantillonnée, scripts MATLAB et modèles Simulink.") + body
-
-
-def audit_html(pages: list[dict]) -> str:
-    """Rapport d'audit (AUDIT.md) mis en page avec le gabarit du site."""
-    import markdown
-    md = (ROOT / "AUDIT.md").read_text(encoding="utf-8")
-    body = markdown.markdown(md, extensions=["tables"])
-    body = body.replace("<table>", '<div class="tbl-wrap"><table class="tbl">').replace("</table>", "</table></div>")
-    body = re.sub(r"<h1>.*?</h1>", "", body, count=1, flags=re.S)
-    body = typo(body)
-    root = ".."
-    crumbs = (f'<a href="{root}/index.html">Accueil</a><span aria-hidden="true">/</span>'
-              f'<span aria-current="page">Rapport d\'audit</span>')
-    return (head("Rapport d'audit des TP de traitement du signal", root,
-                 "Audit des comptes rendus et des scripts MATLAB des TP de traitement du signal.")
-            + '<body class="page-cr page-audit">' + topbar(root, crumbs, False)
-            + '<div class="layout layout-audit">' + sidebar(root, pages, None)
-            + '<main class="article audit" id="contenu"><header class="cr-head">'
-            + '<p class="cr-mod">Traitement du signal, TP 1 à 4</p><h1>Rapport d\'audit</h1>'
-            + '<p class="cr-sub">Vérification des comptes rendus et des scripts MATLAB, corrections appliquées</p></header>'
-            + body + "</main></div>" + footer(root) + dialogs(root) + "</body></html>\n")
+                "Comptes rendus des TP de traitement du signal et d'automatique échantillonnée, "
+                f"par {NOMS} (groupe {ID['groupe']}) : scripts MATLAB et modèles Simulink.") + body
 
 
 # --------------------------------------------------------------------------- principal
@@ -650,19 +769,22 @@ def main() -> None:
         p["toc"], p["nfig"] = toc, nf
         (PAGES / f"{p['id']}.html").write_text(page_html(p, body, toc, nf, pages), encoding="utf-8")
         sections = re.split(r'(?=<section class="q" id=")|(?=<h2 class="part" id=")', body)
+        p["qwords"] = {}
         for t in toc:
             chunk = next((s for s in sections if f'id="{t["id"]}"' in s[:80]), "")
             txt = re.sub(r"<h3>.*?</h3>|<h2[^>]*>.*?</h2>", " ", chunk, flags=re.S)
             txt = re.sub(r'<span class="katex-mathml">.*?</span>', " ", txt, flags=re.S)
-            txt = re.sub(r'<div class="code".*?</div></pre></div>', " ", txt, flags=re.S)
+            txt = re.sub(r'<div class="code".*?</code></pre></div>', " ", txt, flags=re.S)
+            full = plain(txt)
+            if t["kind"] == "q":
+                p["qwords"][t["id"]] = len(full.split())
             index.append({"href": f"pages/{p['id']}.html#{t['id']}", "mod": MODULES[p["module"]]["nom"],
-                          "tp": f"TP {p['num']}", "page": p["titre"],
+                          "m": p["module"], "tp": f"TP {p['num']}", "page": p["titre"],
                           "q": (f"Question {t['n']}" if t["kind"] == "q" else "Partie"),
-                          "title": t["title_plain"], "text": plain(txt)[:600],
+                          "title": t["title_plain"], "text": full[:600],
                           "notions": " ".join(p["notions"])})
         print(f"  {p['id']}: {sum(1 for t in toc if t['kind'] == 'q')} questions, {nf} figures")
     (ROOT / "index.html").write_text(index_html(pages), encoding="utf-8")
-    (PAGES / "audit.html").write_text(audit_html(pages), encoding="utf-8")
     (ROOT / "assets" / "js" / "search-index.js").write_text(
         "/* Genere par tools/build_site.py */\nwindow.TP_INDEX = " + json.dumps(index, ensure_ascii=False) + ";\n",
         encoding="utf-8")

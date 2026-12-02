@@ -189,7 +189,7 @@
     }
     el.innerHTML = list.map(function (e, i) {
       return '<li><a href="' + root + "/" + e.href + '"' + (i === 0 ? ' class="sel"' : "") + ">" +
-        '<span class="r-where">' + esc(e.mod + ", " + e.tp + ", " + e.q) + "</span>" +
+        '<span class="r-where r-' + esc(e.m) + '">' + esc(e.mod + ", " + e.tp + ", " + e.q) + "</span>" +
         '<span class="r-title">' + mark(e.title, q) + "</span>" +
         '<span class="r-text">' + snippet(e.text, q) + "</span></a></li>";
     }).join("");
@@ -279,5 +279,63 @@
       });
     });
     homeInput.addEventListener("input", apply);
+  }
+
+  /* ------------------------------------------------------------ accueil : oscilloscope
+     x(t) = sin(2 pi f0 t + phi) echantillonne a fe ; sortie du bloqueur d'ordre zero ;
+     si fe <= 2 f0, les echantillons decrivent une sinusoide apparente de frequence |f0 - k fe|. */
+  var scope = $("#scope");
+  if (scope) {
+    var cfg = JSON.parse(scope.getAttribute("data-scope"));
+    var W = 600, YC = 150, A = 100, EPS = 1e-9;
+    var range = $("#fe-range", scope), out = $("#fe-out", scope), status = $("#scope-status", scope);
+    var stemsG = $(".tr2", scope), stair = $(".tr3", scope), apparent = $(".tr4", scope);
+    var X = function (t) { return (W * t / cfg.twin).toFixed(1); };
+    var Y = function (v) { return (YC - A * v).toFixed(1); };
+    var hz = function (v) { return String(Math.round(v * 100) / 100).replace(".", ","); };
+    var FE = "f<sub>e</sub>", F0 = "f<sub>0</sub>";
+    var draw = function (fe) {
+      var f0 = cfg.f0, phi = cfg.phi, n = Math.floor(cfg.twin * fe + EPS), stems = "", d = "";
+      for (var k = 0; k <= n; k++) {
+        var t = k / fe, y = Y(Math.sin(2 * Math.PI * f0 * t + phi));
+        stems += '<line x1="' + X(t) + '" y1="' + YC + '" x2="' + X(t) + '" y2="' + y + '"/>' +
+          '<circle cx="' + X(t) + '" cy="' + y + '" r="4.2"/>';
+        d += (k ? "H" + X(t) + "V" : "M" + X(t) + ",") + y;
+      }
+      stemsG.innerHTML = stems;
+      stair.setAttribute("d", d + "H" + W);
+      var alias = fe <= 2 * f0 + EPS, limit = Math.abs(fe - 2 * f0) < EPS;
+      var delta = f0 - Math.round(f0 / fe) * fe, a = "";
+      if (alias) {
+        for (var i = 0; i <= 400; i++) {
+          var tt = cfg.twin * i / 400;
+          var v = limit ? Math.sin(phi) * Math.cos(2 * Math.PI * f0 * tt) : Math.sin(2 * Math.PI * delta * tt + phi);
+          a += (i ? "L" : "M") + X(tt) + "," + Y(v);
+        }
+      }
+      if (a) apparent.setAttribute("d", a); else apparent.removeAttribute("d");
+      scope.classList.toggle("aliasing", alias);
+      out.innerHTML = FE + " = " + hz(fe) + " Hz";
+      range.setAttribute("aria-valuetext", hz(fe) + " Hz");
+      var msg;
+      if (!alias) {
+        msg = FE + " = " + hz(fe) + " Hz, soit " + hz(fe / f0) + " échantillons par période : la condition de Shannon (" +
+          FE + " &gt; 2" + F0 + " = " + hz(2 * f0) + " Hz) est respectée et le bloqueur suit le signal.";
+      } else if (limit) {
+        msg = FE + " = " + hz(fe) + " Hz = 2" + F0 + " : cas limite. Les échantillons alternent entre ±" + hz(Math.sin(phi)) +
+          " ; l'amplitude reconstruite dépend de la phase de l'échantillonnage.";
+      } else if (Math.abs(delta) < EPS) {
+        msg = FE + " = " + F0 + " = " + hz(f0) + " Hz : tous les échantillons sont égaux, le signal échantillonné paraît constant.";
+      } else {
+        msg = FE + " = " + hz(fe) + " Hz &lt; 2" + F0 + " : repliement. Les échantillons décrivent une sinusoïde de " +
+          hz(Math.abs(delta)) + " Hz au lieu de " + hz(f0) + " Hz.";
+      }
+      status.innerHTML = msg;
+    };
+    $(".scope-ctl", scope).hidden = false;
+    range.addEventListener("input", function () {
+      scope.classList.add("live");
+      draw(cfg.fe[+range.value]);
+    });
   }
 })();

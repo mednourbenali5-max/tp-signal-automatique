@@ -1,10 +1,12 @@
 # Comptes rendus de TP : traitement du signal et automatique échantillonnée
 
+Réalisé par **Mohamed Nour Ben Ali** et **Youssef Atig** (groupe IIA3/1), enseignant : Mr Moussa Mourad.
+
 Huit travaux pratiques rédigés question par question, chaque réponse suivie d'un bloc **« Interprétation et conclusion »**, avec les scripts MATLAB, les générateurs de modèles Simulink et une plateforme web statique pour les consulter, les rechercher et les imprimer en PDF.
 
 - **Site en ligne** : https://mednourbenali5-max.github.io/tp-signal-automatique/
 - **Consultation locale** : ouvrir `index.html` dans un navigateur (aucun serveur ni connexion nécessaires : polices, formules et code sont intégrés).
-- **Rapport d'audit** des TP de traitement du signal : [AUDIT.md](AUDIT.md)
+- **Rapport d'audit** des TP de traitement du signal (consultable ici sur GitHub, non publié sur le site) : [AUDIT.md](AUDIT.md)
 
 ## Contenu
 
@@ -29,7 +31,7 @@ Au total : 77 questions, 77 blocs d'interprétation, 76 figures et schémas-bloc
 ├── pages/                         comptes rendus HTML générés (ts-tp1 … ae-tp4)
 ├── assets/
 │   ├── css/                       site.css (thèmes clair/sombre, impression A4), fonts.css
-│   ├── js/                        site.js (sommaire actif, recherche, copie, visionneuse), search-index.js
+│   ├── js/                        site.js (sommaire actif, recherche, copie, visionneuse, oscilloscope de l'accueil), search-index.js
 │   ├── fonts/                     polices auto-hébergées (woff2)
 │   ├── vendor/katex/              feuille de style et polices KaTeX
 │   └── figures/ts|ae/tpN/         figures SVG et schémas-blocs, par module et par TP
@@ -72,7 +74,7 @@ cd tools && npm install && cd ..                                 # KaTeX et poli
 .venv/Scripts/python tools/build_site.py                         # pages HTML, tableau de bord, index de recherche
 ```
 
-Les champs du cartouche (noms, groupe, enseignant, date) se remplissent une fois dans `tools/site.json`, puis on relance `build_site.py`.
+L'identité du binôme (noms, groupe, enseignant), reprise dans le cartouche de chaque compte rendu, sur l'accueil et en pied de page, est définie dans `tools/site.json` ; relancer `build_site.py` après modification.
 
 ### Rédaction d'un compte rendu
 

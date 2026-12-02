@@ -3,7 +3,8 @@
 A lancer une seule fois apres `npm install` dans tools/ :
     python tools/setup_assets.py
 
-- assets/fonts/            : woff2 des polices (Source Serif 4, Barlow Semi Condensed, Source Code Pro)
+- assets/fonts/            : woff2 des polices (Source Serif 4, Bricolage Grotesque, Barlow Semi Condensed
+                             pour les schemas-blocs, Source Code Pro)
 - assets/css/fonts.css     : regles @font-face reecrites vers assets/fonts/
 - assets/vendor/katex/     : katex.min.css + polices woff2 (rendu des formules hors ligne)
 - tools/fonts/             : polices TTF Barlow Semi Condensed pour matplotlib (figures)
@@ -24,6 +25,7 @@ KATEX_OUT = ROOT / "assets" / "vendor" / "katex"
 SOURCES = [
     (NM / "@fontsource-variable/source-serif-4/opsz.css", ["latin", "latin-ext", "greek"], "Source Serif 4"),
     (NM / "@fontsource-variable/source-serif-4/opsz-italic.css", ["latin", "latin-ext", "greek"], "Source Serif 4"),
+    (NM / "@fontsource-variable/bricolage-grotesque/standard.css", ["latin", "latin-ext"], "Bricolage Grotesque"),
     (NM / "@fontsource/barlow-semi-condensed/400.css", ["latin", "latin-ext"], "Barlow Semi Condensed"),
     (NM / "@fontsource/barlow-semi-condensed/500.css", ["latin", "latin-ext"], "Barlow Semi Condensed"),
     (NM / "@fontsource/barlow-semi-condensed/600.css", ["latin", "latin-ext"], "Barlow Semi Condensed"),
