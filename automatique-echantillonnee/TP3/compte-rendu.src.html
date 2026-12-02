@@ -45,7 +45,7 @@ $$F(z) = \frac{K\,G(z)}{1+K\,G(z)} = \frac{K(1-a)}{z - a + K(1-a)} .$$
 [[q q25 "5" "Ordre, pôles, zéros et stabilité (rlocus)"]]
 [[enonce]]<p>Déterminer l'ordre de ce système ainsi que les pôles et les zéros, et vérifier la stabilité en utilisant la commande <code>rlocus</code>.</p>[[/enonce]]
 <p>Le système en boucle fermée est d'<strong>ordre 1</strong>, avec un pôle $z_p = a - K(1-a)$ et <strong>aucun zéro fini</strong> (degré relatif 1 : un échantillon de retard). Le critère de Jury appliqué à $P(z) = z - a + K(1-a)$ donne</p>
-$$P(1) = (1-a)(1+K) > 0 \iff K > -1, \qquad -P(-1) = 1 + a - K(1-a) > 0 \iff K < K_{lim} = \frac{1+a}{1-a} = \coth\frac{T}{2}.$$
+$$\begin{aligned} P(1) &= (1-a)(1+K) > 0 &&\iff K > -1, \\ -P(-1) &= 1 + a - K(1-a) > 0 &&\iff K < K_{lim} = \frac{1+a}{1-a} = \coth\frac{T}{2}. \end{aligned}$$
 <p>Pour $T = 0{,}5$ s : $K_{lim} = {{ae.tp3.II.Klim|.3f}}$. Le gain $K = a/(1-a) = {{ae.tp3.II.Kdb|.3f}}$ place le pôle en $z = 0$ (réponse pile, établie en un échantillon).</p>
 [[code automatique-echantillonnee/TP3/TP3_stabilite_precision.m "II-5"]]
 [[fig ae/tp3/fig02.svg "Lieu des racines de $1 + K\,G(z) = 0$ pour T = 0,5 s, et gain limite en fonction de la période"]]
