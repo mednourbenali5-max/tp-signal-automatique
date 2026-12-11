@@ -1,0 +1,14 @@
+# Render Blueprint: deploys the report platform as a free static site.
+# Render dashboard > New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: tp-signal-automatique
+    runtime: static
+    # Nothing to build: the site is plain HTML/CSS/JS. AUDIT.md is removed
+    # so it stays unpublished, as stated in the README.
+    buildCommand: rm -f AUDIT.md
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: sameorigin
